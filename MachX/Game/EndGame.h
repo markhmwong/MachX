@@ -15,7 +15,6 @@
 #import "GameManager.h"
 #import "Background.h"
 #import "StoreMenuLayer.h"
-#import "MachXIAPHelper.h"
 #import "CCLayerOpaque.h"
 #import "GameKitHelper.h"
 #import "MainScreen.h"

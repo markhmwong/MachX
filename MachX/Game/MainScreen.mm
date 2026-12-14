@@ -270,7 +270,6 @@ typedef enum itemNumbers {
     //make stars fly by faster before going to the game
     if (_canStartGame) {
         //_increaseSpeed = TRUE;
-        [_storeMenuLayer stopReachability];
         [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a"];
         //[self performSelector:@selector(nextScene) withObject:self afterDelay:1.5];
         [[CCDirector sharedDirector] replaceScene:[CCTransitionFade transitionWithDuration:2.5f scene:[Game scene] withColor:ccc3(0, 0, 0)]];
@@ -625,7 +624,6 @@ typedef enum itemNumbers {
         [_storeLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(-320,0)]], nil]];
         [_storeLayer runAction:[CCFadeOut actionWithDuration:0.1f]];
         
-        [_storeMenuLayer stopReachability];
         [_storeMenuLayer turnOffMenu];
         [_storeMenuLayer fadeOutStoreLayer];
         [_storeMenuLayer cancel];

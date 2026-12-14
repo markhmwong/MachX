@@ -262,7 +262,6 @@ typedef enum menuState {
         [_storeMenuLayer fadeOutStoreLayer];
         [_storeMenuLayer turnOffMenu];
         [_storeMenuLayer cancel];
-        [_storeMenuLayer stopReachability];
         
         for (int i = 4; i <= 6; i++) {
             CCSprite *menuBorder = (CCSprite *)[self getChildByTag:i];

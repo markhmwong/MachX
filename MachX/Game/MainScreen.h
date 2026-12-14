@@ -18,7 +18,6 @@
 #import "CCScrollLayer.h"
 #import "StoreMenuLayer.h"
 #import "CCLayerOpaque.h"
-#import "MachXIAPHelper.h"
 #import <GameKit/GameKit.h>
 #import "Tutorial.h"
 

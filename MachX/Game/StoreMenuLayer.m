@@ -72,13 +72,7 @@ typedef enum priceTags {
         _scrollerMenu.isTouchEnabled = FALSE;
         _inventoryOpen = FALSE;
         
-        _products = [[NSArray alloc] init];
-        
         [self coinIcon];
-        //[self IAPMenu];
-        [self checkInternetConnection];
-        [self displayPurchasableCoins];
-        [self displayLoading];
         [self displayItems];
         
         //get inventory slot items
@@ -306,111 +300,6 @@ typedef enum priceTags {
     [_extraLifeStock setString:[NSString stringWithFormat:@"%d", [GameManager sharedGameManager].extraLifeStock]];
 }
 
-- (void) checkInternetConnection {
-    reach = [Reachability reachabilityWithHostname:@"www.google.com"];
-    
-    reach.reachableOnWWAN = YES;
-    
-    __weak typeof(self) weakSelf = self;
-    // set the blocks
-    reach.reachableBlock = ^(Reachability*reach)
-    {
-        //NSLog(@"REACHABLE!");
-        //[weakSelf IAPMenu];
-    };
-    
-    reach.unreachableBlock = ^(Reachability*reach)
-    {
-        //NSLog(@"UNREACHABLE!");
-    };
-
-    // here we set up a NSNotification observer. The Reachability that caused the notification
-    // is passed in the object parameter
-    //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reachabilityChanged:) name:kReachabilityChangedNotification object:nil];
-    [reach startNotifier];
-}
-
-- (void) stopReachability {
-    [reach stopNotifier];
-}
-
-- (void) reachabilityChanged:(NSNotification *)notice {
-    NetworkStatus internetStatus = [reach currentReachabilityStatus];
-    switch (internetStatus)
-    {
-        case NotReachable:
-        {
-            [_statusLabel setString:@"No Internet\n\nConnection"];
-            break;
-        }
-        case ReachableViaWiFi:
-        {
-            //[self IAPMenu];
-            break;
-        }
-        case ReachableViaWWAN:
-        {
-            //[self IAPMenu];
-            break;
-        }
-    }
-    
-    [reach stopNotifier];
-}
-
-- (void) displayLoading {
-    CGSize size = [[CCDirector sharedDirector] winSize];
-    _statusLabel = [CCLabelTTF labelWithString:@"Loading..." fontName:@font fontSize:18 dimensions:CGSizeMake(150, 190) hAlignment:kCCTextAlignmentCenter];
-    _statusLabel.position = ccp(size.width/2, size.height/2);
-    _statusLabel.tag = kStatusLabelTag;
-    [_pageTwo addChild:_statusLabel];
-}
-
-- (void) displayPurchasableCoins {
-    _coins1 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins1-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins1-hd.png"] target:self selector:@selector(IAP:)];
-    _coins1.tag = 1;
-    _coins1.position = ccp(100, 370);
-    _coins1.isEnabled = FALSE;
-    _coins1.color = ccc3(150, 150, 150);
-    
-    _coins2 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins2-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins2-hd.png"] target:self selector:@selector(IAP:)];
-    _coins2.tag = 4;
-    _coins2.position = ccp(220, 370);
-    _coins2.isEnabled = FALSE;
-    _coins2.color = ccc3(150, 150, 150);
-    
-    _coins3 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins3-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins3-hd.png"] target:self selector:@selector(IAP:)];
-    _coins3.tag = 2;
-    _coins3.position = ccp(100, 260);
-    _coins3.isEnabled = FALSE;
-    _coins3.color = ccc3(150, 150, 150);
-    
-    _coins4 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins4-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins4-hd.png"] target:self selector:@selector(IAP:)];
-    _coins4.tag = 5;
-    _coins4.position = ccp(220, 260);
-    _coins4.isEnabled = FALSE;
-    _coins4.color = ccc3(150, 150, 150);
-    
-    _coins5 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins5-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins5-hd.png"] target:self selector:@selector(IAP:)];
-    _coins5.tag = 0;
-    _coins5.position = ccp(100, 150);
-    _coins5.isEnabled = FALSE;
-    _coins5.color = ccc3(150, 150, 150);
-    
-    _coins6 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Coins6-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Coins6-hd.png"] target:self selector:@selector(IAP:)];
-    _coins6.tag = 3;
-    _coins6.position = ccp(220, 150);
-    _coins6.isEnabled = FALSE;
-    _coins6.color = ccc3(150, 150, 150);
-    
-    _IAPMenu = [CCMenu menuWithItems:_coins1, _coins2, _coins3, _coins4, _coins5, _coins6, nil];
-//    _IAPMenu = [CCMenu menuWithItems:_coins1, _coins2, _coins3, _coins4, nil];
-
-    _IAPMenu.position = ccp(0,0);
-    
-    [_pageTwo addChild:_IAPMenu];
-}
-
 - (void) coinIcon {
     _coinIcon = [CCSprite spriteWithFile:@"Coin-hd.png"];
     _coinIcon.scale = 0.8;
@@ -426,76 +315,32 @@ typedef enum priceTags {
 
 - (void) hideScrollerMenuLayer {
     _pageOne.visible = FALSE;
-    _pageTwo.visible = FALSE;
     _pageThree.visible = FALSE;
 }
 
 - (void) showScrollerMenuLayer {
     _pageOne.visible = TRUE;
-    _pageTwo.visible = TRUE;
     _pageThree.visible = TRUE;
 }
 
 - (void) fadeInStoreLayer {
     [_pageOne runAction:[CCFadeIn actionWithDuration:1.0f]];
-    [_pageTwo runAction:[CCFadeIn actionWithDuration:1.0f]];
     [_pageThree runAction:[CCFadeIn actionWithDuration:1.0f]];
 }
 
 - (void) fadeOutStoreLayer {
     [_pageOne runAction:[CCFadeOut actionWithDuration:0.6f]];
-    [_pageTwo runAction:[CCFadeOut actionWithDuration:0.6f]];
     [_pageThree runAction:[CCFadeOut actionWithDuration:0.6f]];
 }
 
 - (void) turnOnMenu {
     _scrollerMenu.isTouchEnabled = TRUE;
     _itemMenu.isTouchEnabled = TRUE;
-    _IAPMenu.isTouchEnabled = TRUE;
 }
 
 - (void) turnOffMenu {
     _scrollerMenu.isTouchEnabled = FALSE;
     _itemMenu.isTouchEnabled = FALSE;
-    _IAPMenu.isTouchEnabled = FALSE;
-}
-
-- (void) IAPMenu {
-    _products = nil;
-    [[MachXIAPHelper sharedInstance] requestProductsWithCompletionHandler:^(BOOL success, NSArray *products) {
-        if (success) {
-            _products = products;
-            [_pageTwo removeChildByTag:kStatusLabelTag cleanup:YES];
-            //NSLog(@"products %@", _products[0]);
-            _coins1.color = ccc3(255, 255, 255);
-            _coins1.isEnabled = TRUE;
-            _coins2.color = ccc3(255, 255, 255);
-            _coins2.isEnabled = TRUE;
-            _coins3.color = ccc3(255, 255, 255);
-            _coins3.isEnabled = TRUE;
-            _coins4.color = ccc3(255, 255, 255);
-            _coins4.isEnabled = TRUE;
-            _coins5.color = ccc3(255, 255, 255);
-            _coins5.isEnabled = TRUE;
-            _coins6.color = ccc3(255, 255, 255);
-            _coins6.isEnabled = TRUE;
-            //[self showLocalisedTitlesAndPrices];//FIX THIS
-        }
-    }];
-}
-
-- (void) showLocalisedTitlesAndPrices {
-    //SKProduct *product = (SKProduct *)_products[0];
-//    NSLog(@"Description %@", product.localizedDescription);
-}
-
-- (void) IAP:(id)sender {
-    SKProduct *product = (SKProduct *)_products[((CCMenuItemSprite *)sender).tag];
-//    NSLog(@"%@", product.localizedTitle);
-//    NSLog(@"%@", product.localizedPrice);
-//    NSLog(@"Buying %@...", product.productIdentifier);
-    [[MachXIAPHelper sharedInstance] buyProduct:product];
-    
 }
 
 - (void) slot1:(id) sender {
@@ -879,39 +724,8 @@ typedef enum priceTags {
     selectItemLabel.position = ccp(winSize.width * 0.5, winSize.height * 0.60);
     [_pageOne addChild:selectItemLabel];
     
-    //Purchase ITEMS
-    _pageTwo = [CCLayer node];
     
-    CCLabelTTF *coinTitleLabel = [CCLabelTTF labelWithString:@"Purchase Credits" fontName:@font fontSize:15 dimensions:CGSizeMake(150, 150) hAlignment:kCCTextAlignmentCenter];
-    coinTitleLabel.position = ccp(160, 372);
-    [_pageTwo addChild:coinTitleLabel];
-    
-    for (int i = 0; i < 2; i++) {
-        int x = 0, y = 0;
-        
-        if (i == 0) {
-            x = 100;
-        }
-        else {
-            x = 220;
-        }
-        
-        for (int j = 0; j < 3; j++) { // j < 3 to open up another 2 slots for coins
-            y = 370 - 110 * j;
-            CCSprite *border = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-            border.position = ccp(x, y);
-            border.opacity = 0;
-            border.scale = 0.85;
-            border.tag = kBorderTag;
-            border.rotation = arc4random() % 360 + 10;
-            [_pageTwo addChild:border];
-            
-            [border runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
-        }
-    }
-    
-    //Purchase CREDITS
-    
+    //PURCHASE ITEMS (spent with credits earned in play)
     _pageThree = [CCLayer node];
     
     CCLabelTTF *itemTitleLabel = [CCLabelTTF labelWithString:@"Purchase Items" fontName:@font fontSize:15 dimensions:CGSizeMake(150, 150) hAlignment:kCCTextAlignmentCenter];
@@ -942,7 +756,7 @@ typedef enum priceTags {
         }
     }
     
-    return [NSArray arrayWithObjects: _pageOne, _pageTwo, _pageThree, nil];
+    return [NSArray arrayWithObjects: _pageOne, _pageThree, nil];
 }
 
 - (void) displayItems {
