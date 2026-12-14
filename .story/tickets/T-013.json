@@ -1,12 +1,9 @@
 {
-  "blockedBy": [
-    "T-007",
-    "T-008",
-    "T-010"
-  ],
+  "blockedBy": [],
   "completedDate": null,
   "createdDate": "2026-12-14",
-  "description": "Play every screen (company logo, main menu, tutorial, game, end game, store, settings, Game Center) on iPhone SE (3rd gen), a standard iPhone, a Pro Max, and iPad if supported, plus a physical device for tilt. Use /ui-audit for layout. File each bug as a storybloq issue with steps, then fix with a regression test where logic is involved.",
+  "description": "Play every screen (company logo, main menu, tutorial, game, end game, store, settings, Game Center) on iPhone SE (3rd gen), a standard iPhone, a Pro Max, and iPad if supported, plus a physical device for tilt. Use /ui-audit for layout. File each bug as a storybloq issue with steps and fix it in the existing code: the redesign is deferred until after release, so keep fixes small.",
+  "displayId": "T-013",
   "id": "T-013",
   "order": 10,
   "phase": "bugs",

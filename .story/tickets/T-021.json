@@ -1,10 +1,9 @@
 {
-  "blockedBy": [
-    "T-005"
-  ],
+  "blockedBy": [],
   "completedDate": null,
   "createdDate": "2026-12-14",
-  "description": "Create the Xcode Cloud workflow, build 2.0.0, install from TestFlight on a real device and play a full session including Game Center and iCloud restore of an old save.",
+  "description": "The release ships from the existing hand-made MachX.xcodeproj (XcodeGen, T-005, waits for the redesign). Create the Xcode Cloud workflow on it (add the ci_scripts submodule if the workflow needs it), build 2.0.0, install from TestFlight on a real device and play a full session including Game Center and iCloud restore of an old save.",
+  "displayId": "T-021",
   "id": "T-021",
   "order": 30,
   "phase": "release",
