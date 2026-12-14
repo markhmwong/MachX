@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Tilt moved to CoreMotion in the iOS 27 build fix (5291c98): check sensitivity and calibration on a device. Check CocosDenshion after the AVAudioSession move: phone call, Siri, other audio playing, background and resume, mute switch. Pausing on background must not lose the run.",
+  "id": "T-017",
+  "order": 50,
+  "phase": "bugs",
+  "status": "open",
+  "title": "Check tilt input and audio interruptions",
+  "type": "task"
+}

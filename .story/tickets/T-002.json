@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Needs Mark's OK first (live store change). Remove from sale com.whizbang.MachX.Credit2000, Credit5000, Credit20000, Credit50000, Credit100000, Credit200000 (Credit1000 is an older ID that may also exist). Set the app price tier to Free in all territories. Check whether the old app record still exists and which account owns it.",
+  "id": "T-002",
+  "order": 20,
+  "phase": "free",
+  "status": "open",
+  "title": "Remove credit IAPs in App Store Connect and set the price to Free",
+  "type": "chore"
+}

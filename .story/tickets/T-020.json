@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Name, subtitle, keywords, description and What's New for a free relaunch (no en or em dashes). New screenshots in AppStoreScreenshots/MachX. Age rating, App Privacy answers matching the privacy manifest, support and marketing URLs. Metadata goes in fastlane/metadata.",
+  "id": "T-020",
+  "order": 20,
+  "phase": "release",
+  "status": "open",
+  "title": "Prepare the App Store listing for 2.0.0",
+  "type": "chore"
+}

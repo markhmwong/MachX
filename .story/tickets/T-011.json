@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "The app still uses CFBundleIconFiles (Icon.png, Icon-72.png...) with no asset catalog, which App Store Connect rejects: add Assets.xcassets with a 1024 icon (see /app-icon-prompt if redrawing). Add PrivacyInfo.xcprivacy: NSPrivacyTracking false, declare required-reason APIs (UserDefaults, file timestamps) and no collected data unless Game Center needs declaring.",
+  "id": "T-011",
+  "order": 80,
+  "phase": "arch",
+  "status": "open",
+  "title": "Asset catalog app icon and privacy manifest",
+  "type": "chore"
+}

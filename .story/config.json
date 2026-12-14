@@ -1,0 +1,14 @@
+{
+  "features": {
+    "handovers": true,
+    "issues": true,
+    "reviews": true,
+    "roadmap": true,
+    "tickets": true
+  },
+  "language": "objective-c",
+  "project": "Mach X",
+  "schemaVersion": 2,
+  "type": "ios",
+  "version": 2
+}

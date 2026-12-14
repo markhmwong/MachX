@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "The store disclaimer says coins can be bought from the store, the tutorial mentions purchased items, and labels say Purchase Items. Reword to buying items with earned credits. Check every CCLabelTTF string.",
+  "id": "T-015",
+  "order": 30,
+  "phase": "bugs",
+  "status": "open",
+  "title": "Remove purchase wording from all in-game copy",
+  "type": "task"
+}

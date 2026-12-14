@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Facebook button on the main menu opens facebook.com/106361042867903, tweet strings in EndGame still talk about tweeting, commented-out blocks across Game/, about 15 live NSLog calls, the cocos2d Platforms/Mac sources, and unused art. Confirm each is unused before removing.",
+  "id": "T-012",
+  "order": 90,
+  "phase": "arch",
+  "status": "open",
+  "title": "Remove dead and outdated code",
+  "type": "chore"
+}

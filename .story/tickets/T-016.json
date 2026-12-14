@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "GameKitHelper and AchievementHelper use identifiers from 2013. Confirm the leaderboard and achievement IDs still exist in App Store Connect, that sign-in works on iOS 27, and that scores and achievements submit. Recreate them if the records are gone.",
+  "id": "T-016",
+  "order": 40,
+  "phase": "bugs",
+  "status": "open",
+  "title": "Verify Game Center auth, leaderboards and achievements",
+  "type": "task"
+}

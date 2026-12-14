@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Item prices (SpaceBridge 1000/5000/10000, Magnet 4000, Double Credits 4000, Extra Life 8000 in StoreMenuLayer priceTags) were set when players could buy credits. Measure the earn rate per run and set prices so each item is reachable in a sensible number of runs. Move the prices out of the enum into one tunable place.",
+  "id": "T-003",
+  "order": 30,
+  "phase": "free",
+  "status": "open",
+  "title": "Rebalance the credit economy now that credits cannot be bought",
+  "type": "task"
+}

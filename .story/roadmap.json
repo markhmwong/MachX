@@ -1,0 +1,37 @@
+{
+  "blockers": [],
+  "date": "2026-12-14",
+  "phases": [
+    {
+      "description": "Initial project setup.",
+      "id": "p0",
+      "label": "PHASE 0",
+      "name": "Setup"
+    },
+    {
+      "description": "Remove every in-app purchase and make Mach X free.",
+      "id": "free",
+      "label": "PHASE 1",
+      "name": "Free conversion"
+    },
+    {
+      "description": "Bring the 2013 Obj-C cocos2d codebase up to the portfolio standard so it can be maintained.",
+      "id": "arch",
+      "label": "PHASE 2",
+      "name": "Architecture rework"
+    },
+    {
+      "description": "Find and fix bugs across every screen and device before release.",
+      "id": "bugs",
+      "label": "PHASE 3",
+      "name": "Bug sweep"
+    },
+    {
+      "description": "Listing, pipeline and submission for the free re-release.",
+      "id": "release",
+      "label": "PHASE 4",
+      "name": "Re-release"
+    }
+  ],
+  "title": "Mach X"
+}

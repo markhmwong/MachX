@@ -1,0 +1,14 @@
+{
+  "blockedBy": [
+    "T-004"
+  ],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "CLANG_ENABLE_OBJC_ARC is NO everywhere. Turn ARC on for Game/ and AppDelegate, keep vendored cocos2d/Box2D/CocosDenshion on -fno-objc-arc per file. Remove retain/release/autorelease and fix ownership bugs found on the way. Skip if the ADR picks a SpriteKit port.",
+  "id": "T-006",
+  "order": 30,
+  "phase": "arch",
+  "status": "open",
+  "title": "Convert game code to ARC",
+  "type": "task"
+}

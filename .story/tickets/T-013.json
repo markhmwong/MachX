@@ -1,0 +1,16 @@
+{
+  "blockedBy": [
+    "T-007",
+    "T-008",
+    "T-010"
+  ],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Play every screen (company logo, main menu, tutorial, game, end game, store, settings, Game Center) on iPhone SE (3rd gen), a standard iPhone, a Pro Max, and iPad if supported, plus a physical device for tilt. Use /ui-audit for layout. File each bug as a storybloq issue with steps, then fix with a regression test where logic is involved.",
+  "id": "T-013",
+  "order": 10,
+  "phase": "bugs",
+  "status": "open",
+  "title": "Bug sweep: full play-through on every device size",
+  "type": "task"
+}
