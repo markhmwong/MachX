@@ -966,27 +966,21 @@ typedef enum itemNumbers {
     switch (_itemState) {
         case kSpaceBridge1000:
             price = kSpaceBridge1000Price;
-            [GameManager sharedGameManager].spaceBridge1Stock++;
             break;
         case kSpaceBridge5000:
             price = kSpaceBridge5000Price;
-            [GameManager sharedGameManager].spaceBridge2Stock++;
             break;
         case kSpaceBridge10000:
             price = kSpaceBridge10000Price;
-            [GameManager sharedGameManager].spaceBridge3Stock++;
             break;
         case kCreditMagnet:
             price = kCreditMagnetPrice;
-            [GameManager sharedGameManager].magnetStock++;
             break;
         case kDoubleCredits:
             price = kDoubleCreditsPrice;
-            [GameManager sharedGameManager].doubleCreditsStock++;
             break;
         case kExtraLife:
             price = kExtraLifePrice;
-            [GameManager sharedGameManager].extraLifeStock++;
             break;
         default:
             break;
@@ -1005,6 +999,29 @@ typedef enum itemNumbers {
         [_pageThree removeChildByTag:kItemTitleLabel cleanup:YES];
 
         [GameManager sharedGameManager].totalCredits = [GameManager sharedGameManager].totalCredits - price;
+        //grant the item only once it is paid for
+        switch (_itemState) {
+            case kSpaceBridge1000:
+                [GameManager sharedGameManager].spaceBridge1Stock++;
+                break;
+            case kSpaceBridge5000:
+                [GameManager sharedGameManager].spaceBridge2Stock++;
+                break;
+            case kSpaceBridge10000:
+                [GameManager sharedGameManager].spaceBridge3Stock++;
+                break;
+            case kCreditMagnet:
+                [GameManager sharedGameManager].magnetStock++;
+                break;
+            case kDoubleCredits:
+                [GameManager sharedGameManager].doubleCreditsStock++;
+                break;
+            case kExtraLife:
+                [GameManager sharedGameManager].extraLifeStock++;
+                break;
+            default:
+                break;
+        }
         [_coinLabel setString:[NSString stringWithFormat:@"%d", [GameManager sharedGameManager].totalCredits]];
         
         [purchaseStatusLabel setString:@"Purchased"];
