@@ -78,8 +78,6 @@ typedef enum itemNumbers {
         _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
         [self addChild:_background2 z:-9];
         
-        _flash = [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
-        
         [_background runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:20 red:40 green:60 blue:135], [CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:15 red:30 green:40 blue:80], nil]]];
         
         _titleLayer = [[CCLayer alloc] init];
@@ -246,6 +244,11 @@ typedef enum itemNumbers {
     [_parallax darkenWallsMainMenu];
 }
 
+// Built fresh for every use: an action is autoreleased, and one object can't run twice in a sequence.
+- (CCFiniteTimeAction *) flashAction {
+    return [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
+}
+
 - (void) update:(ccTime)dt {
     [_parallax updateVelocity:ccp(0, _speed) delta:dt];
     [_shootingStarsLayer fireShootingStars:dt];
@@ -257,10 +260,10 @@ typedef enum itemNumbers {
     
     if (arc4random() % 800 + 1 == 5) {
         if (arc4random() % 2 + 1) {
-            [_background2 runAction:[CCSequence actions:_flash, _flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], [self flashAction], nil]];
         }
         else {
-            [_background2 runAction:[CCSequence actions:_flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], nil]];
         }
     }
     

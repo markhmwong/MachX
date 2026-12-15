@@ -84,7 +84,6 @@
 	GLESDebugDraw *m_debugDraw;		// strong ref
     CCLayerColor *_background;
     CCLayerColor *_background2;
-    id _flash;
     ShootingStars *_shootingStarsLayer;
     
     //HUDLayer

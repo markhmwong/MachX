@@ -150,8 +150,6 @@ typedef enum itemNumbers {
         _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
         [self addChild:_background2 z:-9];
         
-        _flash = [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
-        
         //SHOOTING STARS
         _shootingStarsLayer = [[ShootingStars alloc] init];
         [self addChild:_shootingStarsLayer z:-3];

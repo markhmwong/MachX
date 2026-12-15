@@ -44,7 +44,6 @@
     
     CCLayerColor *_background;
     CCLayerColor *_background2;
-    id _flash;
     CCScrollLayer *_storeScrollLayer;
     CCMenu *_mainMenu;
     CCMenu *_settingsMenu;

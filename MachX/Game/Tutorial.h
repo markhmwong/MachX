@@ -66,7 +66,6 @@
     BOOL _increaseSpeed;
     int _speed;
     int _textNum;
-    id _flash;
     ShootingStars *_shootingStarsLayer;
     CCLabelTTF *_tutorialText;
     
