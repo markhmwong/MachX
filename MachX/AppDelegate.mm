@@ -8,6 +8,7 @@
 
 #import "cocos2d.h"
 #import <objc/runtime.h>
+#import <objc/message.h>
 
 #import "AppDelegate.h"
 #if DEBUG
@@ -56,7 +57,7 @@
 
 #if DEBUG
 // Reaches any screen without tapping, for UI audits and soak tests:
-//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|pauseTwice|endGame|endStore|endStoreTwice
+//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|pauseTwice|missilePause|endGame|endStore|endStoreTwice
 //   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
 //   -uiAuditLoop YES   steers at random and restarts every finished run
 //   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
@@ -287,6 +288,29 @@
 				NSLog(@"UIAUDIT pause menu children %d, game children %d", (int)[[game valueForKey:@"_ingameMenu"] children].count, (int)game.children.count);
 			});
 		}
+		return [Game scene];
+	}
+	if ([screen isEqualToString:@"missilePause"]) {
+		// Fires a missile (0.7 s delay at Mach 1), pauses before it lands, and resumes later: the count must stay 0 while paused.
+		void (^step)(double, void (^)(Game *)) = ^(double at, void (^block)(Game *)) {
+			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(at * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+				block([self layerOfClass:[Game class]]);
+			});
+		};
+		void (^count)(Game *) = ^(Game *game) {
+			NSLog(@"UIAUDIT missiles %d paused %d actions %d", (int)[[game valueForKey:@"_missileArray"] count], (int)[[game valueForKey:@"_isPaused"] boolValue], (int)[game numberOfRunningActions]);
+		};
+		// spawnMissile: isn't in Game.h, so call it with a ccTime argument by hand
+		void (^spawn)(Game *) = ^(Game *game) {
+			((void (*)(id, SEL, ccTime))objc_msgSend)(game, @selector(spawnMissile:), 5.0);
+		};
+		BOOL pauses = ![args boolForKey:@"uiAuditNoPause"]; // the control run: same shots without pausing
+		step(2.5, ^(Game *game) { spawn(game); spawn(game); if (pauses) [game pause:nil]; count(game); });
+		step(3.5, count);
+		step(5, count);
+		step(5.5, ^(Game *game) { if (pauses) [game resume:nil]; count(game); });
+		for (double at = 2.6; at < 7.5; at += 0.1)
+			step(at, count);
 		return [Game scene];
 	}
 	if ([screen isEqualToString:@"endGame"])
