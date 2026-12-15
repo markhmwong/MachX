@@ -108,6 +108,9 @@ typedef enum itemNumbers {
         _checkIfShieldIsCritical = TRUE;
         _checkIfShieldIsNominal = FALSE;
         [_playerStats setCredits:0];
+        [_playerStats setPowerups:0];
+        [_playerStats setObstacles:0];
+        [_playerStats setDistance:0];
         [[GameManager sharedGameManager] setCoinsCollected:0];
 
         //Timer initial state
@@ -2079,13 +2082,10 @@ typedef enum itemNumbers {
             [_player setShieldToMax];
         }
         else {
-            [GameManager sharedGameManager].totalDistanceTraveled = [GameManager sharedGameManager].distanceTraveled + [_playerStats getDistance];
+            //this run's numbers only: the lifetime totals are added once, when the end screen is built
             [GameManager sharedGameManager].distanceTraveled = [_playerStats getDistance];
             [GameManager sharedGameManager].timePlayedThisGame = time;
-            [GameManager sharedGameManager].totalTimePlayed = [GameManager sharedGameManager].totalTimePlayed + time;
             [GameManager sharedGameManager].creditsCollectedThisGame = [_playerStats getCredits];
-            [[GameManager sharedGameManager] setTotalCreditsCollected:[GameManager sharedGameManager].totalCreditsCollected + [GameManager sharedGameManager].creditsCollectedThisGame ];
-            [GameManager sharedGameManager].totalPowerupsCollected = [GameManager sharedGameManager].totalPowerupsCollected + [GameManager sharedGameManager].powerupsCollected;
             [[GameManager sharedGameManager] saveGameData];
             [self endGame];
         }

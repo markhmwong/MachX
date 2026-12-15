@@ -120,7 +120,6 @@
     //encode all variables you want to track
     [encoder encodeInt:xpCollected forKey:@"XPCollected"];
     CCLOG(@"Saving XPCollected: %d", xpCollected);
-    totalXPCollected += xpCollected;
     [encoder encodeInt:totalXPCollected forKey:@"TotalXPCollected"];
     CCLOG(@"Saving totalXPCollected: %d", totalXPCollected);
     
@@ -137,19 +136,16 @@
     
     [encoder encodeInt:coinsCollected forKey:@"CoinsCollectedThisGame"];
     CCLOG(@"Saving CoinsCollectedThisGame: %i", coinsCollected);
-    totalCoins += coinsCollected;
     [encoder encodeInt:totalCoins forKey:@"TotalCoinsCollected"];
     CCLOG(@"Saving TotalCoinsCollected: %i", totalCoins);
     
     [encoder encodeInt:monstersKilled forKey:@"MonstersKilledThisGame"];
     CCLOG(@"Saving MonstersKilledThisGame: %i", monstersKilled);
-    totalMonstersKilled += monstersKilled;
     [encoder encodeInt:totalMonstersKilled forKey:@"TotalMonstersKilled"];
     CCLOG(@"Saving TotalMonstersKilled: %i", totalMonstersKilled);
     
     [encoder encodeInt:distanceTraveled forKey:@"DistanceTraveledThisGame"];
     CCLOG(@"Saving DistanceTraveledThisGame: %f", distanceTraveled);
-    totalDistanceTraveled += distanceTraveled;
     [encoder encodeInt:totalDistanceTraveled forKey:@"TotalDistanceTraveled"];
     CCLOG(@"Saving TotalDistanceTraveled: %f", totalDistanceTraveled);
     
@@ -165,7 +161,7 @@
     CCLOG(@"Saving PlayerMaxFlightSpeed: %f", flightMaxSpeed);
     
     //Time
-    [encoder encodeInt:totalTimePlayed forKey:@"TotalTimePlayer"];
+    [encoder encodeInt:totalTimePlayed forKey:@"TotalTimePlayed"];
     [encoder encodeInt:timePlayedThisGame forKey:@"TimePlayedThisGame"];
     [encoder encodeInt:timeInReverse forKey:@"TimeInReverse"];
     [encoder encodeObject:iCloudTimestamp forKey:@"IcloudTimestamp"];
@@ -316,7 +312,8 @@
     CCLOG(@"Retrieved PlayerFlightMaxFlightSpeed: %f", flightMaxSpeed);
     
     //Time
-    totalTimePlayed = [decoder decodeIntegerForKey:@"TotalTimePlayed"];
+    //saves made before the key was fixed used TotalTimePlayer
+    totalTimePlayed = [decoder decodeIntegerForKey:[decoder containsValueForKey:@"TotalTimePlayed"] ? @"TotalTimePlayed" : @"TotalTimePlayer"];
     timePlayedThisGame = [decoder decodeIntegerForKey:@"TimePlayedThisGame"];
     timeInReverse = [decoder decodeIntegerForKey:@"TimeInReverse"];
     iCloudTimestamp = [decoder decodeObjectForKey:@"IcloudTimestamp"];

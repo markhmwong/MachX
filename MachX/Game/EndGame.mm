@@ -116,8 +116,8 @@ typedef enum menuState {
     _statsLayer = [CCLayer node];
     _statsLayer.position = ccp(320, 0);
     
-    //Most Credits collected in a game
-    NSString *statsNameStr = [NSString stringWithFormat:@"Obstacles Dodged\n%d\nCredits Collected\n%d\nPowerups Collected\n%d\nTime Survived\n%d\nTotal Distance\n%d", [GameManager sharedGameManager].obstaclesPassed, [GameManager sharedGameManager].creditsCollectedThisGame, [GameManager sharedGameManager].powerupsCollected, [GameManager sharedGameManager].totalTimePlayed, [GameManager sharedGameManager].totalDistance];
+    //This run's numbers, the lifetime totals are on the main menu stats page
+    NSString *statsNameStr = [NSString stringWithFormat:@"Obstacles Dodged\n%d\nCredits Collected\n%d\nPowerups Collected\n%d\nTime Survived\n%d\nDistance\n%d", [GameManager sharedGameManager].obstaclesPassed, [GameManager sharedGameManager].creditsCollectedThisGame, [GameManager sharedGameManager].powerupsCollected, [GameManager sharedGameManager].timePlayedThisGame, [GameManager sharedGameManager].distanceTraveled];
 
     CCLabelTTF *statsLabel = [CCLabelTTF labelWithString:statsNameStr fontName:@font fontSize:20 dimensions:CGSizeMake(200, _winSize.height * 0.8) hAlignment:kCCTextAlignmentCenter];
     statsLabel.position = ccp(150, _winSize.height / 3);
@@ -139,6 +139,7 @@ typedef enum menuState {
 }
 
 - (void) updateGameStats {
+    //Runs once per finished run, and is the only place the lifetime totals grow.
     //Obstacles
     [[GameManager sharedGameManager] setObstaclesPassed:[_playerStats getObstacles]];
     [[GameManager sharedGameManager] setTotalObstaclesPassed:[GameManager sharedGameManager].totalObstaclesPassed + [_playerStats getObstacles]];
@@ -146,19 +147,19 @@ typedef enum menuState {
     
     //Distance travelled in game
     [[GameManager sharedGameManager] setDistanceTraveled:[_playerStats getDistance]];
-    [[GameManager sharedGameManager] setTotalDistance:[GameManager sharedGameManager].totalDistance + [_playerStats getDistance]];
+    [[GameManager sharedGameManager] setTotalDistanceTraveled:[GameManager sharedGameManager].totalDistanceTraveled + [_playerStats getDistance]];
     
     //Powerups
     [[GameManager sharedGameManager] setPowerupsCollected:[_playerStats getPowerups]];
     [[GameManager sharedGameManager] setTotalPowerupsCollected:[GameManager sharedGameManager].totalPowerupsCollected + [_playerStats getPowerups]];
     [_playerStats setPowerups:0];
     
-    //Credits
-    if ([_playerStats getCredits] != 0) {
-        int totalCredits = [GameManager sharedGameManager].totalCredits + [GameManager sharedGameManager].creditsCollectedThisGame;
-        [[GameManager sharedGameManager] setTotalCredits:totalCredits];
-    }
-    [[GameManager sharedGameManager] setTotalCreditsCollected:[GameManager sharedGameManager].totalCreditsCollected + [GameManager sharedGameManager].creditsCollectedThisGame ];
+    //Time
+    [[GameManager sharedGameManager] setTotalTimePlayed:[GameManager sharedGameManager].totalTimePlayed + [GameManager sharedGameManager].timePlayedThisGame];
+    
+    //Credits: the balance to spend and the lifetime count both take this run once
+    [[GameManager sharedGameManager] setTotalCredits:[GameManager sharedGameManager].totalCredits + [GameManager sharedGameManager].creditsCollectedThisGame];
+    [[GameManager sharedGameManager] setTotalCreditsCollected:[GameManager sharedGameManager].totalCreditsCollected + [GameManager sharedGameManager].creditsCollectedThisGame];
     
     //get playCount
     [GameManager sharedGameManager].playCount++;
