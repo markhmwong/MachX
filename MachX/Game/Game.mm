@@ -3308,13 +3308,14 @@ typedef enum itemNumbers {
         [self addReticle:_reticleX y:400];
 
         //pause then fire missile
-        [self performSelector:@selector(missile) withObject:nil afterDelay:(double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel]) / 10];//reduce delay slowly
+        //an action on the layer, so it waits while the game is paused
+        [self runAction:[CCSequence actions:[CCDelayTime actionWithDuration:(double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel]) / 10], [CCCallFunc actionWithTarget:self selector:@selector(missile)], nil]];//reduce delay slowly
         
         _prevReticleX = _reticleX;
         _prevReticleY = _reticleY;
         
         _reticleTimer = 0;
-        _reticleTime = (double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel] - 1) / 10;//make sure this numer is higher than the delay in the performselector!
+        _reticleTime = (double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel] - 1) / 10;//make sure this numer is higher than the delay above!
     }
     
     _reticleTimer += dt;
