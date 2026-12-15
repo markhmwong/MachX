@@ -280,8 +280,9 @@ typedef enum menuState {
         retryButton.isEnabled = TRUE;
         [retryButton runAction:[CCFadeIn actionWithDuration:0.4]];
     }
-    else {
-        //return back to main menu
+    else if (!_leaving) {
+        //return back to main menu, once: taps during the fade must not build another scene
+        _leaving = TRUE;
         [[CCDirector sharedDirector] replaceScene:[CCTransitionFade transitionWithDuration:2.0f scene:[MainScreen scene] withColor:ccc3(0, 0, 0)]];
     }
 }
@@ -323,6 +324,10 @@ typedef enum menuState {
 }
 
 - (void) Restart {
+    if (_leaving) {
+        return;
+    }
+    _leaving = TRUE;
     [[CCDirector sharedDirector] replaceScene:[CCTransitionFade transitionWithDuration:2.5f scene:[Game scene] withColor:ccc3(0, 0, 0)]];
 }
 

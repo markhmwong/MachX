@@ -42,6 +42,7 @@
     CCScrollLayer *_scrollerMenu;
     
     int menuState;
+    BOOL _leaving;
 
     //Twitter
     UIViewController *viewController;

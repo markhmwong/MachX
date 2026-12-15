@@ -49,6 +49,7 @@
     CCMenu *_settingsMenu;
     int _state;
     BOOL _canStartGame;
+    BOOL _leaving;
     
     CGSize _winSize;
     UIViewController *gcViewController;

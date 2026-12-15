@@ -106,6 +106,10 @@
 }
 
 - (void) nextScene {
+    if (_leaving) {
+        return;
+    }
+    _leaving = TRUE;
     CCScene *mainScreenLayerScene = [MainScreen scene];
     [[CCDirector sharedDirector] replaceScene:mainScreenLayerScene];
 }
@@ -116,8 +120,7 @@
 
 - (void)ccTouchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
     //make stars fly by faster before going to the game
-    CCScene *mainScreenLayerScene = [MainScreen scene];
-    [[CCDirector sharedDirector] replaceScene:mainScreenLayerScene];
+    [self nextScene];
     self.isTouchEnabled = FALSE;
 
 }

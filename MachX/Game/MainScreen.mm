@@ -272,7 +272,10 @@ typedef enum itemNumbers {
 
 - (void)ccTouchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
     //make stars fly by faster before going to the game
-    if (_canStartGame) {
+    if (_canStartGame && !_leaving) {
+        //taps during the fade must not build another game
+        _leaving = TRUE;
+        _mainMenu.isTouchEnabled = FALSE;
         //_increaseSpeed = TRUE;
         [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a"];
         //[self performSelector:@selector(nextScene) withObject:self afterDelay:1.5];
