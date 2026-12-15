@@ -42,7 +42,6 @@
     CCScrollLayer *_scrollerMenu;
     
     int menuState;
-    BOOL _checkInitialNetworkStatus;
 
     //Twitter
     UIViewController *viewController;

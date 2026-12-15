@@ -102,7 +102,7 @@ typedef enum itemNumbers {
         //[self introScene];
         [self parallaxBG];
         [self schedule:@selector(update:)];
-//        [self storeLayer];
+        [self storeLayer];
         [self settingsLayer];
         [self playCount];
         [self menu];
@@ -488,10 +488,6 @@ typedef enum itemNumbers {
     [_storeMenuLayer turnOnMenu];
     [_storeMenuLayer showScrollerMenuLayer];
     
-    if  (_checkInitialNetworkStatus) {
-        [_storeMenuLayer checkInternetConnection];
-    }
-    _checkInitialNetworkStatus = TRUE;
     [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a" pitch:.8 pan:.1 gain:1];
     //Fade Out? YES!
     [_titleLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]]];

@@ -293,11 +293,6 @@ typedef enum menuState {
     //fade out scores
     // bring in store
     
-    if  (_checkInitialNetworkStatus) {
-        [_storeMenuLayer checkInternetConnection];
-    }
-    _checkInitialNetworkStatus = TRUE;
-
     //Shows the menu
     [_storeMenuLayer fadeInStoreLayer];
     [_storeMenuLayer turnOnMenu];

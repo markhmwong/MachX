@@ -49,7 +49,6 @@
     CCMenu *_settingsMenu;
     int _state;
     BOOL _canStartGame;
-    BOOL _checkInitialNetworkStatus;
     
     CGSize _winSize;
     UIViewController *gcViewController;
