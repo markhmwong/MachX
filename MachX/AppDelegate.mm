@@ -152,6 +152,7 @@
 {
 	static int runs = 0;
 	static CGFloat tilt = 0;
+	static EndGame *loggedEnd = nil;
 	Game *game = [self layerOfClass:[Game class]];
 	EndGame *end = [self layerOfClass:[EndGame class]];
 	if (game) {
@@ -160,9 +161,13 @@
 		CMAcceleration a = { tilt, 0, 0 };
 		[game accelerometerDidAccelerate:a];
 	} else if (end) {
-		GameManager *save = [GameManager sharedGameManager];
-		NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
-		[self logTotals];
+		// Logged once per end screen, but Retry is pressed every tick of the fade to prove extra taps are ignored.
+		if (end != loggedEnd) {
+			loggedEnd = end;
+			GameManager *save = [GameManager sharedGameManager];
+			NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
+			[self logTotals];
+		}
 		[end performSelector:@selector(Restart)];
 	}
 }
