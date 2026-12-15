@@ -55,7 +55,7 @@
 
 #if DEBUG
 // Reaches any screen without tapping, for UI audits and soak tests:
-//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|endGame|endStore|endStoreTwice
+//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|pauseTwice|endGame|endStore|endStoreTwice
 //   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
 //   -uiAuditLoop YES   steers at random and restarts every finished run
 //   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
@@ -239,6 +239,17 @@
 		return [Game scene];
 	if ([screen isEqualToString:@"pause"]) {
 		[self send:@selector(pause:) toLayer:[Game class] after:5];
+		return [Game scene];
+	}
+	if ([screen isEqualToString:@"pauseTwice"]) {
+		// pause: again after pausing must add no second set of buttons (menu children stay at 6).
+		for (NSNumber *delay in @[@5, @5.5]) {
+			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([delay doubleValue] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+				Game *game = [self layerOfClass:[Game class]];
+				[game pause:nil];
+				NSLog(@"UIAUDIT pause menu children %d, game children %d", (int)[[game valueForKey:@"_ingameMenu"] children].count, (int)game.children.count);
+			});
+		}
 		return [Game scene];
 	}
 	if ([screen isEqualToString:@"endGame"])

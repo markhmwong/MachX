@@ -548,7 +548,29 @@ typedef enum itemNumbers {
     [_player setBoost:FALSE];
 }
 
+- (void) onEnter {
+    [super onEnter];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(appWillResignActive:) name:UIApplicationWillResignActiveNotification object:nil];
+}
+
+- (void) onExit {
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIApplicationWillResignActiveNotification object:nil];
+    [super onExit];
+}
+
+// A call or Control Centre mid-run: leave the pause menu up so the player resumes by hand.
+// SceneDelegate pauses and resumes the director around this, which doesn't touch the menu.
+- (void) appWillResignActive:(NSNotification *) notification {
+    if (!_isPaused && !_isDead) {
+        [self pause:nil];
+    }
+}
+
 - (void) pause:(id) sender {
+    if (_isPaused || _isDead) {
+        return;
+    }
+    _isPaused = TRUE;
     [self pauseSchedulerAndActions];
     [_laserBeam1.spriteBody pauseSchedulerAndActions];
     [_laserBeam2.spriteBody pauseSchedulerAndActions];
@@ -685,6 +707,7 @@ typedef enum itemNumbers {
 }
 
 - (void) resume:(id) sender {
+    _isPaused = FALSE;
     [self resumeSchedulerAndActions];
     [_laserBeam1.spriteBody resumeSchedulerAndActions];
     [_laserBeam2.spriteBody resumeSchedulerAndActions];
@@ -714,6 +737,7 @@ typedef enum itemNumbers {
 }
 
 - (void) restart:(id) sender {
+    _isPaused = FALSE;
     [self resumeSchedulerAndActions];
     
     [_ingameMenu removeChildByTag:2 cleanup:YES];
@@ -736,14 +760,14 @@ typedef enum itemNumbers {
 }
 
 - (void)accelerometerDidAccelerate:(CMAcceleration)acceleration {
-    if (acceleration.x < 0.001 && acceleration.x > -0.65) {
-        //LEFT
-        _player.body->ApplyLinearImpulse(b2Vec2((acceleration.x * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
-
+    //a paused or finished game takes no steering, or the ship is thrown sideways on resume
+    if (_isPaused || _isDead) {
+        return;
     }
-    else if (acceleration.x > 0.001 && acceleration.x < 0.65) {
-        //RIGHT
-        _player.body->ApplyLinearImpulse(b2Vec2((acceleration.x * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
+    //past 0.65 (about 40 degrees) steering holds at full tilt instead of switching off
+    double tilt = MAX(-0.65, MIN(0.65, acceleration.x));
+    if (tilt < -0.001 || tilt > 0.001) {
+        _player.body->ApplyLinearImpulse(b2Vec2((tilt * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
     }
 }
 
@@ -3203,6 +3227,7 @@ typedef enum itemNumbers {
 }
 
 - (void) endGame {
+    _isDead = TRUE;
     //explosion on player position
     [_player death];
 

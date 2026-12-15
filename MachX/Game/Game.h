@@ -105,6 +105,8 @@
     
     //Player Stuff
     float _rechargeDelay;
+    BOOL _isPaused;
+    BOOL _isDead;
     BOOL _startRecharge;
     BOOL _recharge;
     BOOL _checkIfShieldIsCritical;
