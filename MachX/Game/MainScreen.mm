@@ -64,7 +64,8 @@ typedef enum itemNumbers {
 -(id) init
 {
 	if ((self=[super init])) {
-//        [[GameKitHelper sharedGameKitHelper] authenticateLocalPlayer];
+        // The helper ignores every call after the first, so this signs in once per launch.
+        [[GameKitHelper sharedGameKitHelper] authenticateLocalPlayer];
         [[GameManager sharedGameManager] loadGameData];
 
         [self addImagesToCache];
@@ -663,6 +664,11 @@ typedef enum itemNumbers {
 }
 
 - (void) showLeaderBoardGameCenter:(NSString *) leaderboardKey {
+    // Signed out, there is no leaderboard to show.
+    if (![GKLocalPlayer localPlayer].isAuthenticated) {
+        NSLog(@"Game Center: not signed in, leaderboard not shown");
+        return;
+    }
     GKGameCenterViewController *leaderboardController =
         [[[GKGameCenterViewController alloc] initWithLeaderboardID:leaderboardKey
                                                        playerScope:GKLeaderboardPlayerScopeGlobal

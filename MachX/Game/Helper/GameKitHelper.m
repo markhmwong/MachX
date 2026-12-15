@@ -3,6 +3,8 @@
 
 @interface GameKitHelper () {
     BOOL _gameCenterFeaturesEnabled;
+    BOOL _authenticationStarted;
+    BOOL _pausedForSignIn;
 }
 @end
 
@@ -23,6 +25,10 @@
 #pragma mark Player Authentication
 
 -(void) authenticateLocalPlayer {
+    // The handler stays registered for the life of the app, so once per launch is enough.
+    if (_authenticationStarted)
+        return;
+    _authenticationStarted = YES;
     
     __weak GKLocalPlayer* localPlayer =
     [GKLocalPlayer localPlayer];
@@ -33,24 +39,50 @@
         
         [self setLastError:error];
         
-        if ([CCDirector sharedDirector].isPaused)
-            [[CCDirector sharedDirector] resume];
-        
         if (localPlayer.authenticated) {
             _gameCenterFeaturesEnabled = YES;
+            [self resumeAfterSignIn];
         } else if(viewController) {
-            [[CCDirector sharedDirector] pause];
+            _gameCenterFeaturesEnabled = NO;
+            // Only resume what this pause started, and don't count on GameKit calling back when
+            // the sheet is cancelled.
+            if (![CCDirector sharedDirector].isPaused) {
+                [[CCDirector sharedDirector] pause];
+                _pausedForSignIn = YES;
+            }
             [self presentViewController:viewController];
+            [self resumeWhenSheetIsGone];
         } else {
             _gameCenterFeaturesEnabled = NO;
+            [self resumeAfterSignIn];
         }
     };
+}
+
+-(void) resumeAfterSignIn {
+    if (_pausedForSignIn) {
+        _pausedForSignIn = NO;
+        [[CCDirector sharedDirector] resume];
+    }
+}
+
+-(void) resumeWhenSheetIsGone {
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (!_pausedForSignIn)
+            return;
+        if ([CCDirector sharedDirector].presentedViewController)
+            [self resumeWhenSheetIsGone];
+        else
+            [self resumeAfterSignIn];
+    });
 }
 
 #pragma mark Property setters
 
 -(void) setLastError:(NSError*)error {
+    NSError *previous = _lastError;
     _lastError = [error copy];
+    [previous release];
     if (_lastError) {
         NSLog(@"GameKitHelper ERROR: %@", [[_lastError userInfo]
                                            description]);
