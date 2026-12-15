@@ -55,9 +55,24 @@
 
 #if DEBUG
 // Reaches any screen without tapping, for UI audits and soak tests:
-//   -uiAuditScreen menu|settings|stats|menuStore|game|pause|endGame|endStore|endStoreTwice
+//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|endGame|endStore|endStoreTwice
 //   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
 //   -uiAuditLoop YES   steers at random and restarts every finished run
+//   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
+//   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
+//   -uiAuditExit N   quits after N seconds (relaunch checks)
+// A touch with a fixed location, enough for the cocos2d dispatcher.
+@interface UIAuditTouch : UITouch
+@property (nonatomic) CGPoint point;
+@end
+
+@implementation UIAuditTouch
+- (CGPoint)locationInView:(UIView *)view { return self.point; }
+- (CGPoint)previousLocationInView:(UIView *)view { return self.point; }
+- (UIView *)view { return nil; }
+- (NSUInteger)tapCount { return 1; }
+@end
+
 @interface UIAuditRouter : NSObject
 + (CCScene *)startScene;
 @end
@@ -79,6 +94,47 @@
 	});
 }
 
++ (void)touchPhase:(int)phase of:(UIAuditTouch *)touch at:(CGPoint)glPoint
+{
+	touch.point = CGPointMake(glPoint.x, [CCDirector sharedDirector].winSize.height - glPoint.y);
+	NSSet *touches = [NSSet setWithObject:touch];
+	CCTouchDispatcher *dispatcher = [CCDirector sharedDirector].touchDispatcher;
+	if (phase == 0)
+		[dispatcher touchesBegan:touches withEvent:nil];
+	else if (phase == 1)
+		[dispatcher touchesMoved:touches withEvent:nil];
+	else
+		[dispatcher touchesEnded:touches withEvent:nil];
+}
+
+// A tap, or a swipe when an end point is given.
++ (void)tapAt:(CGPoint)from to:(CGPoint)to
+{
+	CGSize size = [CCDirector sharedDirector].winSize;
+	NSLog(@"UIAUDIT tap %.0f,%.0f to %.0f,%.0f in %.0fx%.0f", from.x, from.y, to.x, to.y, size.width, size.height);
+	UIAuditTouch *touch = [[[UIAuditTouch alloc] init] autorelease];
+	[self touchPhase:0 of:touch at:from];
+	if (!CGPointEqualToPoint(from, to)) {
+		for (int i = 1; i <= 4; i++)
+			[self touchPhase:1 of:touch at:CGPointMake(from.x + (to.x - from.x) * i / 4, from.y + (to.y - from.y) * i / 4)];
+	}
+	[self touchPhase:2 of:touch at:to];
+}
+
++ (void)scheduleTaps:(NSString *)taps
+{
+	for (NSString *tap in [taps componentsSeparatedByString:@" "]) {
+		NSArray *parts = [tap componentsSeparatedByString:@":"];
+		if (parts.count != 3 && parts.count != 5)
+			continue;
+		CGPoint from = CGPointMake([parts[1] floatValue], [parts[2] floatValue]);
+		CGPoint to = parts.count == 5 ? CGPointMake([parts[3] floatValue], [parts[4] floatValue]) : from;
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([parts[0] doubleValue] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			[self tapAt:from to:to];
+		});
+	}
+}
+
 + (void)loopTick
 {
 	static int runs = 0;
@@ -92,7 +148,8 @@
 		[game accelerometerDidAccelerate:a];
 	} else if (end) {
 		GameManager *save = [GameManager sharedGameManager];
-		NSLog(@"UIAUDIT run %d distance %d credits %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.timePlayedThisGame);
+		NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
+		NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d", (int)save.totalDistanceTraveled, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount);
 		[end performSelector:@selector(Restart)];
 	}
 }
@@ -112,12 +169,28 @@
 		save.spaceBridge1Stock = save.spaceBridge2Stock = save.spaceBridge3Stock = 3;
 		save.magnetStock = save.doubleCreditsStock = save.extraLifeStock = 3;
 	}
+	NSString *screen = [args stringForKey:@"uiAuditScreen"];
+	if ([screen hasPrefix:@"end"]) {
+		// An end screen with no run behind it would count the previous run's saved numbers again.
+		NSArray *run = [[args stringForKey:@"uiAuditEndRun"] componentsSeparatedByString:@" "];
+		PlayerStats *stats = [PlayerStats sharedXPManager];
+		[stats setDistance:run.count == 4 ? [run[0] intValue] : 0];
+		save.creditsCollectedThisGame = run.count == 4 ? [run[1] intValue] : 0;
+		[stats setCredits:save.creditsCollectedThisGame];
+		[stats setObstacles:run.count == 4 ? [run[2] intValue] : 0];
+		[stats setPowerups:run.count == 4 ? [run[3] intValue] : 0];
+		save.timePlayedThisGame = 0;
+	}
 	[save saveGameData];
+
+	if ([args stringForKey:@"uiAuditTaps"])
+		[self scheduleTaps:[args stringForKey:@"uiAuditTaps"]];
+	if ([args objectForKey:@"uiAuditExit"])
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([args doubleForKey:@"uiAuditExit"] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ exit(0); });
 
 	if ([args boolForKey:@"uiAuditLoop"])
 		[NSTimer scheduledTimerWithTimeInterval:1.0 / 60 target:self selector:@selector(loopTick) userInfo:nil repeats:YES];
 
-	NSString *screen = [args stringForKey:@"uiAuditScreen"];
 	if ([screen isEqualToString:@"menu"])
 		return [MainScreen scene];
 	if ([screen isEqualToString:@"settings"] || [screen isEqualToString:@"stats"]) {
@@ -128,6 +201,17 @@
 	}
 	if ([screen isEqualToString:@"menuStore"]) {
 		[self send:@selector(store:) toLayer:[MainScreen class] after:4];
+		return [MainScreen scene];
+	}
+	if ([screen isEqualToString:@"menuDisclaimer"]) {
+		// The disclaimer button is commented out of the store, so the copy can only be seen from here.
+		[self send:@selector(store:) toLayer:[MainScreen class] after:3];
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			id layer = [self layerOfClass:[MainScreen class]];
+			id store = [layer valueForKey:@"_storeMenuLayer"];
+			NSLog(@"UIAUDIT disclaimer on %@ in %@", store, layer);
+			[store performSelector:@selector(disclaimer:) withObject:nil];
+		});
 		return [MainScreen scene];
 	}
 	if ([screen isEqualToString:@"game"])
