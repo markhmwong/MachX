@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-016",
+  "impact": "Manual reference counting: scenes and spawned objects are allocated with +1 and never released, and dealloc does not call super. Found by reading the code; measure growth over a long session before deciding how far to go.",
+  "location": [
+    "MachX/Game/Game.mm:3322",
+    "MachX/Game/CCParallaxScrollNode.mm:233"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-018"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "medium",
+  "status": "open",
+  "title": "Every run leaks its whole scene"
+}

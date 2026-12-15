@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-002",
+  "impact": "Steps: finish a run, open the store, go back, open it again. Unrecognized selector checkInternetConnection. Regression from the in-app purchase removal (0cd4ab4, PR #3). Remove both calls and _checkInitialNetworkStatus.",
+  "location": [
+    "MachX/Game/EndGame.mm:297",
+    "MachX/Game/MainScreen.mm:489"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "critical",
+  "status": "open",
+  "title": "Opening the store a second time crashes"
+}

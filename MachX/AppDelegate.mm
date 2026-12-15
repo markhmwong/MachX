@@ -9,6 +9,11 @@
 #import "cocos2d.h"
 
 #import "AppDelegate.h"
+#if DEBUG
+#import "MainScreen.h"
+#import "Game.h"
+#import "EndGame.h"
+#endif
 
 @implementation AppController
 
@@ -47,6 +52,107 @@
 }
 
 @end
+
+#if DEBUG
+// Reaches any screen without tapping, for UI audits and soak tests:
+//   -uiAuditScreen menu|settings|stats|menuStore|game|pause|endGame|endStore|endStoreTwice
+//   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
+//   -uiAuditLoop YES   steers at random and restarts every finished run
+@interface UIAuditRouter : NSObject
++ (CCScene *)startScene;
+@end
+
+@implementation UIAuditRouter
+
++ (id)layerOfClass:(Class)cls
+{
+	for (CCNode *child in [CCDirector sharedDirector].runningScene.children)
+		if ([child isKindOfClass:cls])
+			return child;
+	return nil;
+}
+
++ (void)send:(SEL)selector toLayer:(Class)cls after:(NSTimeInterval)delay
+{
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		[[self layerOfClass:cls] performSelector:selector withObject:nil];
+	});
+}
+
++ (void)loopTick
+{
+	static int runs = 0;
+	static CGFloat tilt = 0;
+	Game *game = [self layerOfClass:[Game class]];
+	EndGame *end = [self layerOfClass:[EndGame class]];
+	if (game) {
+		if (arc4random() % 8 == 0)
+			tilt = ((int)(arc4random() % 101) - 50) / 100.0;
+		CMAcceleration a = { tilt, 0, 0 };
+		[game accelerometerDidAccelerate:a];
+	} else if (end) {
+		GameManager *save = [GameManager sharedGameManager];
+		NSLog(@"UIAUDIT run %d distance %d credits %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.timePlayedThisGame);
+		[end performSelector:@selector(Restart)];
+	}
+}
+
++ (CCScene *)startScene
+{
+	NSUserDefaults *args = [NSUserDefaults standardUserDefaults];
+	GameManager *save = [GameManager sharedGameManager];
+	if ([args objectForKey:@"uiAuditCredits"])
+		save.totalCredits = (int)[args integerForKey:@"uiAuditCredits"];
+	if ([args objectForKey:@"uiAuditHiScore"])
+		save.hiScore = (int)[args integerForKey:@"uiAuditHiScore"];
+	NSArray *slots = [[args stringForKey:@"uiAuditSlots"] componentsSeparatedByString:@" "];
+	if (slots.count == 2) {
+		save.slot1 = [slots[0] intValue];
+		save.slot2 = [slots[1] intValue];
+		save.spaceBridge1Stock = save.spaceBridge2Stock = save.spaceBridge3Stock = 3;
+		save.magnetStock = save.doubleCreditsStock = save.extraLifeStock = 3;
+	}
+	[save saveGameData];
+
+	if ([args boolForKey:@"uiAuditLoop"])
+		[NSTimer scheduledTimerWithTimeInterval:1.0 / 60 target:self selector:@selector(loopTick) userInfo:nil repeats:YES];
+
+	NSString *screen = [args stringForKey:@"uiAuditScreen"];
+	if ([screen isEqualToString:@"menu"])
+		return [MainScreen scene];
+	if ([screen isEqualToString:@"settings"] || [screen isEqualToString:@"stats"]) {
+		[self send:@selector(settings:) toLayer:[MainScreen class] after:4];
+		if ([screen isEqualToString:@"stats"])
+			[self send:@selector(stats:) toLayer:[MainScreen class] after:5.5];
+		return [MainScreen scene];
+	}
+	if ([screen isEqualToString:@"menuStore"]) {
+		[self send:@selector(store:) toLayer:[MainScreen class] after:4];
+		return [MainScreen scene];
+	}
+	if ([screen isEqualToString:@"game"])
+		return [Game scene];
+	if ([screen isEqualToString:@"pause"]) {
+		[self send:@selector(pause:) toLayer:[Game class] after:5];
+		return [Game scene];
+	}
+	if ([screen isEqualToString:@"endGame"])
+		return [EndGame scene];
+	if ([screen isEqualToString:@"endStore"]) {
+		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:3];
+		return [EndGame scene];
+	}
+	if ([screen isEqualToString:@"endStoreTwice"]) {
+		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:3];
+		[self send:@selector(Back) toLayer:[EndGame class] after:5];
+		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:7];
+		return [EndGame scene];
+	}
+	return [CompanyLayer scene];
+}
+
+@end
+#endif
 
 static const CGFloat kDesignWidth = 320.0f;
 
@@ -195,7 +301,11 @@ static const CGFloat kDesignWidth = 320.0f;
 	if(director.runningScene == nil) {
 		// Add the first scene to the stack. The director will draw it immediately into the framebuffer. (Animation is started automatically when the view is displayed.)
 		// and add the scene to the stack. The director will run it when it automatically when the view is displayed.
-		[director runWithScene: [CompanyLayer scene]];
+#if DEBUG
+		[director runWithScene:[UIAuditRouter startScene]];
+#else
+		[director runWithScene:[CompanyLayer scene]];
+#endif
 	}
 }
 

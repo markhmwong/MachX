@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-004",
+  "impact": "Noise.png covers 480 pt only, leaving a flat blue band with a hard edge on every device. The scrolling layers use two tiles each, so stars, borders, lights and pillars also leave gaps on screens taller than one tile (480 to 572 pt). Use enough tiles to cover the screen height plus one, and keep tinting every tile.",
+  "location": [
+    "MachX/Game/Background.mm:276",
+    "MachX/Game/Background.mm:49"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-014"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "high",
+  "status": "open",
+  "title": "Background art is shorter than modern screens"
+}

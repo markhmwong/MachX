@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-010",
+  "impact": "The motion handler keeps applying impulses to the body while the game is paused. Ignore tilt while paused and after death.",
+  "location": [
+    "MachX/Game/Game.mm:740"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-017"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "medium",
+  "status": "open",
+  "title": "Tilting while paused throws the ship sideways on resume"
+}

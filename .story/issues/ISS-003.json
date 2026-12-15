@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-003",
+  "impact": "The call that builds the store layer is commented out, so only the Back button shows. Enable it and check buying and equipping from the main menu.",
+  "location": [
+    "MachX/Game/MainScreen.mm:107"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "high",
+  "status": "open",
+  "title": "Main menu Store button opens an empty screen"
+}

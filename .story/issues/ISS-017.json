@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-017",
+  "impact": "b->GetNext() runs after DestroyBody(b). It works by luck because the block allocator leaves the memory in place. Read the next body first.",
+  "location": [
+    "MachX/Game/Game.mm:1148"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-018"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "low",
+  "status": "open",
+  "title": "World loop reads a Box2D body after destroying it"
+}

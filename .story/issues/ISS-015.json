@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-015",
+  "impact": "Touch To Start, Retry and Back each build a new scene per tap during the fade. Ignore taps once a transition has started.",
+  "location": [
+    "MachX/Game/MainScreen.mm:269",
+    "MachX/Game/EndGame.mm:330"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "medium",
+  "status": "open",
+  "title": "Tapping twice starts two games"
+}
