@@ -710,6 +710,7 @@
 		4DB4E4F016D87FF5000C756D /* CCSelectableItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCSelectableItem.h; sourceTree = "<group>"; };
 		4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCScrollLayer.m; sourceTree = "<group>"; };
 		4DB4E52816D9E4C9000C756D /* CCScrollLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCScrollLayer.h; sourceTree = "<group>"; };
+		7E57A1000000000000000001 /* Economy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Economy.h; sourceTree = "<group>"; };
 		4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreMenuLayer.h; sourceTree = "<group>"; };
 		4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreMenuLayer.m; sourceTree = "<group>"; };
 		4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCMenuAdvanced.m; sourceTree = "<group>"; };
@@ -1886,6 +1887,7 @@
 				4DE2584C167B27C400C7F723 /* CompanyLayer.mm */,
 				4DE25866167B27C400C7F723 /* MainScreen.h */,
 				4DE25852167B27C400C7F723 /* MainScreen.mm */,
+				7E57A1000000000000000001 /* Economy.h */,
 				4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */,
 				4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */,
 				4DE25861167B27C400C7F723 /* Game.h */,

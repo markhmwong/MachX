@@ -7,6 +7,7 @@
 //
 
 #import "StoreMenuLayer.h"
+#import "Economy.h"
 
 #define font "Walkway Bold"
 
@@ -54,15 +55,6 @@ typedef enum itemNumbers {
     kDoubleCreditsNum,
     kExtraLifeNum
 }itemNumbers;
-
-typedef enum priceTags {
-    kSpaceBridge1000Price = 1000,
-    kSpaceBridge5000Price = 5000,
-    kSpaceBridge10000Price = 10000,
-    kCreditMagnetPrice = 4000,
-    kDoubleCreditsPrice = 4000,
-    kExtraLifePrice = 8000,
-} priceTags;
 
 - (id) init {
     if((self=[super init])) {
