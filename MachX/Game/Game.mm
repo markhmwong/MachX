@@ -1167,7 +1167,10 @@ typedef enum itemNumbers {
     }
 
     //Destroy Bodies Loop
-    for(b2Body *b = _world->GetBodyList(); b; b = b->GetNext()) {
+    b2Body *nextBody = NULL;
+    for(b2Body *b = _world->GetBodyList(); b; b = nextBody) {
+        //read the next body first, b may be destroyed below
+        nextBody = b->GetNext();
         if (b->GetUserData() != NULL) {
             CCNode *objectData = (__bridge CCNode *)b->GetUserData();
             
