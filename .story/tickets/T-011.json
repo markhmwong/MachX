@@ -5,9 +5,10 @@
   "description": "The app still uses CFBundleIconFiles (Icon.png, Icon-72.png...) with no asset catalog, which App Store Connect rejects: add Assets.xcassets with a 1024 icon (see /app-icon-prompt if redrawing). Add PrivacyInfo.xcprivacy: NSPrivacyTracking false, declare required-reason APIs (UserDefaults, file timestamps) and no collected data unless Game Center needs declaring.",
   "displayId": "T-011",
   "id": "T-011",
+  "notes": "2026-12-15: Assets.xcassets/AppIcon with a placeholder 1024 (upscaled Icon@2x, no alpha, AppIcon-1024.png) and PrivacyInfo.xcprivacy (UserDefaults CA92.1, no tracking, no collected data) are in place. Final icon art still to come: swap AppIcon-1024.png.",
   "order": 80,
   "phase": "release",
-  "status": "open",
+  "status": "inprogress",
   "title": "Asset catalog app icon and privacy manifest",
   "type": "chore"
 }
