@@ -10,9 +10,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "MainScreen init builds the store layer again; the store opens, closes and reopens on the main menu with the credits label hidden while closed, Back restoring every button and border, and taps on the closed store passing through to Touch To Start.",
+  "resolvedDate": "2026-12-16",
   "severity": "high",
-  "status": "open",
+  "status": "resolved",
   "title": "Main menu Store button opens an empty screen"
 }

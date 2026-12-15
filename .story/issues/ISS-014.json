@@ -12,9 +12,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "saveGameData is idempotent (no += left), death records only the run's numbers, and the end screen build adds each run once to every lifetime total and the credit balance; the end screen now shows this run's time and distance and the main menu stats show lifetime totals.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Lifetime stats are inflated"
 }

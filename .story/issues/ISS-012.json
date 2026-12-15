@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "setShieldBoostValue: clamps the shield to 0...max so full (tested with ==) is reachable and recharging stops; death at <= 0 and the direct-writing damage methods still work.",
+  "resolvedDate": "2026-12-16",
   "severity": "high",
-  "status": "open",
+  "status": "resolved",
   "title": "Shield can charge past full without limit"
 }

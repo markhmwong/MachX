@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-017"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "Game observes UIApplicationWillResignActiveNotification from onEnter to onExit and opens the pause menu for a live run, with _isPaused and _isDead guards so pause: cannot run twice, and the menu is still up and working after returning from another app.",
+  "resolvedDate": "2026-12-16",
   "severity": "high",
-  "status": "open",
+  "status": "resolved",
   "title": "Returning from the background drops the player straight back into a moving run"
 }

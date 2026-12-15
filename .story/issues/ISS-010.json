@@ -10,9 +10,9 @@
   "relatedTickets": [
     "T-017"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "Tilt is ignored while paused (_isPaused) and after death (_isDead set in endGame), so the ship is no longer thrown sideways on resume.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Tilting while paused throws the ship sideways on resume"
 }

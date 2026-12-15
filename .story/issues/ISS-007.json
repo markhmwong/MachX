@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-016"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "MainScreen now signs in to Game Center once per launch (the helper ignores repeat calls) and the game-center entitlement is added; the sign-in pause only resumes what it paused and resumes when the sheet is gone, _lastError no longer leaks, and the leaderboard is not opened while signed out.",
+  "resolvedDate": "2026-12-16",
   "severity": "high",
-  "status": "open",
+  "status": "resolved",
   "title": "Scores never reach Game Center"
 }

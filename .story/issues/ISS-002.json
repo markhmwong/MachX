@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "Removed both checkInternetConnection calls and the _checkInitialNetworkStatus flag, so opening the store a second time from the end screen or main menu no longer hits an unrecognized selector.",
+  "resolvedDate": "2026-12-16",
   "severity": "critical",
-  "status": "open",
+  "status": "resolved",
   "title": "Opening the store a second time crashes"
 }

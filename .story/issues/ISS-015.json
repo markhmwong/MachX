@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "MainScreen, EndGame (Retry and Back to menu) and CompanyLayer set a _leaving flag when a transition starts and ignore further taps, and the main menu buttons stop taking touches during the fade.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Tapping twice starts two games"
 }

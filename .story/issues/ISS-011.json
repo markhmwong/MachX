@@ -10,9 +10,9 @@
   "relatedTickets": [
     "T-013"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "The missile delay is now a CCSequence of CCDelayTime and CCCallFunc run on the Game layer, so pauseSchedulerAndActions holds it while paused.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Missiles keep arriving while paused"
 }
