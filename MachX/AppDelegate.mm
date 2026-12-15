@@ -61,6 +61,7 @@
 //   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
 //   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
 //   -uiAuditSignIn YES   hands the Game Center handler a sheet at 3 s and dismisses it at 7 s
+//   -uiAuditTotals YES   logs the lifetime totals at launch and every 2 s
 //   -uiAuditExit N   quits after N seconds (relaunch checks)
 // A touch with a fixed location, enough for the cocos2d dispatcher.
 @interface UIAuditTouch : UITouch
@@ -136,6 +137,12 @@
 	}
 }
 
++ (void)logTotals
+{
+	GameManager *save = [GameManager sharedGameManager];
+	NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d", (int)save.totalDistanceTraveled, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount);
+}
+
 + (void)logDirector
 {
 	NSLog(@"UIAUDIT director paused %d sheet %d", [CCDirector sharedDirector].isPaused, [CCDirector sharedDirector].presentedViewController != nil);
@@ -155,7 +162,7 @@
 	} else if (end) {
 		GameManager *save = [GameManager sharedGameManager];
 		NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
-		NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d", (int)save.totalDistanceTraveled, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount);
+		[self logTotals];
 		[end performSelector:@selector(Restart)];
 	}
 }
@@ -203,6 +210,11 @@
 			[[CCDirector sharedDirector] dismissViewControllerAnimated:YES completion:nil];
 		});
 		[NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(logDirector) userInfo:nil repeats:YES];
+	}
+	if ([args boolForKey:@"uiAuditTotals"]) {
+		NSLog(@"UIAUDIT launch");
+		[self logTotals];
+		[NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(logTotals) userInfo:nil repeats:YES];
 	}
 	if ([args stringForKey:@"uiAuditTaps"])
 		[self scheduleTaps:[args stringForKey:@"uiAuditTaps"]];
