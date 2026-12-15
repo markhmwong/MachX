@@ -7,6 +7,7 @@
 //
 
 #import "cocos2d.h"
+#import <objc/runtime.h>
 
 #import "AppDelegate.h"
 #if DEBUG
@@ -62,6 +63,7 @@
 //   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
 //   -uiAuditSignIn YES   hands the Game Center handler a sheet at 3 s and dismisses it at 7 s
 //   -uiAuditTotals YES   logs the lifetime totals at launch and every 2 s
+//   -uiAuditCountScenes YES   logs every replaceScene:
 //   -uiAuditExit N   quits after N seconds (relaunch checks)
 // A touch with a fixed location, enough for the cocos2d dispatcher.
 @interface UIAuditTouch : UITouch
@@ -73,6 +75,19 @@
 - (CGPoint)previousLocationInView:(UIView *)view { return self.point; }
 - (UIView *)view { return nil; }
 - (NSUInteger)tapCount { return 1; }
+@end
+
+// Counts scene changes so tap-spam checks have a number to read.
+@interface CCDirector (UIAudit)
+@end
+
+@implementation CCDirector (UIAudit)
+- (void)uiAuditReplaceScene:(CCScene *)scene
+{
+	static int count = 0;
+	NSLog(@"UIAUDIT replaceScene %d %@", ++count, NSStringFromClass([scene class]));
+	[self uiAuditReplaceScene:scene]; // swizzled: runs the original
+}
 @end
 
 @interface UIAuditRouter : NSObject
@@ -140,7 +155,7 @@
 + (void)logTotals
 {
 	GameManager *save = [GameManager sharedGameManager];
-	NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d", (int)save.totalDistanceTraveled, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount);
+	NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d music off %d sfx off %d", (int)save.totalDistanceTraveled, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount, save.isMusicOff, save.isSoundEffectsOff);
 }
 
 + (void)logDirector
@@ -201,6 +216,11 @@
 	}
 	[save saveGameData];
 
+	if ([args boolForKey:@"uiAuditCountScenes"]) {
+		Method original = class_getInstanceMethod([CCDirector class], @selector(replaceScene:));
+		Method counting = class_getInstanceMethod([CCDirector class], @selector(uiAuditReplaceScene:));
+		method_exchangeImplementations(original, counting);
+	}
 	if ([args boolForKey:@"uiAuditSignIn"]) {
 		// Plays the part of GameKit: hands the sign-in handler a sheet, then dismisses it without a callback (a cancel).
 		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
