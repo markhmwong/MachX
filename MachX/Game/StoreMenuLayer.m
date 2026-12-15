@@ -648,7 +648,7 @@ typedef enum itemNumbers {
     
     //Disclaimer
 
-    _disclaimerLabel = [CCLabelTTF labelWithString:@"iCloud is currently not available in this version to backup your coins that you collect in game or buy from the store. Removing this app will result in you losing your stats, items and coins you collect or purchased." fontName:@"Walkway Bold" fontSize:15 dimensions:CGSizeMake(300, 200) hAlignment:kCCTextAlignmentCenter];
+    _disclaimerLabel = [CCLabelTTF labelWithString:@"Earn credits by collecting coins and surviving levels. Deleting the app deletes your credits, items and stats." fontName:@"Walkway Bold" fontSize:15 dimensions:CGSizeMake(300, 200) hAlignment:kCCTextAlignmentCenter];
     _disclaimerLabel.tag = kDisclaimerLabel;
     _disclaimerLabel.position = ccp(winSize.width / 2, winSize.height / 2);
     [_pageOne addChild:_disclaimerLabel z:kDarkenLayer + 1];
@@ -658,8 +658,6 @@ typedef enum itemNumbers {
     darkenScreen.tag = kDarkenScreenTag;
     [_pageOne addChild:darkenScreen z:kDarkenLayer];
     [darkenScreen runAction:[CCFadeTo actionWithDuration:0.3f opacity:100]];
-    
-    _disclaimerButton.opacity = 255;
     
     //OK Button
     CCLabelTTF *okLabel = [CCLabelTTF labelWithString:@"OK" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
@@ -720,7 +718,7 @@ typedef enum itemNumbers {
     //PURCHASE ITEMS (spent with credits earned in play)
     _pageThree = [CCLayer node];
     
-    CCLabelTTF *itemTitleLabel = [CCLabelTTF labelWithString:@"Purchase Items" fontName:@font fontSize:15 dimensions:CGSizeMake(150, 150) hAlignment:kCCTextAlignmentCenter];
+    CCLabelTTF *itemTitleLabel = [CCLabelTTF labelWithString:@"Buy an Item" fontName:@font fontSize:15 dimensions:CGSizeMake(150, 150) hAlignment:kCCTextAlignmentCenter];
     itemTitleLabel.position = ccp(160, 372);
     [_pageThree addChild:itemTitleLabel];
     
@@ -894,13 +892,13 @@ typedef enum itemNumbers {
             _itemState = kCreditMagnet;
             [_itemTitleLabel setString:@"Magnet"];
             [priceLabel setString:[NSString stringWithFormat:@"%d Credits", kCreditMagnetPrice]];
-            [descriptionLabel setString:@"Buy this magnet, become attractive and collect all kinds of credits! Lasts until death."];
+            [descriptionLabel setString:@"Buy this magnet, become attractive and collect all kinds of credits! Lasts for one run."];
             break;
         case kDoubleCredits:
             _itemState = kDoubleCredits;
             [_itemTitleLabel setString:@"Double Credits"];
             [priceLabel setString:[NSString stringWithFormat:@"%d Credits", kDoubleCreditsPrice]];
-            [descriptionLabel setString:@"Using this gives you double the credits! Lasts until death."];
+            [descriptionLabel setString:@"Using this gives you double the credits! Lasts for one run."];
             break;
         case kExtraLife:
             _itemState = kExtraLife;
@@ -924,7 +922,6 @@ typedef enum itemNumbers {
         [_pageThree removeChildByTag:kConfirmationMenu cleanup:YES];
         [_pageThree removeChildByTag:kDarkenScreenTag cleanup:YES];
         [_pageThree removeChildByTag:kPriceLabel cleanup:YES];
-        [_itemTitleLabel setString:@""];
         [_pageThree removeChildByTag:kItemTitleLabel cleanup:YES];
         [_pageThree removeChildByTag:kConfirmPurchaseMenu cleanup:YES];
         [_pageThree removeChildByTag:kPurchaseStatusLabel cleanup:YES];
@@ -951,7 +948,6 @@ typedef enum itemNumbers {
         [_pageThree removeChildByTag:kConfirmationMenu cleanup:YES];
         [_pageThree removeChildByTag:kDarkenScreenTag cleanup:YES];
         [_pageThree removeChildByTag:kPriceLabel cleanup:YES];
-        [_itemTitleLabel setString:@""];
         [_pageThree removeChildByTag:kItemTitleLabel cleanup:YES];
         [_pageThree removeChildByTag:kConfirmPurchaseMenu cleanup:YES];
         [_pageThree removeChildByTag:kPurchaseStatusLabel cleanup:YES];
@@ -1024,7 +1020,7 @@ typedef enum itemNumbers {
         }
         [_coinLabel setString:[NSString stringWithFormat:@"%d", [GameManager sharedGameManager].totalCredits]];
         
-        [purchaseStatusLabel setString:@"Purchased"];
+        [purchaseStatusLabel setString:@"Bought"];
         //save item stock
         [[GameManager sharedGameManager] saveGameData];
     }
@@ -1034,7 +1030,7 @@ typedef enum itemNumbers {
         [_pageThree removeChildByTag:kPriceLabel cleanup:YES];
         [_pageThree removeChildByTag:kItemTitleLabel cleanup:YES];
         
-        [purchaseStatusLabel setString:@"Insufficient Credits"];
+        [purchaseStatusLabel setString:@"Not enough credits"];
     }
     
     CCLabelTTF *okLabel = [CCLabelTTF labelWithString:@"OK" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
