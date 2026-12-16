@@ -10,9 +10,9 @@
   "relatedTickets": [
     "T-014"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "The GL view fills the whole screen, MXSafeTop/MXSafeBottom expose the insets in design points, the HUD, title, buttons and store furniture sit inside them, and walls, missiles and laser emitters spawn just above the top of the taller screen.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Black bars above and below the game"
 }

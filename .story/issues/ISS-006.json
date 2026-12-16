@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-014"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "The MACH X title is centred on 160, Touch To Start pulses between 110 and 255 opacity, and Play Count and the buttons are lifted clear of the bottom edge and each other.",
+  "resolvedDate": "2026-12-16",
   "severity": "medium",
-  "status": "open",
+  "status": "resolved",
   "title": "Main menu title off centre, Touch To Start fades out completely, Play Count on the bottom edge"
 }

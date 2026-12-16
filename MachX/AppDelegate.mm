@@ -62,6 +62,7 @@
 //   -uiAuditLoop YES   steers at random and restarts every finished run
 //   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
 //   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
+//   -uiAuditDismiss N   dismisses whatever the director presents (an alert, a sheet) after N seconds and logs the director state
 //   -uiAuditSignIn YES   hands the Game Center handler a sheet at 3 s and dismisses it at 7 s
 //   -uiAuditTotals YES   logs the lifetime totals at launch and every 2 s
 //   -uiAuditCountScenes YES   logs every replaceScene:
@@ -222,6 +223,8 @@
 {
 	NSUserDefaults *args = [NSUserDefaults standardUserDefaults];
 	GameManager *save = [GameManager sharedGameManager];
+	// Touches arrive in the view's bounds and cocos2d converts them with winSize, so the two must agree at the first scene.
+	NSLog(@"UIAUDIT first scene: winSize %@, GL view bounds %@, safe top %.1f bottom %.1f", NSStringFromCGSize([CCDirector sharedDirector].winSize), NSStringFromCGRect([CCDirector sharedDirector].view.bounds), MXSafeTop(), MXSafeBottom());
 	if ([args objectForKey:@"uiAuditCredits"])
 		save.totalCredits = (int)[args integerForKey:@"uiAuditCredits"];
 	if ([args objectForKey:@"uiAuditHiScore"])
@@ -264,6 +267,15 @@
 		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(7 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
 			NSLog(@"UIAUDIT sign-in sheet dismissed");
 			[[CCDirector sharedDirector] dismissViewControllerAnimated:YES completion:nil];
+		});
+		[NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(logDirector) userInfo:nil repeats:YES];
+	}
+	if ([args objectForKey:@"uiAuditDismiss"]) {
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([args doubleForKey:@"uiAuditDismiss"] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			NSLog(@"UIAUDIT dismiss: presented %d, paused %d", [CCDirector sharedDirector].presentedViewController != nil, [CCDirector sharedDirector].isPaused);
+			[[CCDirector sharedDirector] dismissViewControllerAnimated:YES completion:^{
+				NSLog(@"UIAUDIT dismissed: presented %d, paused %d, animating %d", [CCDirector sharedDirector].presentedViewController != nil, [CCDirector sharedDirector].isPaused, [CCDirector sharedDirector].isAnimating);
+			}];
 		});
 		[NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(logDirector) userInfo:nil repeats:YES];
 	}

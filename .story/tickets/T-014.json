@@ -1,12 +1,12 @@
 {
   "blockedBy": [],
-  "completedDate": null,
+  "completedDate": "2026-12-16",
   "createdDate": "2026-12-14",
   "description": "Seen on the iPhone 17 simulator 2026-12-14: the MACH X title runs off the right edge, the game is letterboxed with black bars top and bottom, Touch To Start is almost invisible, and Play Count crowds the bottom edge. The 320pt design width is scaled up in MachXRootViewController; check every scene for the same problems.",
   "id": "T-014",
   "order": 20,
   "phase": "bugs",
-  "status": "open",
+  "status": "complete",
   "title": "Fix main menu layout on modern iPhones",
   "type": "task"
 }

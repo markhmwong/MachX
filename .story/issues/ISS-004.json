@@ -11,9 +11,9 @@
   "relatedTickets": [
     "T-014"
   ],
-  "resolution": null,
-  "resolvedDate": null,
+  "resolution": "Every background layer now gets enough tiles for the screen height (computed from winSize), the clouds butt edge to edge without their transparent last rows, and tints and fades reach every tile.",
+  "resolvedDate": "2026-12-16",
   "severity": "high",
-  "status": "open",
+  "status": "resolved",
   "title": "Background art is shorter than modern screens"
 }

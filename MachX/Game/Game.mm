@@ -2114,7 +2114,11 @@ typedef enum itemNumbers {
 // screen (the terrain holds the player screenW/3 above the bottom), so nothing pops into view on a taller screen.
 - (float) spawnDistance:(float)wanted {
     CGSize size = [CCDirector sharedDirector].winSize;
-    return MAX(wanted, size.height - size.width / 3 + 30);
+    float used = MAX(wanted, size.height - size.width / 3 + 30);
+#if DEBUG
+    NSLog(@"UIAUDIT spawn %.0f above the player (wanted %.0f), the top of the screen is %.0f above the player", used, wanted, size.height - size.width / 3);
+#endif
+    return used;
 }
 
 #pragma WallSpawner
