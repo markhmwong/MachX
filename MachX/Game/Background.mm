@@ -121,7 +121,7 @@
         }
         if (i == 0) {
             CGFloat step = tile.contentSize.height - inset;
-            count = (int)ceil((_winSize.height + 2) / step) + 1;
+            count = (int)ceil((_winSize.height + 6) / step) + 1; // 6 pt spare above the screen: the Game layer shakes by up to 3
             count = MAX(count, 2);
 #if DEBUG
             NSLog(@"UIAUDIT background %@ tile %.1fx%.1f, %d tiles for %.0f", file, tile.contentSize.width, tile.contentSize.height, count, _winSize.height);

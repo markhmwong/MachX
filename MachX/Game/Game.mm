@@ -147,10 +147,16 @@ typedef enum itemNumbers {
         [self addChild:_parallax z:-1];
 
         //colour BACKGROUND
-        _background = [CCLayerColor layerWithColor:ccc4(9, 54, 105, 255)];
+        // CCShake moves this whole layer by up to 3 pt, so the backings overhang the screen by 10 pt on every side
+        // (a winSize backing leaves a black strip at the edge mid-shake).
+        // (_winSize is not set until later in init.)
+        CGSize screen = [CCDirector sharedDirector].winSize;
+        _background = [CCLayerColor layerWithColor:ccc4(9, 54, 105, 255) width:screen.width + 20 height:screen.height + 20];
+        _background.position = ccp(-10, -10);
         [self addChild:_background z:-10];
         
-        _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
+        _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255) width:screen.width + 20 height:screen.height + 20];
+        _background2.position = ccp(-10, -10);
         [self addChild:_background2 z:-9];
         
         //SHOOTING STARS
