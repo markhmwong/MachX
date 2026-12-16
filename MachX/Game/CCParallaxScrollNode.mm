@@ -229,7 +229,8 @@ lead to divergence from an initial Y position for the parallax (eg. ground) if t
 		ccArrayFree(scrollOffsets);
 		scrollOffsets = nil;
 	}
-	
+	[batch release];
+	[super dealloc];
 }
 
 @end

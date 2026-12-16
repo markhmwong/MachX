@@ -16,7 +16,7 @@
 @synthesize sprite = _sprite;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint)position {
-	return [[self alloc] initWithSideWall:(Game*)game Position:(CGPoint)position];
+	return [[[self alloc] initWithSideWall:(Game*)game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithSideWall:(Game*)game Position:(CGPoint)position {
@@ -59,6 +59,12 @@
     pos.x = _posX * [Box2DHelper metersPerPoint];
     pos.y = (position.y) * [Box2DHelper metersPerPoint];
     _body->SetTransform(pos, 0);
+}
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_sprite release];
+    [super dealloc];
 }
 
 @end

@@ -33,11 +33,11 @@
 @synthesize isInvulnerable = _isInvulnerable;
 
 + (id) InitWithGame:(Game*)game {
-	return [[self alloc] initWithPlayer:(Game*)game];
+	return [[[self alloc] initWithPlayer:(Game*)game] autorelease];
 }
 
 + (id) InitWithTut:(Tutorial*) tut {
-    return [[self alloc] initWithPlayerTut:(Tutorial*)tut];
+    return [[[self alloc] initWithPlayerTut:(Tutorial*)tut] autorelease];
 }
 
 - (id) initWithPlayerTut:(Tutorial*)tut {
@@ -597,6 +597,12 @@
     [self addChild:death];
     
     [death runAction:[CCScaleTo actionWithDuration:1.2 scale:1]];
+}
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [super dealloc];
 }
 
 @end

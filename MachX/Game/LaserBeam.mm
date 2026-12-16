@@ -32,7 +32,7 @@ static float LaserTopRest(void) {
 @synthesize endLaserBeamEvent = _endLaserBeamEvent;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint) position tag:(int)tag {
-	return [[self alloc] initWithLaserBeam:(Game*)game Position:(CGPoint)position tag:tag];
+	return [[[self alloc] initWithLaserBeam:(Game*)game Position:(CGPoint)position tag:tag] autorelease];
 }
 
 - (id) initWithLaserBeam:(Game*)game Position:(CGPoint)position tag:(int)tag {
@@ -303,5 +303,12 @@ static float LaserTopRest(void) {
     self.position = ccp(40, 100);
 }
 
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [_spriteEmitterBottom release];
+    [_spriteEmitterTop release];
+    [super dealloc];
+}
 
 @end

@@ -23,7 +23,7 @@
 - (id) initWithSideWall:(Game*)game Position:(CGPoint)position;
 - (void) updatePosition:(CGPoint)position;
 
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (readwrite) b2Body * body;
 @property (nonatomic, strong) CCSprite *sprite;
 

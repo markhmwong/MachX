@@ -16,11 +16,11 @@
 @synthesize activeCoin = _activeCoin;
 
 + (id) InitCoinSingle:(Game*)game Position:(CGPoint)position {
-    return [[self alloc] initWithGameSingle:game Position:(CGPoint)position];
+    return [[[self alloc] initWithGameSingle:game Position:(CGPoint)position] autorelease];
 }
 
 + (id) InitCoinTen:(Game*)game Position:(CGPoint)position {
-    return [[self alloc] initWithGameTen:game Position:(CGPoint)position];
+    return [[[self alloc] initWithGameTen:game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithGameSingle:(Game*)game Position:(CGPoint)position {
@@ -111,5 +111,10 @@
     _spriteBody.position = p;
 }
 
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [super dealloc];
+}
 
 @end

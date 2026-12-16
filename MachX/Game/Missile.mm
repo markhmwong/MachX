@@ -17,7 +17,7 @@
 @synthesize spriteFlame = _spriteFlame;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint) position {
-	return [[self alloc] initWithMissile:(Game*)game Position:(CGPoint)position] ;
+	return [[[self alloc] initWithMissile:(Game*)game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithMissile:(Game*)game Position:(CGPoint) position {
@@ -70,6 +70,13 @@
     _spriteBody.position = p;
 //    _spriteFlame.position = p2;
     //self.position = p;
+}
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [_spriteFlame release];
+    [super dealloc];
 }
 
 @end

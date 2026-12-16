@@ -210,11 +210,6 @@ typedef enum itemNumbers {
         Powerup_Button.position = ccp(0,-190);
         //[Powerup_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:50], nil]];
         
-        _shieldButton = [CCHoldableMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Boost_Button.png"] holdBlock:^(id sender){_shieldEnabled = TRUE;} releaseBlock:^(id sender) {_shieldEnabled = FALSE;}];
-        _shieldButton.position = ccp(80,-190);
-        
-        _boostButton = [CCHoldableMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Boost_Button.png"] holdBlock:^(id sender){_boostEnabled = TRUE;} releaseBlock:^(id sender){_boostEnabled = TRUE;}];
-        
         //INITIALISE LASER BEAMS
         [self initialiseLaserBeamsOffscreen];
         
@@ -3363,12 +3358,39 @@ typedef enum itemNumbers {
     [_missileWarningArray addObject:missileWarning];
 }
 
+// A finished run is freed from here: the layer, the scene's other layers and the sprites under them go with it.
+// The world and the contact listener are C++ objects that nothing else owns. Their bodies' userData are unretained
+// sprite pointers, and no body is touched after this point.
 - (void) dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+
+    [_xpWallArray release];
+    [_xpWallCountArray release];
+    [_laserBeamArray release];
+    [_missileArray release];
+    [_missileWarningArray release];
+    [_explosionArray release];
+    [_shootingStarsLayer release]; // alloc/init in init, then added as a child
+
+    // retained by their properties (the walls and the powerups are plain ivars that only the terrain retains)
+    [_player release];
+    [_terrain release];
+    [_HUD release];
+    [_parallax release];
+    [_xpDetector release];
+    [_sideWallLeft release];
+    [_sideWallRight release];
+
     delete _world;
-	_world = NULL;
-	
-	delete m_debugDraw;
-	m_debugDraw = NULL;
+    _world = NULL;
+
+    delete m_debugDraw;
+    m_debugDraw = NULL;
+
+    delete _contactListener;
+    _contactListener = NULL;
+
+    [super dealloc];
 }
 
 @end

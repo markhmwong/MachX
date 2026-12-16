@@ -44,7 +44,7 @@
     BOOL darkenBG;
 }
 
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (nonatomic, assign) BOOL darkenBG;
 
 //+ (id) backgrounWithGame:(Game*)game;

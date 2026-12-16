@@ -18,7 +18,7 @@
 }*/
 
 + (id) background {
-    return [[self alloc] initWithBackground];
+    return [[[self alloc] initWithBackground] autorelease];
 }
 
 -(id) initWithBackground {
@@ -146,6 +146,13 @@
     [_borderGlowTiles release];
     [_pillarTiles release];
     [_lightTiles release];
+    // alloc/init in init, then added as children
+    [_parallax release];
+    [_parallax_Border release];
+    [_parallax_Pillar release];
+    [_parallax_Lights release];
+    [_parallax_LightBorder release];
+    [_env_clouds release];
     [super dealloc];
 }
 

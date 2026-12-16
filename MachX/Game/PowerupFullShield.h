@@ -18,7 +18,7 @@
 }
 
 @property (nonatomic, strong) CCSprite *spriteBody;
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (readwrite) b2Body *body;
 
 + (id) InitFullShield:(Game*)game Position:(CGPoint)position;

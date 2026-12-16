@@ -87,8 +87,8 @@
 @property (nonatomic, strong) CCSprite *spriteBody;
 @property (nonatomic, strong) CCSprite *jetThrusters;
 @property (readwrite) b2Body * body;
-@property (nonatomic, strong) Game *game;
-@property (nonatomic, strong) Tutorial *tut;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
+@property (nonatomic, assign) Tutorial *tut; // back-pointer to the owner: not retained
 @property (nonatomic) BOOL hitWall;
 @property (nonatomic) BOOL hitExplosion;
 @property (nonatomic, assign) BOOL levelUp;

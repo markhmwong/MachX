@@ -172,18 +172,19 @@
 {
 	static int runs = 0;
 	static CGFloat tilt = 0;
-	static EndGame *loggedEnd = nil;
+	static BOOL runPending = YES; // a run has finished and not been logged yet (not keyed on the EndGame's address, which is reused once it is freed)
 	Game *game = [self layerOfClass:[Game class]];
 	EndGame *end = [self layerOfClass:[EndGame class]];
 	if (game) {
+		runPending = YES;
 		if (arc4random() % 8 == 0)
 			tilt = ((int)(arc4random() % 101) - 50) / 100.0;
 		CMAcceleration a = { tilt, 0, 0 };
 		[game accelerometerDidAccelerate:a];
 	} else if (end) {
 		// Logged once per end screen, but Retry is pressed every tick of the fade to prove extra taps are ignored.
-		if (end != loggedEnd) {
-			loggedEnd = end;
+		if (runPending) {
+			runPending = NO;
 			GameManager *save = [GameManager sharedGameManager];
 			NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
 			[self logTotals];
