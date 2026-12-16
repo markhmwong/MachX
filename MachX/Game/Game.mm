@@ -95,7 +95,7 @@ typedef enum itemNumbers {
         _enableMachWaveAfterDelay = TRUE;
         _newSpawnPosition = 0;
         _prevSpawnPosition = 0;
-        _offscreenSpawnPosY = 400;
+        _offscreenSpawnPosY = [self spawnDistance:400];
         _terrainMovement = 0;
         _eventType = 1;
         
@@ -216,7 +216,7 @@ typedef enum itemNumbers {
         
         CCMenuItemSprite *Pause_Button = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Pause-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Pause-hd.png"] target:self selector:@selector(pause:)];
         Pause_Button.scale = 0.3f;
-        Pause_Button.position = ccp(20, _winSize.height * 0.95);
+        Pause_Button.position = ccp(20, MXTopY(28.5));
         Pause_Button.tag = 1;
         //[Pause_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:1], nil]];
         
@@ -225,7 +225,7 @@ typedef enum itemNumbers {
         [self addChild:_ingameMenu];
         
         _pauseBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-        _pauseBorder.position = ccp(20, _winSize.height * 0.95);
+        _pauseBorder.position = ccp(20, MXTopY(28.5));
         _pauseBorder.scale = 0.3f;
         _pauseBorder.tag = 2;
         [_pauseBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
@@ -262,17 +262,17 @@ typedef enum itemNumbers {
 
 - (void) showTiltTutorial {
     _tiltLeft = [CCSprite spriteWithFile:@"TiltLeft-hd.png"];
-    _tiltLeft.position = ccp(_winSize.width * 0.25, _winSize.height * 0.55);
+    _tiltLeft.position = ccp(_winSize.width * 0.25, MXSafeY(0.55));
     [self addChild:_tiltLeft];
     [_tiltLeft runAction:[CCSequence actions:[CCRepeat actionWithAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.5], [CCFadeOut actionWithDuration:0.5], nil] times:4], [CCFadeOut actionWithDuration:2.0f], nil]];
 
     _tiltRight = [CCSprite spriteWithFile:@"TiltLeft-hd.png"];
-    _tiltRight.position = ccp(_winSize.width * 0.75, _winSize.height * 0.55);
+    _tiltRight.position = ccp(_winSize.width * 0.75, MXSafeY(0.55));
     _tiltRight.flipX = TRUE;
     [self addChild:_tiltRight];
     [_tiltRight runAction:[CCSequence actions:[CCRepeat actionWithAction:[CCSequence actions:[CCFadeOut actionWithDuration:0.5], [CCFadeIn actionWithDuration:0.5], nil] times:4], [CCFadeOut actionWithDuration:2.0f], nil]];
     _tiltText = [CCLabelTTF labelWithString:@"TILT\nAND\nTOUCH" fontName:@font fontSize:20 dimensions:CGSizeMake(110, 90) hAlignment:kCCTextAlignmentCenter];
-    _tiltText.position = ccp(_winSize.width * 0.5, _winSize.height * 0.53);
+    _tiltText.position = ccp(_winSize.width * 0.5, MXSafeY(0.53));
     [self addChild:_tiltText];
     [_tiltText runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeOut actionWithDuration:2.0f], nil]];
     
@@ -2110,6 +2110,13 @@ typedef enum itemNumbers {
     time += dt;
 }
 
+// How far above the player a wall or missile spawns: the distance wanted, but at least far enough to start just above the top of the
+// screen (the terrain holds the player screenW/3 above the bottom), so nothing pops into view on a taller screen.
+- (float) spawnDistance:(float)wanted {
+    CGSize size = [CCDirector sharedDirector].winSize;
+    return MAX(wanted, size.height - size.width / 3 + 30);
+}
+
 #pragma WallSpawner
 
 - (void) spawnRandomWall {
@@ -2128,7 +2135,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 400;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 400];
 
             if ([self moveWallDecision]) {
                 if (_machLevel >= 0) {
@@ -2210,7 +2217,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -2336,7 +2343,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -2452,7 +2459,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -3326,7 +3333,7 @@ typedef enum itemNumbers {
 }
 
 - (void) missile {
-    _missile = [Missile InitWithGame:self Position:ccp(_reticleX, [_player getPositionY] + 500)];
+    _missile = [Missile InitWithGame:self Position:ccp(_reticleX, [_player getPositionY] + [self spawnDistance:500])];
     [_terrain addChild:_missile];
     [_missileArray addObject:_missile];
     

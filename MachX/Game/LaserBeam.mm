@@ -8,6 +8,18 @@
 
 #import "LaserBeam.h"
 
+// The art was drawn for a 480 pt screen. This node sits 80 above the player, and the terrain holds the player
+// screenW/3 above the bottom, so the top of the screen is this far above the node. The top emitter rests 126
+// below it, as it did on 480 (167), and flies in from 107 above it (was 400), so its trip is the same length on any screen.
+static float LaserScreenTop(void) {
+    CGSize size = [CCDirector sharedDirector].winSize;
+    return size.height - size.width / 3 - 80;
+}
+
+static float LaserTopRest(void) {
+    return MAX(167.0f, LaserScreenTop() - 126);
+}
+
 @implementation LaserBeam
 @synthesize spriteBody = _spriteBody;
 @synthesize game = _game;
@@ -34,6 +46,12 @@
         self.spriteBody = [CCSprite spriteWithFile:@"LaserBeam-hd.png"];
         self.spriteBody.opacity = 0;
         self.spriteBody.tag = tag;
+        // The beam runs from the bottom emitter to the top one. The hit area stays around the player, who is
+        // always 80 below this node, so it matches what is drawn wherever the player can be.
+        float beamTop = LaserTopRest() + 29.5f;
+        float beamBottom = -196.5f;
+        _spriteBody.scaleY = (beamTop - beamBottom) / _spriteBody.contentSize.height;
+        _spriteBody.position = ccp(0, (beamTop + beamBottom) / 2);
         [self addChild:_spriteBody z:-1];
         
         [self addBody:_pos];
@@ -118,13 +136,13 @@
     
     self.spriteEmitterTop = [CCSprite spriteWithFile:@"Emitter1.png"];
     self.spriteEmitterTop.flipY = TRUE;
-    self.spriteEmitterTop.position = ccp(0, 400);
+    self.spriteEmitterTop.position = ccp(0, MAX(400.0f, LaserScreenTop() + 107));
     self.spriteEmitterTop.tag = 2;
     [self addChild:_spriteEmitterTop];
     
     //Pick a random beamType
     //Top first then bottom
-    [_spriteEmitterTop runAction:[CCMoveTo actionWithDuration:1.4f position:ccp(0, 167)]];
+    [_spriteEmitterTop runAction:[CCMoveTo actionWithDuration:1.4f position:ccp(0, LaserTopRest())]];
     switch (arc4random() % 3 + 1) {
         case 1:
             [_spriteEmitterBottom runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.4f], [CCMoveTo actionWithDuration:0.8f position:ccp(0, -167)], [CCCallFuncN actionWithTarget:self selector:@selector(spawnBeamType1)], nil]];
