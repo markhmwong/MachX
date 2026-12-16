@@ -84,7 +84,6 @@
 	GLESDebugDraw *m_debugDraw;		// strong ref
     CCLayerColor *_background;
     CCLayerColor *_background2;
-    id _flash;
     ShootingStars *_shootingStarsLayer;
     
     //HUDLayer
@@ -106,6 +105,8 @@
     
     //Player Stuff
     float _rechargeDelay;
+    BOOL _isPaused;
+    BOOL _isDead;
     BOOL _startRecharge;
     BOOL _recharge;
     BOOL _checkIfShieldIsCritical;

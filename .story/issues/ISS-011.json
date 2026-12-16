@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-011",
+  "impact": "The missile uses performSelector:afterDelay:, which ignores the pause. Use a cocos2d action that pauses with the layer.",
+  "location": [
+    "MachX/Game/Game.mm:3288"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "The missile delay is now a CCSequence of CCDelayTime and CCCallFunc run on the Game layer, so pauseSchedulerAndActions holds it while paused.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Missiles keep arriving while paused"
+}

@@ -1,0 +1,14 @@
+{
+  "blockedBy": [
+    "T-004"
+  ],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Game.mm is 3330 lines doing spawning, collisions, input, HUD updates, powerups, scoring and scene flow. Pull out spawning (EnemyHelper already partial), collision handling (MyContactListener), powerup/debuff effects, and run scoring into their own classes with a small Game coordinator. Behaviour must stay the same: verify with a play-through before and after.",
+  "id": "T-007",
+  "order": 40,
+  "phase": "arch",
+  "status": "open",
+  "title": "Split Game.mm into focused systems",
+  "type": "task"
+}

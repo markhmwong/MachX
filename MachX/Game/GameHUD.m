@@ -30,20 +30,20 @@
         _extraLifeIcon = [CCSprite spriteWithFile:@"ExtraLife-hd.png"];
         _extraLifeIcon.opacity = 50;
         _extraLifeIcon.scale = 0.5;
-        _extraLifeIcon.position = ccp(_winSize.width * 0.41, _winSize.height * 0.95);
+        _extraLifeIcon.position = ccp(_winSize.width * 0.41, MXTopY(28.5));
         [self addChild:_extraLifeIcon];
         
         _doubleCreditIcon = [CCSprite spriteWithFile:@"DoubleCredits-hd.png"];
         _doubleCreditIcon.opacity = 50;
         _doubleCreditIcon.scale = 0.5;
-        _doubleCreditIcon.position = ccp(_winSize.width * 0.50, _winSize.height * 0.95);
+        _doubleCreditIcon.position = ccp(_winSize.width * 0.50, MXTopY(28.5));
 
         [self addChild:_doubleCreditIcon];
         
         _magnetIcon = [CCSprite spriteWithFile:@"CreditMagnet-hd.png"];
         _magnetIcon.opacity = 50;
         _magnetIcon.scale = 0.5;
-        _magnetIcon.position = ccp(_winSize.width * 0.59, _winSize.height * 0.95);
+        _magnetIcon.position = ccp(_winSize.width * 0.59, MXTopY(28.5));
         [self addChild:_magnetIcon];
         
         _newHiScore = [CCLabelTTF labelWithString:@"New HiScore!" fontName:@font fontSize:15 dimensions:CGSizeMake(50,50) hAlignment:kCCTextAlignmentCenter];
@@ -150,13 +150,13 @@
 - (void) energyBar {
     _energyBarBorder = [CCSprite spriteWithFile:@"EnergyBar-hd.png"];
     _energyBarBorder.opacity = 50;
-    _energyBarBorder.position = ccp(160, _winSize.height * 0.895);
+    _energyBarBorder.position = ccp(160, MXTopY(59.8));
     [self addChild:_energyBarBorder];
     
     _energyBar = [CCProgressTimer progressWithSprite:[CCSprite spriteWithFile:@"EnergyBar-hd.png"]];
     _energyBar.type = kCCProgressTimerTypeBar;
     _energyBar.percentage = 100;
-    _energyBar.position = ccp(160, _winSize.height * 0.9);
+    _energyBar.position = ccp(160, MXTopY(57));
     _energyBar.midpoint = ccp(0,300);
     _energyBar.barChangeRate = ccp(1, 0);
     [self addChild:_energyBar];
@@ -209,13 +209,13 @@
     _powerupRadialTimer.color = ccc3(40, 40, 40);
     _powerupRadialTimer.type = kCCProgressTimerTypeRadial;
     _powerupRadialTimer.percentage = 0;
-    _powerupRadialTimer.position = ccp(160, 50);
+    _powerupRadialTimer.position = ccp(160, 50 + MXSafeBottom());
     [self addChild:_powerupRadialTimer z:2];
 }
 
 - (void) powerupSprite:(NSString *) spriteName {
     _powerupSprite = [CCSprite spriteWithFile:[spriteName stringByAppendingString:@".png"]];
-    _powerupSprite.position = ccp(160, 50);
+    _powerupSprite.position = ccp(160, 50 + MXSafeBottom());
     _powerupSprite.opacity = 0;
     [self addChild:_powerupSprite];
     [_powerupSprite runAction:[CCFadeIn actionWithDuration:0.4f]];

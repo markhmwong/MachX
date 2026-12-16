@@ -1,0 +1,13 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Play every screen (company logo, main menu, tutorial, game, end game, store, settings, Game Center) on iPhone SE (3rd gen), a standard iPhone, a Pro Max, and iPad if supported, plus a physical device for tilt. Use /ui-audit for layout. File each bug as a storybloq issue with steps and fix it in the existing code: the redesign is deferred until after release, so keep fixes small. 2026-12-16: simulator sweep done on iPhone SE (3rd gen), 17, 18 Pro Max and iPad. 19 issues filed and resolved (ISS-001 to ISS-019). Left: play-through on a physical iPhone.",
+  "displayId": "T-013",
+  "id": "T-013",
+  "order": 10,
+  "phase": "bugs",
+  "status": "inprogress",
+  "title": "Bug sweep: full play-through on every device size",
+  "type": "task"
+}

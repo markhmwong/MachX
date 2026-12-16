@@ -51,7 +51,7 @@ typedef enum itemNumbers {
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	MainScreen *layer = [[MainScreen alloc] init];
+	MainScreen *layer = [[[MainScreen alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];
@@ -64,7 +64,8 @@ typedef enum itemNumbers {
 -(id) init
 {
 	if ((self=[super init])) {
-//        [[GameKitHelper sharedGameKitHelper] authenticateLocalPlayer];
+        // The helper ignores every call after the first, so this signs in once per launch.
+        [[GameKitHelper sharedGameKitHelper] authenticateLocalPlayer];
         [[GameManager sharedGameManager] loadGameData];
 
         [self addImagesToCache];
@@ -77,8 +78,6 @@ typedef enum itemNumbers {
         [self addChild:_background z:-10];
         _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
         [self addChild:_background2 z:-9];
-        
-        _flash = [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
         
         [_background runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:20 red:40 green:60 blue:135], [CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:15 red:30 green:40 blue:80], nil]]];
         
@@ -104,7 +103,7 @@ typedef enum itemNumbers {
         //[self introScene];
         [self parallaxBG];
         [self schedule:@selector(update:)];
-//        [self storeLayer];
+        [self storeLayer];
         [self settingsLayer];
         [self playCount];
         [self menu];
@@ -132,7 +131,8 @@ typedef enum itemNumbers {
     //NSString *playCountStr = [NSString stringWithFormat:@"Play Count: %d", playCount];
     //int playCount = [SDCloudUserDefaults]
     _playCountLabel = [CCLabelTTF labelWithString:[NSString stringWithFormat:@"Play Count: %d", [GameManager sharedGameManager].playCount] fontName:@font fontSize:14 dimensions:CGSizeMake(300, 30) hAlignment:kCCTextAlignmentCenter];
-    _playCountLabel.position = ccp(160, 0);
+    // Text sits at the top of its box, so this puts it a little above the safe bottom and clear of the buttons.
+    _playCountLabel.position = ccp(160, MXSafeBottom() + 16);
     [self addChild:_playCountLabel];
 }
 
@@ -161,49 +161,49 @@ typedef enum itemNumbers {
     [title_fill runAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.2], [CCDelayTime actionWithDuration:0.2f], [CCFadeTo actionWithDuration:0.3 opacity:20], nil]];
     
     CCSprite *titleM_outline = [CCSprite spriteWithFile:@"titleM_outline-hd.png"];
-    titleM_outline.position = ccp(60, _winSize.height * 0.81);
+    titleM_outline.position = ccp(48, MXSafeY(0.81));
     titleM_outline.opacity = 0;
     [_titleLayer addChild:titleM_outline];
     
     CCSprite *titleA_outline = [CCSprite spriteWithFile:@"titleA_outline-hd.png"];
-    titleA_outline.position = ccp(95, _winSize.height * 0.81);
+    titleA_outline.position = ccp(83, MXSafeY(0.81));
     titleA_outline.opacity = 0;
     [_titleLayer addChild:titleA_outline];
     
     CCSprite *titleC_outline = [CCSprite spriteWithFile:@"titleC_outline-hd.png"];
-    titleC_outline.position = ccp(135, _winSize.height * 0.81);
+    titleC_outline.position = ccp(123, MXSafeY(0.81));
     titleC_outline.opacity = 0;
     [_titleLayer addChild:titleC_outline];
     
     CCSprite *titleH_outline = [CCSprite spriteWithFile:@"titleH_outline-hd.png"];
-    titleH_outline.position = ccp(165, _winSize.height * 0.81);
+    titleH_outline.position = ccp(153, MXSafeY(0.81));
     titleH_outline.opacity = 0;
     [_titleLayer addChild:titleH_outline];
     
     CCSprite *titleM_fill = [CCSprite spriteWithFile:@"titleM_fill-hd.png"];
-    titleM_fill.position = ccp(70, _winSize.height * 0.81);
+    titleM_fill.position = ccp(58, MXSafeY(0.81));
     titleM_fill.opacity = 0;
     [_titleLayer addChild:titleM_fill];
     
     CCSprite *titleA_fill = [CCSprite spriteWithFile:@"titleA_fill-hd.png"];
-    titleA_fill.position = ccp(105, _winSize.height * 0.81);
+    titleA_fill.position = ccp(93, MXSafeY(0.81));
     titleA_fill.opacity = 0;
     [_titleLayer addChild:titleA_fill];
     
     CCSprite *titleC_fill = [CCSprite spriteWithFile:@"titleC_fill-hd.png"];
-    titleC_fill.position = ccp(145, _winSize.height * 0.81);
+    titleC_fill.position = ccp(133, MXSafeY(0.81));
     titleC_fill.opacity = 0;
     [_titleLayer addChild:titleC_fill];
     
     CCSprite *titleH_fill = [CCSprite spriteWithFile:@"titleH_fill-hd.png"];
-    titleH_fill.position = ccp(175, _winSize.height * 0.81);
+    titleH_fill.position = ccp(163, MXSafeY(0.81));
     titleH_fill.opacity = 0;
     [_titleLayer addChild:titleH_fill];
     
-    [titleM_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.25], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(70, _winSize.height * 0.81)], nil], nil]];
-    [titleA_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.45], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(105, _winSize.height * 0.81)], nil], nil]];
-    [titleC_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.65], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(145, _winSize.height * 0.81)], nil], nil]];
-    [titleH_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.85], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(175, _winSize.height * 0.81)], nil], nil]];
+    [titleM_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.25], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(58, MXSafeY(0.81))], nil], nil]];
+    [titleA_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.45], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(93, MXSafeY(0.81))], nil], nil]];
+    [titleC_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.65], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(133, MXSafeY(0.81))], nil], nil]];
+    [titleH_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.85], [CCSpawn actions:[CCFadeTo actionWithDuration:0.2 opacity:255], [CCMoveTo actionWithDuration:0.2 position:ccp(163, MXSafeY(0.81))], nil], nil]];
     
     [titleM_fill runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.25], [CCFadeIn actionWithDuration:0.25], [CCDelayTime actionWithDuration:0.4], [CCFadeTo actionWithDuration:0.25 opacity:50], nil]];
     [titleA_fill runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.25], [CCFadeIn actionWithDuration:0.25], [CCDelayTime actionWithDuration:0.4], [CCFadeTo actionWithDuration:0.25 opacity:50], nil]];
@@ -211,23 +211,23 @@ typedef enum itemNumbers {
     [titleH_fill runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.25], [CCFadeIn actionWithDuration:0.25], [CCDelayTime actionWithDuration:0.4], [CCFadeTo actionWithDuration:0.25 opacity:50], nil]];
     
     CCSprite *titleX_outline = [CCSprite spriteWithFile:@"titleX_outline-hd.png"];
-    titleX_outline.position = ccp(230, _winSize.height * 0.83);
+    titleX_outline.position = ccp(218, MXSafeY(0.83));
     titleX_outline.opacity = 0;
     [_titleLayer addChild:titleX_outline];
     
     CCSprite *titleX_fill = [CCSprite spriteWithFile:@"titleX_fill-hd.png"];
-    titleX_fill.position = ccp(245, _winSize.height * 0.83);
+    titleX_fill.position = ccp(233, MXSafeY(0.83));
     titleX_fill.opacity = 0;
     [_titleLayer addChild:titleX_fill];
     
-    [titleX_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.05], [CCMoveTo actionWithDuration:0.2 position:ccp(245, _winSize.height * 0.83)], nil]];
+    [titleX_outline runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.05], [CCMoveTo actionWithDuration:0.2 position:ccp(233, MXSafeY(0.83))], nil]];
     
     [titleX_outline runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.1], [CCFadeTo actionWithDuration:0.2 opacity:150], [CCFadeTo actionWithDuration:0.2 opacity:255], nil]]];
     [titleX_fill runAction:[CCSequence actions:[CCDelayTime actionWithDuration:1.25], [CCFadeIn actionWithDuration:0.2], [CCDelayTime actionWithDuration:0.4], [CCFadeTo actionWithDuration:0.3 opacity:50], nil]];
     
     CCLabelTTF *startLabel = [CCLabelTTF labelWithString:@"Touch\nTo\nStart" fontName:@font fontSize:30 dimensions:CGSizeMake(150, 150) hAlignment:kCCTextAlignmentCenter];
-    startLabel.opacity = 0;
-    startLabel.position = ccp(160, _winSize.height * 0.31);
+    startLabel.opacity = 110;
+    startLabel.position = ccp(160, MXSafeY(0.31));
     [_titleLayer addChild:startLabel];
     
     [startLabel runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.8], [CCFadeOut actionWithDuration:0.8], nil]]];
@@ -235,7 +235,7 @@ typedef enum itemNumbers {
     NSString *hiScoreStr = [NSString stringWithFormat:@"Hi-Score\n%d", [GameManager sharedGameManager].hiScore];
     
     CCLabelTTF *hiScoreLabel = [CCLabelTTF labelWithString:hiScoreStr fontName:@font fontSize:13 dimensions:CGSizeMake(150, 30) hAlignment:kCCTextAlignmentCenter];
-    hiScoreLabel.position = ccp(_winSize.width / 2, _winSize.height * 0.60);
+    hiScoreLabel.position = ccp(_winSize.width / 2, MXSafeY(0.60));
     [_titleLayer addChild:hiScoreLabel];
     //[self schedule:@selector(update:)];
 }
@@ -244,6 +244,11 @@ typedef enum itemNumbers {
     self.parallax = [Background background];
     [self addChild:_parallax z:-1];
     [_parallax darkenWallsMainMenu];
+}
+
+// Built fresh for every use: an action is autoreleased, and one object can't run twice in a sequence.
+- (CCFiniteTimeAction *) flashAction {
+    return [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
 }
 
 - (void) update:(ccTime)dt {
@@ -257,10 +262,10 @@ typedef enum itemNumbers {
     
     if (arc4random() % 800 + 1 == 5) {
         if (arc4random() % 2 + 1) {
-            [_background2 runAction:[CCSequence actions:_flash, _flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], [self flashAction], nil]];
         }
         else {
-            [_background2 runAction:[CCSequence actions:_flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], nil]];
         }
     }
     
@@ -268,9 +273,11 @@ typedef enum itemNumbers {
 
 - (void)ccTouchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
     //make stars fly by faster before going to the game
-    if (_canStartGame) {
+    if (_canStartGame && !_leaving) {
+        //taps during the fade must not build another game
+        _leaving = TRUE;
+        _mainMenu.isTouchEnabled = FALSE;
         //_increaseSpeed = TRUE;
-        [_storeMenuLayer stopReachability];
         [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a"];
         //[self performSelector:@selector(nextScene) withObject:self afterDelay:1.5];
         [[CCDirector sharedDirector] replaceScene:[CCTransitionFade transitionWithDuration:2.5f scene:[Game scene] withColor:ccc3(0, 0, 0)]];
@@ -351,7 +358,7 @@ typedef enum itemNumbers {
     _settingsMenu.isTouchEnabled = FALSE;
     [_settingsLayer runAction:[CCFadeOut actionWithDuration:0.3f]];
     
-    NSString *statsNameStr = [NSString stringWithFormat:@"Obstacles Dodged\n%d\nCredits Collected\n%d\nPowerups Collected\n%d\nTime Survived\n%d\nTotal Distance\n%d", [GameManager sharedGameManager].totalObstaclesPassed, [GameManager sharedGameManager].totalCreditsCollected, [GameManager sharedGameManager].totalPowerupsCollected, [GameManager sharedGameManager].totalTimePlayed, [GameManager sharedGameManager].totalDistanceTraveled];
+    NSString *statsNameStr = [NSString stringWithFormat:@"Obstacles Dodged\n%d\nCredits Collected\n%d\nPowerups Collected\n%d\nTime Survived\n%d\nTotal Distance\n%d", [GameManager sharedGameManager].totalObstaclesPassed, [GameManager sharedGameManager].totalCreditsCollected, [GameManager sharedGameManager].totalPowerupsCollected, [GameManager sharedGameManager].totalTimePlayed, [GameManager sharedGameManager].totalDistance];
     CCLabelTTF *statsNameLabel = [CCLabelTTF labelWithString:statsNameStr fontName:@font fontSize:20 dimensions:CGSizeMake(200, _winSize.height) hAlignment:kCCTextAlignmentCenter];
     statsNameLabel.position = ccp(_winSize.width / 2, _winSize.height / 4);
     statsNameLabel.tag = kStatsNameLabel;
@@ -422,13 +429,16 @@ typedef enum itemNumbers {
 }
 
 - (void) menu {    
+    // The buttons sit above the Play Count line, which sits above the home indicator.
+    CGFloat buttonY = MXSafeBottom() + 78;
+    
     //STORE BUTTON
     CCMenuItemSprite *storeButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Store-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Store-hd.png"] target:self selector:@selector(store:)];
-    storeButton.position = ccp(70, 50);
+    storeButton.position = ccp(70, buttonY);
     storeButton.color = ccc3(255, 0, 0);
     storeButton.tag = kStoreButton;
     CCSprite *storeBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    storeBorder.position = ccp(70, 50);
+    storeBorder.position = ccp(70, buttonY);
     storeBorder.rotation = 40;
     storeBorder.tag = kStoreBorder;
     storeBorder.scale = 0.75;
@@ -438,12 +448,12 @@ typedef enum itemNumbers {
 
     //FACEBOOK BUTTON
     CCMenuItemSprite *facebookButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Facebook-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Facebook-hd.png"] target:self selector:@selector(facebookButton)];
-    facebookButton.position = ccp(160, 50);
+    facebookButton.position = ccp(160, buttonY);
     facebookButton.tag = kFacebookButton;
     facebookButton.scale = 0.8;
     
     CCSprite *facebookBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    facebookBorder.position = ccp(160, 50);
+    facebookBorder.position = ccp(160, buttonY);
     facebookBorder.scale = 0.6;
     facebookBorder.tag = kFacebookBorder;
     [self addChild:facebookBorder];
@@ -451,11 +461,11 @@ typedef enum itemNumbers {
     
     //SETTINGS BUTTON
     CCMenuItemSprite *settingsButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Settings-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Settings-hd.png"] target:self selector:@selector(settings:)];
-    settingsButton.position = ccp(250, 50);
+    settingsButton.position = ccp(250, buttonY);
     settingsButton.tag = kSettingsButton;
     
     CCSprite *settingsBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    settingsBorder.position = ccp(250, 50);
+    settingsBorder.position = ccp(250, buttonY);
     settingsBorder.scale = 0.75;
     settingsBorder.tag = kSettingsBorder;
     settingsBorder.rotation = 130;
@@ -465,7 +475,7 @@ typedef enum itemNumbers {
     //BACK BUTTON
     CCMenuItemSprite *backButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Back-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Back-hd.png"] target:self selector:@selector(back:)];
     backButton.opacity = 0;
-    backButton.position = ccp(70, 50);
+    backButton.position = ccp(70, buttonY);
     backButton.tag = kBackButton;
     backButton.isEnabled = FALSE;
     
@@ -486,10 +496,6 @@ typedef enum itemNumbers {
     [_storeMenuLayer turnOnMenu];
     [_storeMenuLayer showScrollerMenuLayer];
     
-    if  (_checkInitialNetworkStatus) {
-        [_storeMenuLayer checkInternetConnection];
-    }
-    _checkInitialNetworkStatus = TRUE;
     [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a" pitch:.8 pan:.1 gain:1];
     //Fade Out? YES!
     [_titleLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]]];
@@ -625,7 +631,6 @@ typedef enum itemNumbers {
         [_storeLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(-320,0)]], nil]];
         [_storeLayer runAction:[CCFadeOut actionWithDuration:0.1f]];
         
-        [_storeMenuLayer stopReachability];
         [_storeMenuLayer turnOffMenu];
         [_storeMenuLayer fadeOutStoreLayer];
         [_storeMenuLayer cancel];
@@ -666,6 +671,13 @@ typedef enum itemNumbers {
 }
 
 - (void) showLeaderBoardGameCenter:(NSString *) leaderboardKey {
+    // Signed out, there is no leaderboard to show, so say why.
+    if (![GKLocalPlayer localPlayer].isAuthenticated) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Game Center" message:@"Sign in to Game Center in the Settings app to see the leaderboard." preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+        [[CCDirector sharedDirector] presentViewController:alert animated:YES completion:nil];
+        return;
+    }
     GKGameCenterViewController *leaderboardController =
         [[[GKGameCenterViewController alloc] initWithLeaderboardID:leaderboardKey
                                                        playerScope:GKLeaderboardPlayerScopeGlobal
@@ -677,6 +689,17 @@ typedef enum itemNumbers {
 - (void)gameCenterViewControllerDidFinish:(GKGameCenterViewController *)gameCenterViewController
 {
     [gameCenterViewController dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void) dealloc {
+    // alloc/init in init, then added as children (the parallax is retained by its property)
+    [_titleLayer release];
+    [_settingsLayer release];
+    [_statsLayer release];
+    [_storeLayer release];
+    [_shootingStarsLayer release];
+    [_parallax release];
+    [super dealloc];
 }
 
 @end

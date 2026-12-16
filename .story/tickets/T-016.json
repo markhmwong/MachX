@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "GameKitHelper and AchievementHelper use identifiers from 2013. Confirm the leaderboard and achievement IDs still exist in App Store Connect, that sign-in works on iOS 27, and that scores and achievements submit. Recreate them if the records are gone. 2026-12-16: leaderboard machx.topScores exists in App Store Connect; it lists no achievements. Sign-in now runs at launch and the entitlement is added. Left: enable the Game Center capability on the App ID (missing from the API's list), then check sign-in and score submission on a device.",
+  "id": "T-016",
+  "order": 40,
+  "phase": "bugs",
+  "status": "inprogress",
+  "title": "Verify Game Center auth, leaderboards and achievements",
+  "type": "task"
+}

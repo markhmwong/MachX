@@ -18,7 +18,6 @@
 #import "CCScrollLayer.h"
 #import "StoreMenuLayer.h"
 #import "CCLayerOpaque.h"
-#import "MachXIAPHelper.h"
 #import <GameKit/GameKit.h>
 #import "Terrain.h"
 #import "Player.h"
@@ -67,7 +66,6 @@
     BOOL _increaseSpeed;
     int _speed;
     int _textNum;
-    id _flash;
     ShootingStars *_shootingStarsLayer;
     CCLabelTTF *_tutorialText;
     

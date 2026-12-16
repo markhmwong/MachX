@@ -18,7 +18,6 @@
 #import "CCScrollLayer.h"
 #import "StoreMenuLayer.h"
 #import "CCLayerOpaque.h"
-#import "MachXIAPHelper.h"
 #import <GameKit/GameKit.h>
 #import "Tutorial.h"
 
@@ -45,13 +44,12 @@
     
     CCLayerColor *_background;
     CCLayerColor *_background2;
-    id _flash;
     CCScrollLayer *_storeScrollLayer;
     CCMenu *_mainMenu;
     CCMenu *_settingsMenu;
     int _state;
     BOOL _canStartGame;
-    BOOL _checkInitialNetworkStatus;
+    BOOL _leaving;
     
     CGSize _winSize;
     UIViewController *gcViewController;

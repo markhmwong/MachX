@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-005",
+  "impact": "The GL view is laid out inside the safe area. Fill the screen and inset the HUD, title and buttons by the safe area instead. Missiles and the first wall must still spawn off screen on the taller view.",
+  "location": [
+    "MachX/AppDelegate.mm (MachXRootViewController)"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-014"
+  ],
+  "resolution": "The GL view fills the whole screen, MXSafeTop/MXSafeBottom expose the insets in design points, the HUD, title, buttons and store furniture sit inside them, and walls, missiles and laser emitters spawn just above the top of the taller screen.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Black bars above and below the game"
+}

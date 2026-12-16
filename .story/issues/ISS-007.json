@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-007",
+  "impact": "authenticateLocalPlayer is only called from Tutorial, which is never shown, so every score is dropped. The entitlements file also has no com.apple.developer.game-center. Leaderboard machx.topScores exists in App Store Connect; it lists no achievements.",
+  "location": [
+    "MachX/Game/MainScreen.mm:67",
+    "MachX/MachX.entitlements"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-016"
+  ],
+  "resolution": "MainScreen now signs in to Game Center once per launch (the helper ignores repeat calls) and the game-center entitlement is added; the sign-in pause only resumes what it paused and resumes when the sheet is gone, _lastError no longer leaks, and the leaderboard is not opened while signed out.",
+  "resolvedDate": "2026-12-16",
+  "severity": "high",
+  "status": "resolved",
+  "title": "Scores never reach Game Center"
+}

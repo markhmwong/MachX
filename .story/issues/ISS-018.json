@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-018",
+  "impact": "Found proving ISS-003: buy anything (or fail to) in the store, press OK, and ASan reports a crash. buyItem removes the item title label by tag, then cancel() sets the string of the freed _itemTitleLabel. Also disclaimer: set opacity on _disclaimerButton, which is never added to a parent now that its menu entry is commented out (the disclaimer is unreachable in the UI).",
+  "location": [
+    "MachX/Game/StoreMenuLayer.m (cancel, disclaimer:)"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013",
+    "T-015"
+  ],
+  "resolution": "cancel no longer touches _itemTitleLabel (the label is removed by tag anyway) and disclaimer: no longer sets opacity on the unparented button; buying with enough and not enough credits then OK runs clean on ASan.",
+  "resolvedDate": "2026-12-16",
+  "severity": "high",
+  "status": "resolved",
+  "title": "Store OK button crashes after a purchase attempt"
+}

@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "GameManager saves with NSKeyedArchiver initForWritingWithMutableData and initForReadingWithData (deprecated since iOS 12), MainScreen reads NSUbiquitousKeyValueStore directly, and SDCloudUserDefaults mirrors to NSUserDefaults. Move to one save model behind one store with NSSecureCoding (or Codable if ported), keep iCloud KVS sync, and migrate existing saves so returning players keep credits, items, XP and hi-score.",
+  "id": "T-008",
+  "order": 50,
+  "phase": "arch",
+  "status": "open",
+  "title": "Rework save data: one model, secure coding, iCloud sync",
+  "type": "task"
+}

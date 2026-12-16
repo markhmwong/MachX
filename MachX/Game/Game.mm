@@ -95,7 +95,7 @@ typedef enum itemNumbers {
         _enableMachWaveAfterDelay = TRUE;
         _newSpawnPosition = 0;
         _prevSpawnPosition = 0;
-        _offscreenSpawnPosY = 400;
+        _offscreenSpawnPosY = [self spawnDistance:400];
         _terrainMovement = 0;
         _eventType = 1;
         
@@ -108,6 +108,9 @@ typedef enum itemNumbers {
         _checkIfShieldIsCritical = TRUE;
         _checkIfShieldIsNominal = FALSE;
         [_playerStats setCredits:0];
+        [_playerStats setPowerups:0];
+        [_playerStats setObstacles:0];
+        [_playerStats setDistance:0];
         [[GameManager sharedGameManager] setCoinsCollected:0];
 
         //Timer initial state
@@ -144,13 +147,17 @@ typedef enum itemNumbers {
         [self addChild:_parallax z:-1];
 
         //colour BACKGROUND
-        _background = [CCLayerColor layerWithColor:ccc4(9, 54, 105, 255)];
+        // CCShake moves this whole layer by up to 3 pt, so the backings overhang the screen by 10 pt on every side
+        // (a winSize backing leaves a black strip at the edge mid-shake).
+        // (_winSize is not set until later in init.)
+        CGSize screen = [CCDirector sharedDirector].winSize;
+        _background = [CCLayerColor layerWithColor:ccc4(9, 54, 105, 255) width:screen.width + 20 height:screen.height + 20];
+        _background.position = ccp(-10, -10);
         [self addChild:_background z:-10];
         
-        _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
+        _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255) width:screen.width + 20 height:screen.height + 20];
+        _background2.position = ccp(-10, -10);
         [self addChild:_background2 z:-9];
-        
-        _flash = [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
         
         //SHOOTING STARS
         _shootingStarsLayer = [[ShootingStars alloc] init];
@@ -203,11 +210,6 @@ typedef enum itemNumbers {
         Powerup_Button.position = ccp(0,-190);
         //[Powerup_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:50], nil]];
         
-        _shieldButton = [CCHoldableMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Boost_Button.png"] holdBlock:^(id sender){_shieldEnabled = TRUE;} releaseBlock:^(id sender) {_shieldEnabled = FALSE;}];
-        _shieldButton.position = ccp(80,-190);
-        
-        _boostButton = [CCHoldableMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Boost_Button.png"] holdBlock:^(id sender){_boostEnabled = TRUE;} releaseBlock:^(id sender){_boostEnabled = TRUE;}];
-        
         //INITIALISE LASER BEAMS
         [self initialiseLaserBeamsOffscreen];
         
@@ -215,7 +217,7 @@ typedef enum itemNumbers {
         
         CCMenuItemSprite *Pause_Button = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Pause-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Pause-hd.png"] target:self selector:@selector(pause:)];
         Pause_Button.scale = 0.3f;
-        Pause_Button.position = ccp(20, _winSize.height * 0.95);
+        Pause_Button.position = ccp(20, MXTopY(28.5));
         Pause_Button.tag = 1;
         //[Pause_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:1], nil]];
         
@@ -224,7 +226,7 @@ typedef enum itemNumbers {
         [self addChild:_ingameMenu];
         
         _pauseBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-        _pauseBorder.position = ccp(20, _winSize.height * 0.95);
+        _pauseBorder.position = ccp(20, MXTopY(28.5));
         _pauseBorder.scale = 0.3f;
         _pauseBorder.tag = 2;
         [_pauseBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
@@ -261,17 +263,17 @@ typedef enum itemNumbers {
 
 - (void) showTiltTutorial {
     _tiltLeft = [CCSprite spriteWithFile:@"TiltLeft-hd.png"];
-    _tiltLeft.position = ccp(_winSize.width * 0.25, _winSize.height * 0.55);
+    _tiltLeft.position = ccp(_winSize.width * 0.25, MXSafeY(0.55));
     [self addChild:_tiltLeft];
     [_tiltLeft runAction:[CCSequence actions:[CCRepeat actionWithAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.5], [CCFadeOut actionWithDuration:0.5], nil] times:4], [CCFadeOut actionWithDuration:2.0f], nil]];
 
     _tiltRight = [CCSprite spriteWithFile:@"TiltLeft-hd.png"];
-    _tiltRight.position = ccp(_winSize.width * 0.75, _winSize.height * 0.55);
+    _tiltRight.position = ccp(_winSize.width * 0.75, MXSafeY(0.55));
     _tiltRight.flipX = TRUE;
     [self addChild:_tiltRight];
     [_tiltRight runAction:[CCSequence actions:[CCRepeat actionWithAction:[CCSequence actions:[CCFadeOut actionWithDuration:0.5], [CCFadeIn actionWithDuration:0.5], nil] times:4], [CCFadeOut actionWithDuration:2.0f], nil]];
     _tiltText = [CCLabelTTF labelWithString:@"TILT\nAND\nTOUCH" fontName:@font fontSize:20 dimensions:CGSizeMake(110, 90) hAlignment:kCCTextAlignmentCenter];
-    _tiltText.position = ccp(_winSize.width * 0.5, _winSize.height * 0.53);
+    _tiltText.position = ccp(_winSize.width * 0.5, MXSafeY(0.53));
     [self addChild:_tiltText];
     [_tiltText runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeOut actionWithDuration:2.0f], nil]];
     
@@ -550,7 +552,29 @@ typedef enum itemNumbers {
     [_player setBoost:FALSE];
 }
 
+- (void) onEnter {
+    [super onEnter];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(appWillResignActive:) name:UIApplicationWillResignActiveNotification object:nil];
+}
+
+- (void) onExit {
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:UIApplicationWillResignActiveNotification object:nil];
+    [super onExit];
+}
+
+// A call or Control Centre mid-run: leave the pause menu up so the player resumes by hand.
+// SceneDelegate pauses and resumes the director around this, which doesn't touch the menu.
+- (void) appWillResignActive:(NSNotification *) notification {
+    if (!_isPaused && !_isDead) {
+        [self pause:nil];
+    }
+}
+
 - (void) pause:(id) sender {
+    if (_isPaused || _isDead) {
+        return;
+    }
+    _isPaused = TRUE;
     [self pauseSchedulerAndActions];
     [_laserBeam1.spriteBody pauseSchedulerAndActions];
     [_laserBeam2.spriteBody pauseSchedulerAndActions];
@@ -687,6 +711,7 @@ typedef enum itemNumbers {
 }
 
 - (void) resume:(id) sender {
+    _isPaused = FALSE;
     [self resumeSchedulerAndActions];
     [_laserBeam1.spriteBody resumeSchedulerAndActions];
     [_laserBeam2.spriteBody resumeSchedulerAndActions];
@@ -716,6 +741,7 @@ typedef enum itemNumbers {
 }
 
 - (void) restart:(id) sender {
+    _isPaused = FALSE;
     [self resumeSchedulerAndActions];
     
     [_ingameMenu removeChildByTag:2 cleanup:YES];
@@ -738,14 +764,14 @@ typedef enum itemNumbers {
 }
 
 - (void)accelerometerDidAccelerate:(CMAcceleration)acceleration {
-    if (acceleration.x < 0.001 && acceleration.x > -0.65) {
-        //LEFT
-        _player.body->ApplyLinearImpulse(b2Vec2((acceleration.x * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
-
+    //a paused or finished game takes no steering, or the ship is thrown sideways on resume
+    if (_isPaused || _isDead) {
+        return;
     }
-    else if (acceleration.x > 0.001 && acceleration.x < 0.65) {
-        //RIGHT
-        _player.body->ApplyLinearImpulse(b2Vec2((acceleration.x * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
+    //past 0.65 (about 40 degrees) steering holds at full tilt instead of switching off
+    double tilt = MAX(-0.65, MIN(0.65, acceleration.x));
+    if (tilt < -0.001 || tilt > 0.001) {
+        _player.body->ApplyLinearImpulse(b2Vec2((tilt * 20) * [_player getTurnSpeedStat] * _reverseControls, 0), [_player getBodyPosition]);
     }
 }
 
@@ -1145,7 +1171,10 @@ typedef enum itemNumbers {
     }
 
     //Destroy Bodies Loop
-    for(b2Body *b = _world->GetBodyList(); b; b = b->GetNext()) {
+    b2Body *nextBody = NULL;
+    for(b2Body *b = _world->GetBodyList(); b; b = nextBody) {
+        //read the next body first, b may be destroyed below
+        nextBody = b->GetNext();
         if (b->GetUserData() != NULL) {
             CCNode *objectData = (__bridge CCNode *)b->GetUserData();
             
@@ -2054,13 +2083,10 @@ typedef enum itemNumbers {
             [_player setShieldToMax];
         }
         else {
-            [GameManager sharedGameManager].totalDistanceTraveled = [GameManager sharedGameManager].distanceTraveled + [_playerStats getDistance];
+            //this run's numbers only: the lifetime totals are added once, when the end screen is built
             [GameManager sharedGameManager].distanceTraveled = [_playerStats getDistance];
             [GameManager sharedGameManager].timePlayedThisGame = time;
-            [GameManager sharedGameManager].totalTimePlayed = [GameManager sharedGameManager].totalTimePlayed + time;
             [GameManager sharedGameManager].creditsCollectedThisGame = [_playerStats getCredits];
-            [[GameManager sharedGameManager] setTotalCreditsCollected:[GameManager sharedGameManager].totalCreditsCollected + [GameManager sharedGameManager].creditsCollectedThisGame ];
-            [GameManager sharedGameManager].totalPowerupsCollected = [GameManager sharedGameManager].totalPowerupsCollected + [GameManager sharedGameManager].powerupsCollected;
             [[GameManager sharedGameManager] saveGameData];
             [self endGame];
         }
@@ -2085,6 +2111,17 @@ typedef enum itemNumbers {
     time += dt;
 }
 
+// How far above the player a wall or missile spawns: the distance wanted, but at least far enough to start just above the top of the
+// screen (the terrain holds the player screenW/3 above the bottom), so nothing pops into view on a taller screen.
+- (float) spawnDistance:(float)wanted {
+    CGSize size = [CCDirector sharedDirector].winSize;
+    float used = MAX(wanted, size.height - size.width / 3 + 30);
+#if DEBUG
+    NSLog(@"UIAUDIT spawn %.0f above the player (wanted %.0f), the top of the screen is %.0f above the player", used, wanted, size.height - size.width / 3);
+#endif
+    return used;
+}
+
 #pragma WallSpawner
 
 - (void) spawnRandomWall {
@@ -2103,7 +2140,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 400;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 400];
 
             if ([self moveWallDecision]) {
                 if (_machLevel >= 0) {
@@ -2185,7 +2222,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -2311,7 +2348,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -2427,7 +2464,7 @@ typedef enum itemNumbers {
             _prevSpawnPosition = _newSpawnPosition;
             _prevWallPosY = _nextWallPosY;
             _nextWallPosY = _newSpawnPosition;
-            _offscreenSpawnPosY = arc4random() % 100 + 600;
+            _offscreenSpawnPosY = [self spawnDistance:arc4random() % 100 + 600];
             
             if (isMoving) {
                 if (_machLevel >= 0) {
@@ -3205,6 +3242,7 @@ typedef enum itemNumbers {
 }
 
 - (void) endGame {
+    _isDead = TRUE;
     //explosion on player position
     [_player death];
 
@@ -3285,13 +3323,14 @@ typedef enum itemNumbers {
         [self addReticle:_reticleX y:400];
 
         //pause then fire missile
-        [self performSelector:@selector(missile) withObject:nil afterDelay:(double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel]) / 10];//reduce delay slowly
+        //an action on the layer, so it waits while the game is paused
+        [self runAction:[CCSequence actions:[CCDelayTime actionWithDuration:(double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel]) / 10], [CCCallFunc actionWithTarget:self selector:@selector(missile)], nil]];//reduce delay slowly
         
         _prevReticleX = _reticleX;
         _prevReticleY = _reticleY;
         
         _reticleTimer = 0;
-        _reticleTime = (double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel] - 1) / 10;//make sure this numer is higher than the delay in the performselector!
+        _reticleTime = (double)(arc4random() % 1 + [_enemyHelper getTimeForExplosions:_machLevel] - 1) / 10;//make sure this numer is higher than the delay above!
     }
     
     _reticleTimer += dt;
@@ -3299,7 +3338,7 @@ typedef enum itemNumbers {
 }
 
 - (void) missile {
-    _missile = [Missile InitWithGame:self Position:ccp(_reticleX, [_player getPositionY] + 500)];
+    _missile = [Missile InitWithGame:self Position:ccp(_reticleX, [_player getPositionY] + [self spawnDistance:500])];
     [_terrain addChild:_missile];
     [_missileArray addObject:_missile];
     
@@ -3319,12 +3358,39 @@ typedef enum itemNumbers {
     [_missileWarningArray addObject:missileWarning];
 }
 
+// A finished run is freed from here: the layer, the scene's other layers and the sprites under them go with it.
+// The world and the contact listener are C++ objects that nothing else owns. Their bodies' userData are unretained
+// sprite pointers, and no body is touched after this point.
 - (void) dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+
+    [_xpWallArray release];
+    [_xpWallCountArray release];
+    [_laserBeamArray release];
+    [_missileArray release];
+    [_missileWarningArray release];
+    [_explosionArray release];
+    [_shootingStarsLayer release]; // alloc/init in init, then added as a child
+
+    // retained by their properties (the walls and the powerups are plain ivars that only the terrain retains)
+    [_player release];
+    [_terrain release];
+    [_HUD release];
+    [_parallax release];
+    [_xpDetector release];
+    [_sideWallLeft release];
+    [_sideWallRight release];
+
     delete _world;
-	_world = NULL;
-	
-	delete m_debugDraw;
-	m_debugDraw = NULL;
+    _world = NULL;
+
+    delete m_debugDraw;
+    m_debugDraw = NULL;
+
+    delete _contactListener;
+    _contactListener = NULL;
+
+    [super dealloc];
 }
 
 @end

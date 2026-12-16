@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Route to feature-architect. Today: vendored cocos2d 0x00020200 plus Box2D, OpenGL ES (deprecated, could be removed in a future iOS), MRC, 12.5k lines in Game/. Options: (a) keep the engine and modernise around it, (b) port to SpriteKit/Swift keeping the art, levels and Box2D-like physics feel. Record the decision as docs/adr/0001. Several arch tickets depend on it.",
+  "id": "T-004",
+  "order": 10,
+  "phase": "arch",
+  "status": "open",
+  "title": "ADR: keep cocos2d 2.2 + OpenGL ES or port to SpriteKit",
+  "type": "task"
+}

@@ -15,7 +15,7 @@
 @synthesize body = _body;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint) position {
-	return [[self alloc] initWithMachWave:(Game*)game Position:(CGPoint)position] ;
+	return [[[self alloc] initWithMachWave:(Game*)game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithMachWave:(Game*)game Position:(CGPoint) position {
@@ -96,5 +96,10 @@
     _body->SetTransform(pos, 0);
 }
 
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [super dealloc];
+}
 
 @end

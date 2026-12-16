@@ -52,7 +52,9 @@
 
 - (void) setShieldBoostValue:(int)value {
     //Based on Level?
-    _shieldBoostValue = value;
+    //Never above full (full is tested with ==) or below empty. The damage methods write the
+    //ivar directly, and death is <= 0, so a clamp here doesn't hide a death.
+    _shieldBoostValue = MAX(0, MIN(value, _shieldBoostMaxValue));
 }
 
 - (float) getTurningRate {

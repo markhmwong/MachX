@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-009",
+  "impact": "accelerometerDidAccelerate ignores readings beyond 0.65 g. Clamp to 0.65 instead of ignoring.",
+  "location": [
+    "MachX/Game/Game.mm:740"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-017"
+  ],
+  "resolution": "accelerometerDidAccelerate now clamps the tilt to +/-0.65 instead of ignoring larger readings, keeping the 0.001 dead zone.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Tilting past about 40 degrees turns steering off"
+}

@@ -12,4 +12,10 @@
 #import <Foundation/Foundation.h>
 #import "cocos2d.h"
 #import "GameKitHelper.h"
+
+// Safe area insets in design points, and two y positions built on them (AppDelegate.mm)
+FOUNDATION_EXTERN CGFloat MXSafeTop(void);
+FOUNDATION_EXTERN CGFloat MXSafeBottom(void);
+FOUNDATION_EXTERN CGFloat MXTopY(CGFloat offset);
+FOUNDATION_EXTERN CGFloat MXSafeY(CGFloat fraction);
 #endif

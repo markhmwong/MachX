@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AAAA00112233445566778801 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AAAA00112233445566778803 /* Assets.xcassets */; };
+		AAAA00112233445566778802 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AAAA00112233445566778804 /* PrivacyInfo.xcprivacy */; };
 		4DC0DE02250A000100A1B2C3 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DC0DE01250A000100A1B2C3 /* CoreMotion.framework */; };
 		4D0C46D321ABCDC900153E76 /* CCActionGrid3D.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D0C460421ABCDC800153E76 /* CCActionGrid3D.m */; };
 		4D0C46D421ABCDC900153E76 /* CCParticleSystemQuad.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D0C460521ABCDC800153E76 /* CCParticleSystemQuad.m */; };
@@ -122,12 +124,6 @@
 		4D1E77881698321F00BF2538 /* CCShake.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D1E77871698321D00BF2538 /* CCShake.m */; };
 		4D1E778A16993D5700BF2538 /* ShieldBoostBar-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D1E778916993D5700BF2538 /* ShieldBoostBar-hd.png */; };
 		4D38360D175C9B440045760C /* Noise-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D38360C175C9B440045760C /* Noise-568h@2x.png */; };
-		4D8EF11417152BED00E714E4 /* Coins1-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF10E17152BED00E714E4 /* Coins1-hd.png */; };
-		4D8EF11517152BED00E714E4 /* Coins2-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF10F17152BED00E714E4 /* Coins2-hd.png */; };
-		4D8EF11617152BED00E714E4 /* Coins3-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11017152BED00E714E4 /* Coins3-hd.png */; };
-		4D8EF11717152BED00E714E4 /* Coins6-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11117152BED00E714E4 /* Coins6-hd.png */; };
-		4D8EF11817152BED00E714E4 /* Coins5-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11217152BED00E714E4 /* Coins5-hd.png */; };
-		4D8EF11917152BED00E714E4 /* Coins4-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11317152BED00E714E4 /* Coins4-hd.png */; };
 		4D8EF11B1719466300E714E4 /* GamecenterIcon-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11A1719466300E714E4 /* GamecenterIcon-hd.png */; };
 		4D8EF11D171AFCE600E714E4 /* ExplosionShockWave-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D8EF11C171AFCE600E714E4 /* ExplosionShockWave-hd.png */; };
 		4D97EC4D16F01325005BEB79 /* MissileDef.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4D97EC4A16F01325005BEB79 /* MissileDef.plist */; };
@@ -199,9 +195,6 @@
 		4DB4E08616D65DEB000C756D /* Facebook-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E08516D65DEB000C756D /* Facebook-hd.png */; };
 		4DB4E08816D6B6B5000C756D /* Noise-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E08716D6B6B5000C756D /* Noise-hd.png */; };
 		4DB4E09816D7B6B6000C756D /* Stats-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E09716D7B6B6000C756D /* Stats-hd.png */; };
-		4DB4E4E316D86C68000C756D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DB4E4E216D86C68000C756D /* StoreKit.framework */; };
-		4DB4E4E716D86CC0000C756D /* IAPHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4E616D86CC0000C756D /* IAPHelper.m */; };
-		4DB4E4EA16D87D5D000C756D /* MachXIAPHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4E916D87D5D000C756D /* MachXIAPHelper.m */; };
 		4DB4E4F116D87FF5000C756D /* CCItemsScroller.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4ED16D87FF5000C756D /* CCItemsScroller.m */; };
 		4DB4E4F216D87FF5000C756D /* CCSelectableItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4EE16D87FF5000C756D /* CCSelectableItem.m */; };
 		4DB4E52916D9E4C9000C756D /* CCScrollLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */; };
@@ -211,8 +204,6 @@
 		4DB4E53B16DA3277000C756D /* Back-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E53A16DA3277000C756D /* Back-hd.png */; };
 		4DB4E53D16DA33E9000C756D /* Store-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E53C16DA33E9000C756D /* Store-hd.png */; };
 		4DB4E53F16DBABDA000C756D /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DB4E53E16DBABD6000C756D /* Security.framework */; };
-		4DB4E54916DDE3F4000C756D /* SKProduct+LocalizedPrice.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E54816DDE3F4000C756D /* SKProduct+LocalizedPrice.m */; };
-		4DB4E54C16DDF362000C756D /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E54A16DDF35E000C756D /* Reachability.m */; };
 		4DB4E54E16DDF6F7000C756D /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DB4E54D16DDF6F3000C756D /* SystemConfiguration.framework */; };
 		4DB6ACEF169C44D900F3BF8B /* xpMarker.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB6ACEE169C44D900F3BF8B /* xpMarker.png */; };
 		4DBF31F716BCE49400EB0882 /* AchievementHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DBF31F616BCE49400EB0882 /* AchievementHelper.m */; };
@@ -241,12 +232,6 @@
 		4DE255E4167B24F500C7F723 /* fps_images.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255E3167B24F500C7F723 /* fps_images.png */; };
 		4DE255E6167B24F500C7F723 /* fps_images-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255E5167B24F500C7F723 /* fps_images-hd.png */; };
 		4DE255E8167B24F500C7F723 /* fps_images-ipadhd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255E7167B24F500C7F723 /* fps_images-ipadhd.png */; };
-		4DE255EA167B24F500C7F723 /* Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255E9167B24F500C7F723 /* Icon-72.png */; };
-		4DE255EC167B24F500C7F723 /* Icon-Small-50.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255EB167B24F500C7F723 /* Icon-Small-50.png */; };
-		4DE255EE167B24F500C7F723 /* Icon-Small.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255ED167B24F500C7F723 /* Icon-Small.png */; };
-		4DE255F0167B24F500C7F723 /* Icon-Small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255EF167B24F500C7F723 /* Icon-Small@2x.png */; };
-		4DE255F2167B24F500C7F723 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255F1167B24F500C7F723 /* Icon.png */; };
-		4DE255F4167B24F500C7F723 /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255F3167B24F500C7F723 /* Icon@2x.png */; };
 		4DE255F7167B24F500C7F723 /* iTunesArtwork in Resources */ = {isa = PBXBuildFile; fileRef = 4DE255F6167B24F500C7F723 /* iTunesArtwork */; };
 		4DE2571E167B24F900C7F723 /* CDAudioManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DE2571D167B24F900C7F723 /* CDAudioManager.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		4DE25722167B24F900C7F723 /* CDOpenALSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DE25721167B24F900C7F723 /* CDOpenALSupport.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
@@ -396,6 +381,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AAAA00112233445566778803 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AAAA00112233445566778804 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4DC0DE01250A000100A1B2C3 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		4D0C460321ABCDC800153E76 /* CCActionPageTurn3D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCActionPageTurn3D.h; sourceTree = "<group>"; };
 		4D0C460421ABCDC800153E76 /* CCActionGrid3D.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCActionGrid3D.m; sourceTree = "<group>"; };
@@ -633,12 +620,6 @@
 		4D1E77871698321D00BF2538 /* CCShake.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCShake.m; sourceTree = "<group>"; };
 		4D1E778916993D5700BF2538 /* ShieldBoostBar-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ShieldBoostBar-hd.png"; sourceTree = "<group>"; };
 		4D38360C175C9B440045760C /* Noise-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Noise-568h@2x.png"; sourceTree = "<group>"; };
-		4D8EF10E17152BED00E714E4 /* Coins1-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins1-hd.png"; sourceTree = "<group>"; };
-		4D8EF10F17152BED00E714E4 /* Coins2-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins2-hd.png"; sourceTree = "<group>"; };
-		4D8EF11017152BED00E714E4 /* Coins3-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins3-hd.png"; sourceTree = "<group>"; };
-		4D8EF11117152BED00E714E4 /* Coins6-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins6-hd.png"; sourceTree = "<group>"; };
-		4D8EF11217152BED00E714E4 /* Coins5-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins5-hd.png"; sourceTree = "<group>"; };
-		4D8EF11317152BED00E714E4 /* Coins4-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Coins4-hd.png"; sourceTree = "<group>"; };
 		4D8EF11A1719466300E714E4 /* GamecenterIcon-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "GamecenterIcon-hd.png"; sourceTree = "<group>"; };
 		4D8EF11C171AFCE600E714E4 /* ExplosionShockWave-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "ExplosionShockWave-hd.png"; sourceTree = "<group>"; };
 		4D97EC4A16F01325005BEB79 /* MissileDef.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = MissileDef.plist; sourceTree = "<group>"; };
@@ -721,17 +702,13 @@
 		4DB4E08516D65DEB000C756D /* Facebook-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Facebook-hd.png"; sourceTree = "<group>"; };
 		4DB4E08716D6B6B5000C756D /* Noise-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Noise-hd.png"; sourceTree = "<group>"; };
 		4DB4E09716D7B6B6000C756D /* Stats-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Stats-hd.png"; sourceTree = "<group>"; };
-		4DB4E4E216D86C68000C756D /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		4DB4E4E516D86CC0000C756D /* IAPHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IAPHelper.h; sourceTree = "<group>"; };
-		4DB4E4E616D86CC0000C756D /* IAPHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IAPHelper.m; sourceTree = "<group>"; };
-		4DB4E4E816D87D5D000C756D /* MachXIAPHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MachXIAPHelper.h; sourceTree = "<group>"; };
-		4DB4E4E916D87D5D000C756D /* MachXIAPHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MachXIAPHelper.m; sourceTree = "<group>"; };
 		4DB4E4ED16D87FF5000C756D /* CCItemsScroller.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCItemsScroller.m; sourceTree = "<group>"; };
 		4DB4E4EE16D87FF5000C756D /* CCSelectableItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCSelectableItem.m; sourceTree = "<group>"; };
 		4DB4E4EF16D87FF5000C756D /* CCItemsScroller.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCItemsScroller.h; sourceTree = "<group>"; };
 		4DB4E4F016D87FF5000C756D /* CCSelectableItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCSelectableItem.h; sourceTree = "<group>"; };
 		4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCScrollLayer.m; sourceTree = "<group>"; };
 		4DB4E52816D9E4C9000C756D /* CCScrollLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCScrollLayer.h; sourceTree = "<group>"; };
+		7E57A1000000000000000001 /* Economy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Economy.h; sourceTree = "<group>"; };
 		4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreMenuLayer.h; sourceTree = "<group>"; };
 		4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreMenuLayer.m; sourceTree = "<group>"; };
 		4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCMenuAdvanced.m; sourceTree = "<group>"; };
@@ -741,10 +718,6 @@
 		4DB4E53A16DA3277000C756D /* Back-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Back-hd.png"; sourceTree = "<group>"; };
 		4DB4E53C16DA33E9000C756D /* Store-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Store-hd.png"; sourceTree = "<group>"; };
 		4DB4E53E16DBABD6000C756D /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
-		4DB4E54716DDE3F3000C756D /* SKProduct+LocalizedPrice.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "SKProduct+LocalizedPrice.h"; sourceTree = "<group>"; };
-		4DB4E54816DDE3F4000C756D /* SKProduct+LocalizedPrice.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "SKProduct+LocalizedPrice.m"; sourceTree = "<group>"; };
-		4DB4E54A16DDF35E000C756D /* Reachability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Reachability.m; sourceTree = "<group>"; };
-		4DB4E54B16DDF35F000C756D /* Reachability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Reachability.h; sourceTree = "<group>"; };
 		4DB4E54D16DDF6F3000C756D /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		4DB6ACEE169C44D900F3BF8B /* xpMarker.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = xpMarker.png; sourceTree = "<group>"; };
 		4DBF31F516BCE49400EB0882 /* AchievementHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AchievementHelper.h; sourceTree = "<group>"; };
@@ -778,12 +751,6 @@
 		4DE255E3167B24F500C7F723 /* fps_images.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fps_images.png; path = Resources/fps_images.png; sourceTree = "<group>"; };
 		4DE255E5167B24F500C7F723 /* fps_images-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "fps_images-hd.png"; path = "Resources/fps_images-hd.png"; sourceTree = "<group>"; };
 		4DE255E7167B24F500C7F723 /* fps_images-ipadhd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "fps_images-ipadhd.png"; path = "Resources/fps_images-ipadhd.png"; sourceTree = "<group>"; };
-		4DE255E9167B24F500C7F723 /* Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-72.png"; path = "Resources/Icon-72.png"; sourceTree = "<group>"; };
-		4DE255EB167B24F500C7F723 /* Icon-Small-50.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-Small-50.png"; path = "Resources/Icon-Small-50.png"; sourceTree = "<group>"; };
-		4DE255ED167B24F500C7F723 /* Icon-Small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-Small.png"; path = "Resources/Icon-Small.png"; sourceTree = "<group>"; };
-		4DE255EF167B24F500C7F723 /* Icon-Small@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon-Small@2x.png"; path = "Resources/Icon-Small@2x.png"; sourceTree = "<group>"; };
-		4DE255F1167B24F500C7F723 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Icon.png; path = Resources/Icon.png; sourceTree = "<group>"; };
-		4DE255F3167B24F500C7F723 /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Icon@2x.png"; path = "Resources/Icon@2x.png"; sourceTree = "<group>"; };
 		4DE255F5167B24F500C7F723 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = "<group>"; };
 		4DE255F6167B24F500C7F723 /* iTunesArtwork */ = {isa = PBXFileReference; lastKnownFileType = file; name = iTunesArtwork; path = Resources/iTunesArtwork; sourceTree = "<group>"; };
 		4DE2571A167B24F900C7F723 /* LICENSE_cocos2d.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE_cocos2d.txt; path = libs/LICENSE_cocos2d.txt; sourceTree = "<group>"; };
@@ -1038,7 +1005,6 @@
 			files = (
 				4DB4E54E16DDF6F7000C756D /* SystemConfiguration.framework in Frameworks */,
 				4DB4E53F16DBABDA000C756D /* Security.framework in Frameworks */,
-				4DB4E4E316D86C68000C756D /* StoreKit.framework in Frameworks */,
 				4DE255C8167B24F500C7F723 /* QuartzCore.framework in Frameworks */,
 				4DE255CA167B24F500C7F723 /* OpenGLES.framework in Frameworks */,
 				4DE255CC167B24F500C7F723 /* OpenAL.framework in Frameworks */,
@@ -1302,12 +1268,6 @@
 			isa = PBXGroup;
 			children = (
 				4DA00FB117AAC23100F15F05 /* BlankItem-hd.png */,
-				4D8EF10E17152BED00E714E4 /* Coins1-hd.png */,
-				4D8EF10F17152BED00E714E4 /* Coins2-hd.png */,
-				4D8EF11017152BED00E714E4 /* Coins3-hd.png */,
-				4D8EF11117152BED00E714E4 /* Coins6-hd.png */,
-				4D8EF11217152BED00E714E4 /* Coins5-hd.png */,
-				4D8EF11317152BED00E714E4 /* Coins4-hd.png */,
 				4D98AE8D170AE0680068E879 /* SpaceBridge1-hd.png */,
 				4D98AE8E170AE0680068E879 /* SpaceBridge2-hd.png */,
 				4D98AE8F170AE0680068E879 /* SpaceBridge3-hd.png */,
@@ -1359,24 +1319,9 @@
 			path = MachX/Sound;
 			sourceTree = SOURCE_ROOT;
 		};
-		4DB4E4E416D86C9C000C756D /* InAppPurchases */ = {
-			isa = PBXGroup;
-			children = (
-				4DB4E4E516D86CC0000C756D /* IAPHelper.h */,
-				4DB4E4E616D86CC0000C756D /* IAPHelper.m */,
-				4DB4E54716DDE3F3000C756D /* SKProduct+LocalizedPrice.h */,
-				4DB4E54816DDE3F4000C756D /* SKProduct+LocalizedPrice.m */,
-				4DB4E4E816D87D5D000C756D /* MachXIAPHelper.h */,
-				4DB4E4E916D87D5D000C756D /* MachXIAPHelper.m */,
-			);
-			path = InAppPurchases;
-			sourceTree = "<group>";
-		};
 		4DB4E4EC16D87FC9000C756D /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				4DB4E54B16DDF35F000C756D /* Reachability.h */,
-				4DB4E54A16DDF35E000C756D /* Reachability.m */,
 				4DB4E53216DA0B02000C756D /* CCMenuAdvanced.h */,
 				4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */,
 				4DB4E53716DA30C6000C756D /* CCLayerOpaque.h */,
@@ -1476,7 +1421,6 @@
 			children = (
 				4DB4E54D16DDF6F3000C756D /* SystemConfiguration.framework */,
 				4DB4E53E16DBABD6000C756D /* Security.framework */,
-				4DB4E4E216D86C68000C756D /* StoreKit.framework */,
 				4DE255D9167B24F500C7F723 /* MachX */,
 				4DE255C6167B24F500C7F723 /* Frameworks */,
 				4DE255C4167B24F500C7F723 /* Products */,
@@ -1519,6 +1463,8 @@
 				4DE2580A167B262C00C7F723 /* Game */,
 				4DE25806167B262400C7F723 /* Graphics */,
 				4DE255DA167B24F500C7F723 /* Resources */,
+				AAAA00112233445566778803 /* Assets.xcassets */,
+				AAAA00112233445566778804 /* PrivacyInfo.xcprivacy */,
 				4DE255F8167B24F500C7F723 /* libs */,
 				4DE257EF167B24FB00C7F723 /* Supporting Files */,
 			);
@@ -1539,12 +1485,6 @@
 				4DE255E3167B24F500C7F723 /* fps_images.png */,
 				4DE255E5167B24F500C7F723 /* fps_images-hd.png */,
 				4DE255E7167B24F500C7F723 /* fps_images-ipadhd.png */,
-				4DE255E9167B24F500C7F723 /* Icon-72.png */,
-				4DE255EB167B24F500C7F723 /* Icon-Small-50.png */,
-				4DE255ED167B24F500C7F723 /* Icon-Small.png */,
-				4DE255EF167B24F500C7F723 /* Icon-Small@2x.png */,
-				4DE255F1167B24F500C7F723 /* Icon.png */,
-				4DE255F3167B24F500C7F723 /* Icon@2x.png */,
 				4DE255F5167B24F500C7F723 /* Info.plist */,
 				4DE255F6167B24F500C7F723 /* iTunesArtwork */,
 				4DE257FF167B24FB00C7F723 /* blocks.png */,
@@ -1927,7 +1867,6 @@
 		4DE2580A167B262C00C7F723 /* Game */ = {
 			isa = PBXGroup;
 			children = (
-				4DB4E4E416D86C9C000C756D /* InAppPurchases */,
 				4DB4E4EC16D87FC9000C756D /* Extensions */,
 				4DB4E54F16DEEA4A000C756D /* Enemy */,
 				4DB4E55016DEEA5B000C756D /* Powerup */,
@@ -1936,6 +1875,7 @@
 				4DE2584C167B27C400C7F723 /* CompanyLayer.mm */,
 				4DE25866167B27C400C7F723 /* MainScreen.h */,
 				4DE25852167B27C400C7F723 /* MainScreen.mm */,
+				7E57A1000000000000000001 /* Economy.h */,
 				4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */,
 				4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */,
 				4DE25861167B27C400C7F723 /* Game.h */,
@@ -2123,6 +2063,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAAA00112233445566778801 /* Assets.xcassets in Resources */,
+				AAAA00112233445566778802 /* PrivacyInfo.xcprivacy in Resources */,
 				4DE255DC167B24F500C7F723 /* Default.png in Resources */,
 				4DE255DE167B24F500C7F723 /* Default@2x.png in Resources */,
 				4DE255E0167B24F500C7F723 /* Default-568h@2x.png in Resources */,
@@ -2130,12 +2072,6 @@
 				4DE255E4167B24F500C7F723 /* fps_images.png in Resources */,
 				4DE255E6167B24F500C7F723 /* fps_images-hd.png in Resources */,
 				4DE255E8167B24F500C7F723 /* fps_images-ipadhd.png in Resources */,
-				4DE255EA167B24F500C7F723 /* Icon-72.png in Resources */,
-				4DE255EC167B24F500C7F723 /* Icon-Small-50.png in Resources */,
-				4DE255EE167B24F500C7F723 /* Icon-Small.png in Resources */,
-				4DE255F0167B24F500C7F723 /* Icon-Small@2x.png in Resources */,
-				4DE255F2167B24F500C7F723 /* Icon.png in Resources */,
-				4DE255F4167B24F500C7F723 /* Icon@2x.png in Resources */,
 				4DE255F7167B24F500C7F723 /* iTunesArtwork in Resources */,
 				4DE25740167B24F900C7F723 /* ChangeLog in Resources */,
 				4DE25800167B24FB00C7F723 /* blocks.png in Resources */,
@@ -2263,12 +2199,6 @@
 				4D98AE90170AE0680068E879 /* SpaceBridge1-hd.png in Resources */,
 				4D98AE91170AE0680068E879 /* SpaceBridge2-hd.png in Resources */,
 				4D98AE92170AE0680068E879 /* SpaceBridge3-hd.png in Resources */,
-				4D8EF11417152BED00E714E4 /* Coins1-hd.png in Resources */,
-				4D8EF11517152BED00E714E4 /* Coins2-hd.png in Resources */,
-				4D8EF11617152BED00E714E4 /* Coins3-hd.png in Resources */,
-				4D8EF11717152BED00E714E4 /* Coins6-hd.png in Resources */,
-				4D8EF11817152BED00E714E4 /* Coins5-hd.png in Resources */,
-				4D8EF11917152BED00E714E4 /* Coins4-hd.png in Resources */,
 				4D8EF11B1719466300E714E4 /* GamecenterIcon-hd.png in Resources */,
 				4D8EF11D171AFCE600E714E4 /* ExplosionShockWave-hd.png in Resources */,
 				4D38360D175C9B440045760C /* Noise-568h@2x.png in Resources */,
@@ -2484,8 +2414,6 @@
 				4D0C471221ABCDC900153E76 /* CCSprite.m in Sources */,
 				4DF6BC7916D4B8F200D3AE4E /* SDCloudUserDefaults.m in Sources */,
 				4DF6BC7C16D520AA00D3AE4E /* GameManager.m in Sources */,
-				4DB4E4E716D86CC0000C756D /* IAPHelper.m in Sources */,
-				4DB4E4EA16D87D5D000C756D /* MachXIAPHelper.m in Sources */,
 				4DB4E4F116D87FF5000C756D /* CCItemsScroller.m in Sources */,
 				4DB4E4F216D87FF5000C756D /* CCSelectableItem.m in Sources */,
 				4D0C46FA21ABCDC900153E76 /* CCMotionStreak.m in Sources */,
@@ -2499,8 +2427,6 @@
 				4DB4E53916DA30C6000C756D /* CCLayerOpaque.m in Sources */,
 				4D0C471A21ABCDC900153E76 /* ccShaders.m in Sources */,
 				4D0C472B21ABCDC900153E76 /* CCTMXXMLParser.m in Sources */,
-				4DB4E54916DDE3F4000C756D /* SKProduct+LocalizedPrice.m in Sources */,
-				4DB4E54C16DDF362000C756D /* Reachability.m in Sources */,
 				4DCB933A16E6E6DE00827E02 /* GameKitHelper.m in Sources */,
 				4D0C471621ABCDC900153E76 /* ccDeprecated.m in Sources */,
 				4D97EC7416FD7556005BEB79 /* Asteroid.mm in Sources */,
@@ -2630,6 +2556,7 @@
 					"\"MachX/libs/kazmath/include\"",
 					"$SRCROOT/**",
 				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = MachX/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -2675,6 +2602,7 @@
 					"\"MachX/libs/kazmath/include\"",
 					"$SRCROOT/**",
 				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = MachX/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";

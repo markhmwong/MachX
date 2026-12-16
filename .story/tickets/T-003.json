@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-15",
+  "createdDate": "2026-12-14",
+  "description": "Item prices (SpaceBridge 1000/5000/10000, Magnet 4000, Double Credits 4000, Extra Life 8000 in StoreMenuLayer priceTags) were set when players could buy credits. Measure the earn rate per run and set prices so each item is reachable in a sensible number of runs. Move the prices out of the enum into one tunable place. Done 2026-12-15: prices now live in MachX/Game/Economy.h with the earn-rate estimate. Estimated earn per run is about 50 (new, 45 s), 210 (average, 90 s) and 680 (good, 180 s). New prices: Space Bridge 1000 = 250, Space Bridge 5000 = 600, Space Bridge 10000 = 1500, Magnet = 500, Double Credits = 500, Extra Life = 1000 (was 1000 / 5000 / 10000 / 4000 / 4000 / 8000). Rescale if the coin spawn rate or level bonus changes.",
+  "id": "T-003",
+  "order": 30,
+  "phase": "free",
+  "status": "complete",
+  "title": "Rebalance the credit economy now that credits cannot be bought",
+  "type": "task"
+}
