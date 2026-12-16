@@ -62,7 +62,10 @@ typedef enum menuState {
         [self checkHiScore];
         [self updateGameStats];
         
-        _scrollerMenu = [CCScrollLayer nodeWithLayers:[self scrollPages] widthOffset:70];
+        // No peek at the next page, the dots show there is one. They sit between the page and the buttons.
+        _scrollerMenu = [CCScrollLayer nodeWithLayers:[self scrollPages] widthOffset:0];
+        _scrollerMenu.showPagesIndicator = TRUE;
+        _scrollerMenu.pagesIndicatorPosition = ccp(160, MXSafeBottom() + 88);
         [self addChild:_scrollerMenu];
         
         _storeLayer = [[CCLayer alloc] init];
@@ -120,7 +123,7 @@ typedef enum menuState {
     NSString *statsNameStr = [NSString stringWithFormat:@"Obstacles Dodged\n%d\nCredits Collected\n%d\nPowerups Collected\n%d\nTime Survived\n%d\nDistance\n%d", [GameManager sharedGameManager].obstaclesPassed, [GameManager sharedGameManager].creditsCollectedThisGame, [GameManager sharedGameManager].powerupsCollected, [GameManager sharedGameManager].timePlayedThisGame, [GameManager sharedGameManager].distanceTraveled];
 
     CCLabelTTF *statsLabel = [CCLabelTTF labelWithString:statsNameStr fontName:@font fontSize:20 dimensions:CGSizeMake(200, _winSize.height * 0.8) hAlignment:kCCTextAlignmentCenter];
-    statsLabel.position = ccp(150, _winSize.height / 3);
+    statsLabel.position = ccp(160, _winSize.height / 3);
     //statsNameLabel.tag = kStatsNameLabel;
     [_statsLayer addChild:statsLabel];
     
@@ -147,7 +150,7 @@ typedef enum menuState {
     
     //Distance travelled in game
     [[GameManager sharedGameManager] setDistanceTraveled:[_playerStats getDistance]];
-    [[GameManager sharedGameManager] setTotalDistanceTraveled:[GameManager sharedGameManager].totalDistanceTraveled + [_playerStats getDistance]];
+    [[GameManager sharedGameManager] setTotalDistance:[GameManager sharedGameManager].totalDistance + [_playerStats getDistance]];
     
     //Powerups
     [[GameManager sharedGameManager] setPowerupsCollected:[_playerStats getPowerups]];
@@ -200,23 +203,26 @@ typedef enum menuState {
 }
 
 - (void) showButtons {
+    // Clear of the home indicator
+    CGFloat buttonY = MXSafeBottom() + 40;
+    
     //Back Button
     CCMenuItemSprite *backButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Back-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Back-hd.png"] target:self selector:@selector(Back)];
-    backButton.position = ccp(40, 40);
+    backButton.position = ccp(40, buttonY);
     backButton.tag = kBackButton;
 
     CCSprite *backBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    backBorder.position = ccp(40, 40);
+    backBorder.position = ccp(40, buttonY);
     backBorder.scale = 0.55f;
     [backBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
     [backBorder runAction:[CCFadeIn actionWithDuration:0.20f]];
     [self addChild:backBorder];
     
     CCMenuItemSprite *storeButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"ShoppingCart-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"ShoppingCart-hd.png"] target:self selector:@selector(ShoppingCart)];
-    storeButton.position = ccp(120, 40);
+    storeButton.position = ccp(120, buttonY);
     storeButton.tag = kStoreButton;
     CCSprite *storeBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    storeBorder.position = ccp(120, 40);
+    storeBorder.position = ccp(120, buttonY);
     storeBorder.tag = kStoreBorder;
     storeBorder.scale = 0.55f;
     [storeBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
@@ -224,11 +230,11 @@ typedef enum menuState {
     [self addChild:storeBorder];
     
     CCMenuItemImage *tweetButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"twitterIcon-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"twitterIcon-hd.png"] target:self selector:@selector(tweetSL)];
-    tweetButton.position = ccp(200, 40);
+    tweetButton.position = ccp(200, buttonY);
     tweetButton.tag = kTwitterButton;
     
     CCSprite *tweetBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    tweetBorder.position = ccp(200, 40);
+    tweetBorder.position = ccp(200, buttonY);
     tweetBorder.scale = 0.55;
     tweetBorder.tag = kTwitterBorder;
     [self addChild:tweetBorder];
@@ -237,10 +243,10 @@ typedef enum menuState {
     CCMenuItemSprite *retryButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Retry-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Retry-hd.png"] target:self selector:@selector(Restart)];
     retryButton.tag = kRetryButton;
     retryButton.scale = 0.6;
-    retryButton.position = ccp(280, 40);
+    retryButton.position = ccp(280, buttonY);
     
     CCSprite *retryBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    retryBorder.position = ccp(280, 40);
+    retryBorder.position = ccp(280, buttonY);
     retryBorder.tag = kRetryBorder;
     retryBorder.scale = 0.55f;
     [retryBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
@@ -256,6 +262,7 @@ typedef enum menuState {
     
     if (menuState == kStoreState) {
         menuState = kNormalState;
+        _scrollerMenu.showPagesIndicator = TRUE;
         //fade in buttons
         [_scoresLayer runAction:[CCFadeIn actionWithDuration:0.4]];
         [_statsLayer runAction:[CCFadeIn actionWithDuration:0.4]];
@@ -291,6 +298,7 @@ typedef enum menuState {
 - (void) ShoppingCart {
     
     menuState = kStoreState;
+    _scrollerMenu.showPagesIndicator = FALSE;
     
     //fade out scores
     // bring in store

@@ -59,7 +59,9 @@ typedef enum itemNumbers {
 - (id) init {
     if((self=[super init])) {
         _winSize = [CCDirector sharedDirector].winSize;
-        _scrollerMenu = [CCScrollLayer nodeWithLayers:[self scrollPages] widthOffset:70];
+        // No peek at the next page (it showed as cut-off circles at the edge), dots show there is one while the store is up.
+        _scrollerMenu = [CCScrollLayer nodeWithLayers:[self scrollPages] widthOffset:0];
+        _scrollerMenu.pagesIndicatorPosition = ccp(160, MXSafeBottom() + 58);
         [self addChild:_scrollerMenu];
         _scrollerMenu.isTouchEnabled = FALSE;
         _inventoryOpen = FALSE;
@@ -295,11 +297,11 @@ typedef enum itemNumbers {
 - (void) coinIcon {
     _coinIcon = [CCSprite spriteWithFile:@"Coin-hd.png"];
     _coinIcon.scale = 0.8;
-    _coinIcon.position = ccp(20, _winSize.height * 0.95);
+    _coinIcon.position = ccp(20, MXTopY(28.5));
     [self addChild:_coinIcon];
     
     _coinLabel = [CCLabelTTF labelWithString:@"" fontName:@font fontSize:18 dimensions:CGSizeMake(200, 50) hAlignment:kCCTextAlignmentLeft];
-    _coinLabel.position = ccp(_winSize.width * 0.45, _winSize.height * 0.92);
+    _coinLabel.position = ccp(_winSize.width * 0.45, MXTopY(45.5));
     [self addChild:_coinLabel];
     //NSLog(@"Total Credits %d StoreMenulayer.m", [GameManager sharedGameManager].totalCredits);
     [_coinLabel setString:[NSString stringWithFormat:@"%d", [GameManager sharedGameManager].totalCredits]];
@@ -326,11 +328,13 @@ typedef enum itemNumbers {
 }
 
 - (void) turnOnMenu {
+    _scrollerMenu.showPagesIndicator = TRUE;
     _scrollerMenu.isTouchEnabled = TRUE;
     _itemMenu.isTouchEnabled = TRUE;
 }
 
 - (void) turnOffMenu {
+    _scrollerMenu.showPagesIndicator = FALSE;
     _scrollerMenu.isTouchEnabled = FALSE;
     _itemMenu.isTouchEnabled = FALSE;
 }
