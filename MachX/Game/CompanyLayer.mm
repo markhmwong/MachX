@@ -23,7 +23,7 @@
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	CompanyLayer *layer = [[CompanyLayer alloc] init];
+	CompanyLayer *layer = [[[CompanyLayer alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];

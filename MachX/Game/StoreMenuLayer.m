@@ -445,10 +445,12 @@ typedef enum itemNumbers {
     
     CCLabelTTF *okLabel = [CCLabelTTF labelWithString:@"OK" fontName:@font fontSize:20 dimensions:CGSizeMake(50, 50) hAlignment:kCCTextAlignmentCenter];
     
+    // The blocks live in menu items this layer owns, so they must not retain it (that is a cycle that frees nothing).
+    __block StoreMenuLayer *weakSelf = self;
     CCMenuItemSprite *okButton = [CCMenuItemLabel itemWithLabel:okLabel block:
                                   ^(id sender)
                                   {
-                                      [self cancelInventory];
+                                      [weakSelf cancelInventory];
                                   }];
     okButton.position = ccp(winSize.width/2, winSize.height * 0.2);
     
@@ -666,10 +668,12 @@ typedef enum itemNumbers {
     //OK Button
     CCLabelTTF *okLabel = [CCLabelTTF labelWithString:@"OK" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
 
+    // The blocks live in menu items this layer owns, so they must not retain it (that is a cycle that frees nothing).
+    __block StoreMenuLayer *weakSelf = self;
     CCMenuItemSprite *okButton = [CCMenuItemLabel itemWithLabel:okLabel block:
                                   ^(id sender)
                                   {
-                                      [self cancel];
+                                      [weakSelf cancel];
                                   }];
     okButton.position = ccp(winSize.width * 0.5, winSize.height * .4);
     
@@ -830,14 +834,16 @@ typedef enum itemNumbers {
     [_pageThree addChild:botMenuBorder z:kItemPurchaseLayer];
     
     CCLabelTTF *buyLabel = [CCLabelTTF labelWithString:@"BUY" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
-    CCMenuItemLabel *buyButton = [CCMenuItemLabel itemWithLabel:buyLabel block:^(id sender){[self buyItem];}];
+    // The blocks live in menu items this layer owns, so they must not retain it (that is a cycle that frees nothing).
+    __block StoreMenuLayer *weakSelf = self;
+    CCMenuItemLabel *buyButton = [CCMenuItemLabel itemWithLabel:buyLabel block:^(id sender){[weakSelf buyItem];}];
     buyButton.tag = kBuyButton;
     buyButton.position = ccp(220, 115);
     CCLabelTTF *cancelLabel = [CCLabelTTF labelWithString:@"CANCEL" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
     CCMenuItemLabel *cancelButton = [CCMenuItemLabel itemWithLabel:cancelLabel block:
         ^(id sender)
         {
-        [self cancel];
+        [weakSelf cancel];
         }];
     
     cancelButton.tag = kCancelButton;
@@ -1039,10 +1045,12 @@ typedef enum itemNumbers {
     
     CCLabelTTF *okLabel = [CCLabelTTF labelWithString:@"OK" fontName:@font fontSize:20 dimensions:CGSizeMake(150, 50) hAlignment:kCCTextAlignmentCenter];
 
+    // The blocks live in menu items this layer owns, so they must not retain it (that is a cycle that frees nothing).
+    __block StoreMenuLayer *weakSelf = self;
     CCMenuItemSprite *okButton = [CCMenuItemLabel itemWithLabel:okLabel block:
                                   ^(id sender)
                                   {
-                                      [self cancel];
+                                      [weakSelf cancel];
                                   }];
     okButton.position = ccp(winSize.width * .5, winSize.height * .3);
     

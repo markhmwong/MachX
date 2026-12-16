@@ -198,6 +198,7 @@
     
     //finish, write the encoder
     [encoder finishEncoding];
+    [encoder release];
     [gameData writeToFile:gameStatePath atomically:YES];
 }
 
@@ -214,6 +215,7 @@
     
     [encoder encodeBool:TRUE forKey:@"FirstTimePlayed"];
     [encoder finishEncoding];
+    [encoder release];
     [gameData writeToFile:gameStatePath atomically:YES];
 }
 
@@ -316,7 +318,7 @@
     totalTimePlayed = [decoder decodeIntegerForKey:[decoder containsValueForKey:@"TotalTimePlayed"] ? @"TotalTimePlayed" : @"TotalTimePlayer"];
     timePlayedThisGame = [decoder decodeIntegerForKey:@"TimePlayedThisGame"];
     timeInReverse = [decoder decodeIntegerForKey:@"TimeInReverse"];
-    iCloudTimestamp = [decoder decodeObjectForKey:@"IcloudTimestamp"];
+    self.iCloudTimestamp = [decoder decodeObjectForKey:@"IcloudTimestamp"]; // retained: the decoder is released below
     
     //CREDITS
     totalCredits = [decoder decodeIntegerForKey:@"TotalCredits"];
@@ -351,6 +353,8 @@
 
     //testInteger = [decoder decodeIntForKey:@"TestInteger"];
     //CCLOG(@"Retrieved TestInteger %i", testInteger);
+    [decoder finishDecoding];
+    [decoder release];
 }
 
 -(void)initializePlayerStats {

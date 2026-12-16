@@ -49,7 +49,7 @@
 @property (readwrite) int totalTimePlayed;
 @property (readwrite) int timePlayedThisGame;
 @property (readwrite) int timeInReverse;
-@property (readwrite) NSDate *iCloudTimestamp;
+@property (readwrite, retain) NSDate *iCloudTimestamp;
 
 //CREDITS
 @property (readwrite) int totalCreditsCollected;

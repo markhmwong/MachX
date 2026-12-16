@@ -60,6 +60,8 @@
 //   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|pauseTwice|missilePause|endGame|endStore|endStoreTwice
 //   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
 //   -uiAuditLoop YES   steers at random and restarts every finished run
+//   -uiAuditLoopPause YES   with -uiAuditLoop: pauses each game at 8 s, then taps Resume (and pauses again at 14 s) or Restart, alternating
+//   -uiAuditLoopMenu YES   with -uiAuditLoop: every other finished run goes back to the main menu and starts again from there
 //   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
 //   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
 //   -uiAuditDismiss N   dismisses whatever the director presents (an alert, a sheet) after N seconds and logs the director state
@@ -172,11 +174,31 @@
 {
 	static int runs = 0;
 	static CGFloat tilt = 0;
+	static BOOL goMenu = NO;
+	static int age = 0, games = 0;
 	static BOOL runPending = YES; // a run has finished and not been logged yet (not keyed on the EndGame's address, which is reused once it is freed)
 	Game *game = [self layerOfClass:[Game class]];
 	EndGame *end = [self layerOfClass:[EndGame class]];
+	BOOL viaMenu = [[NSUserDefaults standardUserDefaults] boolForKey:@"uiAuditLoopMenu"];
+	MainScreen *menu = viaMenu ? [self layerOfClass:[MainScreen class]] : nil;
 	if (game) {
 		runPending = YES;
+		if ([[NSUserDefaults standardUserDefaults] boolForKey:@"uiAuditLoopPause"]) {
+			static char seenKey;
+			if (!objc_getAssociatedObject(game, &seenKey)) { // a new game (not told apart by address, which is reused once a game is freed)
+				objc_setAssociatedObject(game, &seenKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+				age = 0;
+				games++;
+			}
+			age++;
+			BOOL resumes = games % 2 == 0;
+			if (age == 480 || (resumes && age == 840))
+				[game pause:nil];
+			else if (age == 600)
+				[self tapAt:resumes ? CGPointMake(93, 240) : CGPointMake(228, 240) to:resumes ? CGPointMake(93, 240) : CGPointMake(228, 240)];
+			else if (resumes && age == 900)
+				[self tapAt:CGPointMake(228, 240) to:CGPointMake(228, 240)];
+		}
 		if (arc4random() % 8 == 0)
 			tilt = ((int)(arc4random() % 101) - 50) / 100.0;
 		CMAcceleration a = { tilt, 0, 0 };
@@ -188,8 +210,11 @@
 			GameManager *save = [GameManager sharedGameManager];
 			NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
 			[self logTotals];
+			goMenu = viaMenu && runs % 2 == 0;
 		}
-		[end performSelector:@selector(Restart)];
+		[end performSelector:goMenu ? @selector(Back) : @selector(Restart)];
+	} else if (menu) {
+		[menu ccTouchesEnded:nil withEvent:nil]; // starts a game (a tap anywhere does)
 	}
 }
 

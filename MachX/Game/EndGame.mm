@@ -389,4 +389,11 @@ typedef enum menuState {
     //3
 }
 
+- (void) dealloc {
+    [viewController release]; // alloc/init in init
+    [_storeLayer release]; // alloc/init in init, then added as a child
+    [_parallax release]; // retained by its property
+    [super dealloc];
+}
+
 @end

@@ -51,7 +51,7 @@ typedef enum itemNumbers {
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	MainScreen *layer = [[MainScreen alloc] init];
+	MainScreen *layer = [[[MainScreen alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];
@@ -689,6 +689,17 @@ typedef enum itemNumbers {
 - (void)gameCenterViewControllerDidFinish:(GKGameCenterViewController *)gameCenterViewController
 {
     [gameCenterViewController dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void) dealloc {
+    // alloc/init in init, then added as children (the parallax is retained by its property)
+    [_titleLayer release];
+    [_settingsLayer release];
+    [_statsLayer release];
+    [_storeLayer release];
+    [_shootingStarsLayer release];
+    [_parallax release];
+    [super dealloc];
 }
 
 @end

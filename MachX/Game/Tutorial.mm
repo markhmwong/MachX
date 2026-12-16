@@ -49,7 +49,7 @@ typedef enum itemNumbers {
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	Tutorial *layer = [[Tutorial alloc] init];
+	Tutorial *layer = [[[Tutorial alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];
