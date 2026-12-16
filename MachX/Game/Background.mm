@@ -41,97 +41,58 @@
         
         //Full Screen Backgrounds
         //STARS
-        _parallaxBG = [CCSprite spriteWithFile:@"ParallaxBackgroundBlur2.png"];
-        [_parallaxBG.texture setAliasTexParameters];
-        CCSprite *smallStars2 = [CCSprite spriteWithFile:@"ParallaxBackgroundBlur2.png"];
-        [smallStars2.texture setAliasTexParameters];
-		//smallStars.anchorPoint = ccp(0,0);
-        [_parallax addInfiniteScrollYWithZ:1 Ratio:ccp(0,0.01) Pos:ccp(0,0) Objects:_parallaxBG, smallStars2, nil];
+        [self scrollTiles:@"ParallaxBackgroundBlur2.png" in:_parallax z:1 ratio:ccp(0,0.01) pos:ccp(0,0) inset:1 setup:^(CCSprite *tile) {
+            [tile.texture setAliasTexParameters];
+        }];
         
         //FASTER STARS
-        CCSprite *parallaxBackground2_1 = [CCSprite spriteWithFile:@"ParallaxBackground2.png"];
-        parallaxBackground2_1.tag = 2;
-        CCSprite *parallaxBackground2_2 = [CCSprite spriteWithFile:@"ParallaxBackground2.png"];
-        [_parallax addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.03) Pos:ccp(0,0) Objects:parallaxBackground2_1, parallaxBackground2_2, nil];
+        [self scrollTiles:@"ParallaxBackground2.png" in:_parallax z:2 ratio:ccp(0,0.03) pos:ccp(0,0) inset:1 setup:nil];
         [self addChild:_parallax z:-4];
         
         //Left Border
-        _Border_Left_1 = [CCSprite spriteWithFile:@"Border_Long.png"];
-        //[Border_Left_1.texture setAliasTexParameters];
-        _Border_Left_1.color = ccc3(200, 200, 200);
-        _Border_Left_1.tag = 1;
-        _Border_Left_2 = [CCSprite spriteWithFile:@"Border_Long.png"];
-        //[Border_Left_2.texture setAliasTexParameters];
-        _Border_Left_2.color = ccc3(200, 200, 200);
-        _Border_Left_2.tag = 2;
-        [_parallax_Border addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(0,0) Objects:_Border_Left_1, _Border_Left_2, nil];
+        NSArray *borderLeft = [self scrollTiles:@"Border_Long.png" in:_parallax_Border z:2 ratio:ccp(0,0.04) pos:ccp(0,0) inset:1 setup:^(CCSprite *tile) {
+            tile.color = ccc3(200, 200, 200);
+        }];
 
         //Right Border
-        _Border_Right_1 = [CCSprite spriteWithFile:@"Border_Long.png"];
-        _Border_Right_1.color = ccc3(200, 200, 200);
-        _Border_Right_1.flipX = TRUE;
-        _Border_Right_1.tag = 3;
-        _Border_Right_2 = [CCSprite spriteWithFile:@"Border_Long.png"];
-        _Border_Right_2.color = ccc3(200, 200, 200);
-        _Border_Right_2.flipX = TRUE;
-        _Border_Right_2.tag = 4;
-        [_parallax_Border addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(280,0) Objects:_Border_Right_1, _Border_Right_2, nil];
-        //[self addChild:_parallax_Border z:-1];
+        NSArray *borderRight = [self scrollTiles:@"Border_Long.png" in:_parallax_Border z:2 ratio:ccp(0,0.04) pos:ccp(280,0) inset:1 setup:^(CCSprite *tile) {
+            tile.color = ccc3(200, 200, 200);
+            tile.flipX = TRUE;
+        }];
+        _borderTiles = [[borderLeft arrayByAddingObjectsFromArray:borderRight] retain];
         
         //Left Border Glow
-        _Border_Left_1_Glow = [CCSprite spriteWithFile:@"Border_Glow_Long.png"];
-        _Border_Left_1_Glow.color = ccc3(220, 220, 220);
-        _Border_Left_1_Glow.tag = 1;
-        _Border_Left_2_Glow = [CCSprite spriteWithFile:@"Border_Glow_Long.png"];
-        _Border_Left_2_Glow.color = ccc3(220, 220, 220);
-        _Border_Left_2_Glow.tag = 2;
-        [_parallax_Border addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(0,0) Objects:_Border_Left_1_Glow, _Border_Left_2_Glow, nil];
+        NSArray *glowLeft = [self scrollTiles:@"Border_Glow_Long.png" in:_parallax_Border z:2 ratio:ccp(0,0.04) pos:ccp(0,0) inset:1 setup:^(CCSprite *tile) {
+            tile.color = ccc3(220, 220, 220);
+        }];
         
         //Right Border Glow
-        _Border_Right_1_Glow = [CCSprite spriteWithFile:@"Border_Glow_Long.png"];
-        _Border_Right_1_Glow.flipX = TRUE;
-        _Border_Right_1_Glow.color = ccc3(220, 220, 220);
-        _Border_Right_1_Glow.tag = 3;
-        _Border_Right_2_Glow = [CCSprite spriteWithFile:@"Border_Glow_Long.png"];
-        _Border_Right_2_Glow.flipX = TRUE;
-        _Border_Right_2_Glow.color = ccc3(220, 220, 220);
-        _Border_Right_2_Glow.tag = 4;
-        [_parallax_Border addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(270,0) Objects:_Border_Right_1_Glow, _Border_Right_2_Glow, nil];
+        NSArray *glowRight = [self scrollTiles:@"Border_Glow_Long.png" in:_parallax_Border z:2 ratio:ccp(0,0.04) pos:ccp(270,0) inset:1 setup:^(CCSprite *tile) {
+            tile.flipX = TRUE;
+            tile.color = ccc3(220, 220, 220);
+        }];
+        _borderGlowTiles = [[glowLeft arrayByAddingObjectsFromArray:glowRight] retain];
         [self addChild:_parallax_Border z:-1];
         
         //Lights
-        _lights = [CCSprite spriteWithFile:@"Wall_Light.png"];
-        _lights.opacity = 200;
-        _lights.tag = 1;
-        _lights2 = [CCSprite spriteWithFile:@"Wall_Light.png"];
-        _lights2.opacity = 200;
-        _lights.tag = 2;
-        [_parallax_Lights addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(1, 0) Objects:_lights, _lights2, nil];
+        NSArray *lightsLeft = [self scrollTiles:@"Wall_Light.png" in:_parallax_Lights z:2 ratio:ccp(0,0.04) pos:ccp(1, 0) inset:1 setup:^(CCSprite *tile) {
+            tile.opacity = 200;
+        }];
         
-        _lights_Right = [CCSprite spriteWithFile:@"Wall_Light.png"];
-        _lights_Right.flipX = TRUE;
-        _lights2_Right = [CCSprite spriteWithFile:@"Wall_Light.png"];
-        _lights2_Right.flipX = TRUE;
-        [_parallax_Lights addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(308, 0) Objects:_lights_Right, _lights2_Right, nil];
+        NSArray *lightsRight = [self scrollTiles:@"Wall_Light.png" in:_parallax_Lights z:2 ratio:ccp(0,0.04) pos:ccp(308, 0) inset:1 setup:^(CCSprite *tile) {
+            tile.flipX = TRUE;
+        }];
+        _lightTiles = [[lightsLeft arrayByAddingObjectsFromArray:lightsRight] retain];
         [self addChild:_parallax_Lights z:0];
         
-        CCSprite *_thinBorder = [CCSprite spriteWithFile:@"ThinBorder.png"];
-        CCSprite *_thinBorder2 = [CCSprite spriteWithFile:@"ThinBorder.png"];
-        [_parallax_LightBorder addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(-1,0) Objects:_thinBorder, _thinBorder2, nil];
-        
-        CCSprite *_thinBorder_Right = [CCSprite spriteWithFile:@"ThinBorder.png"];
-        CCSprite *_thinBorder2_Right = [CCSprite spriteWithFile:@"ThinBorder.png"];
-        _thinBorder_Right.flipX = TRUE;
-        _thinBorder2_Right.flipX = TRUE;
-        [_parallax_LightBorder addInfiniteScrollYWithZ:2 Ratio:ccp(0,0.04) Pos:ccp(317,0) Objects:_thinBorder_Right, _thinBorder2_Right, nil];
+        [self scrollTiles:@"ThinBorder.png" in:_parallax_LightBorder z:2 ratio:ccp(0,0.04) pos:ccp(-1,0) inset:1 setup:nil];
+        [self scrollTiles:@"ThinBorder.png" in:_parallax_LightBorder z:2 ratio:ccp(0,0.04) pos:ccp(317,0) inset:1 setup:^(CCSprite *tile) {
+            tile.flipX = TRUE;
+        }];
         [self addChild:_parallax_LightBorder z:0];        
         
         //Pillar
-        _pillar = [CCSprite spriteWithFile:@"Pillar_Long.png"];
-        //_pillar.position = ccp(160, 500);
-        //[self addChild:_pillar];
-        _pillar2 = [CCSprite spriteWithFile:@"Pillar_Long.png"];
-        [_parallax_Pillar addInfiniteScrollYWithZ:1 Ratio:ccp(0,0.04) Pos:ccp(40, 0) Objects:_pillar, _pillar2, nil];
+        _pillarTiles = [[self scrollTiles:@"Pillar_Long.png" in:_parallax_Pillar z:1 ratio:ccp(0,0.04) pos:ccp(40, 0) inset:1 setup:nil] retain];
         [self addChild:_parallax_Pillar z:-3];
         
         _opticalLense = [CCSprite spriteWithFile:@"opticalLense-hd.png"];
@@ -143,6 +104,49 @@
 
     }
     return self;
+}
+
+// One scrolling layer: enough tiles of a picture to cover the screen height at any scroll position.
+// The scroll node overlaps tiles by `inset` and wraps a tile to the top of the set once it has left the bottom,
+// so N tiles cover (N-1) tile heights. The clouds multiply into what is behind them, so they use an inset of 0
+// (an overlap would darken twice). `setup` runs on every tile, so each one is tinted and flipped alike.
+- (NSMutableArray *) scrollTiles:(NSString *)file in:(CCParallaxScrollNode *)scroll z:(NSInteger)z ratio:(CGPoint)ratio pos:(CGPoint)pos inset:(CGFloat)inset setup:(void (^)(CCSprite *tile))setup {
+    NSMutableArray *tiles = [NSMutableArray array];
+    CCArray *objects = [CCArray arrayWithCapacity:4];
+    int count = 2;
+    for (int i = 0; i < count; i++) {
+        CCSprite *tile = [CCSprite spriteWithFile:file];
+        if (setup) {
+            setup(tile);
+        }
+        if (i == 0) {
+            CGFloat step = tile.contentSize.height - inset;
+            count = (int)ceil((_winSize.height + 2) / step) + 1;
+            count = MAX(count, 2);
+#if DEBUG
+            NSLog(@"UIAUDIT background %@ tile %.1fx%.1f, %d tiles for %.0f", file, tile.contentSize.width, tile.contentSize.height, count, _winSize.height);
+#endif
+        }
+        [objects addObject:tile];
+        [tiles addObject:tile];
+    }
+    [scroll addInfiniteScrollWithObjects:objects Z:z Ratio:ratio Pos:pos Dir:ccp(0,1) RelVelocity:ccp(0,0) Padding:ccp(-inset,-inset)];
+    return tiles;
+}
+
+// An action object can't run on more than one node, so every tile gets a fresh one.
+- (void) runOnTiles:(NSArray *)tiles action:(CCAction *(^)(void))makeAction {
+    for (CCSprite *tile in tiles) {
+        [tile runAction:makeAction()];
+    }
+}
+
+- (void) dealloc {
+    [_borderTiles release];
+    [_borderGlowTiles release];
+    [_pillarTiles release];
+    [_lightTiles release];
+    [super dealloc];
 }
 
 - (void) updateVelocity:(CGPoint)position delta:(ccTime)dt {
@@ -205,90 +209,51 @@
 }
 
 - (void) darkenWalls {
-    
-    [_Border_Left_1 runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.9f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:150 green:150 blue:150], nil]];
-    [_Border_Left_2 runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.9f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:150 green:150 blue:150], nil]];
-    [_Border_Right_1 runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.9f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:150 green:150 blue:150], nil]];
-    [_Border_Right_2 runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.9f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:150 green:150 blue:150], nil]];
-    
-    [_Border_Left_1_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:180 green:180 blue:180], nil]];
-    [_Border_Left_2_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:180 green:180 blue:180], nil]];
-    [_Border_Right_1_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:180 green:180 blue:180], nil]];
-    [_Border_Right_2_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:180 green:180 blue:180], nil]];
-
-    [_pillar runAction:[CCTintTo actionWithDuration:2.0f red:150 green:150 blue:150]];
-    [_pillar2 runAction:[CCTintTo actionWithDuration:2.0f red:150 green:150 blue:150]];
-
+    [self runOnTiles:_borderTiles action:^{ return [CCSequence actions:[CCTintTo actionWithDuration:0.9f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:150 green:150 blue:150], nil]; }];
+    [self runOnTiles:_borderGlowTiles action:^{ return [CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], [CCDelayTime actionWithDuration:1.2], [CCTintTo actionWithDuration:0.25f red:180 green:180 blue:180], nil]; }];
+    [self runOnTiles:_pillarTiles action:^{ return [CCTintTo actionWithDuration:2.0f red:150 green:150 blue:150]; }];
 }
 
 - (void) redFlashingWalls {
-    [_Border_Left_1_Glow runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.4 red:190 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
-    [_Border_Left_2_Glow runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.4 red:190 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
-    [_Border_Right_2_Glow runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.4 red:190 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
-    [_Border_Right_1_Glow runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.4 red:190 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
+    [self runOnTiles:_borderGlowTiles action:^{ return [CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.4 red:190 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]; }];
 }
 
 - (void) darkenWallsMainMenu {
-    _Border_Left_1.color = ccc3(150, 150, 150);
-    _Border_Left_2.color = ccc3(150, 150, 150);
-    _Border_Left_1_Glow.color = ccc3(200, 200, 200);
-    _Border_Left_2_Glow.color = ccc3(200, 200, 200);
-    _Border_Right_1.color = ccc3(150, 150, 150);
-    _Border_Right_2.color = ccc3(150, 150, 150);
-    _Border_Right_1_Glow.color = ccc3(200, 200, 200);
-    _Border_Right_2_Glow.color = ccc3(200, 200, 200);
+    for (CCSprite *tile in _borderTiles) {
+        tile.color = ccc3(150, 150, 150);
+    }
+    for (CCSprite *tile in _borderGlowTiles) {
+        tile.color = ccc3(200, 200, 200);
+    }
 }
 
 - (void) lightenWalls {
-    [_Border_Left_1 runAction:[CCSequence actions:[CCTintTo actionWithDuration:2.0f red:210 green:210 blue:210], nil]];
-    [_Border_Left_2 runAction:[CCSequence actions:[CCTintTo actionWithDuration:2.0f red:210 green:210 blue:210], nil]];
-    [_Border_Right_1 runAction:[CCSequence actions:[CCTintTo actionWithDuration:2.0f red:210 green:210 blue:210], nil]];
-    [_Border_Right_2 runAction:[CCSequence actions:[CCTintTo actionWithDuration:2.0f red:210 green:210 blue:210], nil]];
+    [self runOnTiles:_borderTiles action:^{ return [CCSequence actions:[CCTintTo actionWithDuration:2.0f red:210 green:210 blue:210], nil]; }];
+    [self runOnTiles:_borderGlowTiles action:^{ return [CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], nil]; }];
+    [self runOnTiles:_pillarTiles action:^{ return [CCTintTo actionWithDuration:2.0f red:255 green:255 blue:255]; }];
     
-    [_Border_Left_1_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], nil]];
-    [_Border_Left_2_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], nil]];
-    [_Border_Right_1_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], nil]];
-    [_Border_Right_2_Glow runAction:[CCSequence actions:[CCTintTo actionWithDuration:0.7f red:255 green:255 blue:255], nil]];
-
-    [_pillar runAction:[CCTintTo actionWithDuration:2.0f red:255 green:255 blue:255]];
-    [_pillar2 runAction:[CCTintTo actionWithDuration:2.0f red:255 green:255 blue:255]];
-    
-    [_lights stopAllActions];
-    [_lights2 stopAllActions];
-    [_lights_Right stopAllActions];
-    [_lights2_Right stopAllActions];
-    [_lights runAction:[CCFadeIn actionWithDuration:0]];
-    [_lights2 runAction:[CCFadeIn actionWithDuration:0]];
-    [_lights_Right runAction:[CCFadeIn actionWithDuration:0]];
-    [_lights2_Right runAction:[CCFadeIn actionWithDuration:0]];
+    for (CCSprite *tile in _lightTiles) {
+        [tile stopAllActions];
+    }
+    [self runOnTiles:_lightTiles action:^{ return [CCFadeIn actionWithDuration:0]; }];
 }
 
 - (void) turnOffWallLight {
-    //CCSprite *lightTag1 = (CCSprite*)[_parallax_Lights getChildByTag:1];
-    //CCSprite *lightTag2 = (CCSprite*)[_parallax_Lights getChildByTag:2];
-    id flicker = [CCSequence actions:[CCFadeTo actionWithDuration:0.4f opacity:100], [CCDelayTime actionWithDuration:0.4f], [CCFadeTo actionWithDuration:0.1f opacity:200], [CCFadeTo actionWithDuration:0.4f opacity:100], [CCDelayTime actionWithDuration:0.1f], [CCFadeTo actionWithDuration:0.5f opacity:255], nil];
-    [_lights runAction:[CCRepeatForever actionWithAction:flicker]];
-    [_lights2 runAction:[CCRepeatForever actionWithAction:flicker]];
-    [_lights_Right runAction:[CCRepeatForever actionWithAction:flicker]];
-    [_lights2_Right runAction:[CCRepeatForever actionWithAction:flicker]];
+    [self runOnTiles:_lightTiles action:^{
+        id flicker = [CCSequence actions:[CCFadeTo actionWithDuration:0.4f opacity:100], [CCDelayTime actionWithDuration:0.4f], [CCFadeTo actionWithDuration:0.1f opacity:200], [CCFadeTo actionWithDuration:0.4f opacity:100], [CCDelayTime actionWithDuration:0.1f], [CCFadeTo actionWithDuration:0.5f opacity:255], nil];
+        return [CCRepeatForever actionWithAction:flicker];
+    }];
 }
 
 - (void) clouds {
     _env_clouds = [[CCParallaxScrollNode alloc] init];
-    CCSprite *clouds = [CCSprite spriteWithFile:@"Noise.png"];
-    //[[clouds texture] setAliasTexParameters];
-    clouds.opacity = 180;
-    //clouds.position = ccp(512/2, 512/2);
-    [clouds setBlendFunc:(ccBlendFunc){GL_DST_COLOR, GL_ZERO}];
-    
-    CCSprite *clouds2 = [CCSprite spriteWithFile:@"Noise.png"];
-    //[[clouds2 texture] setAliasTexParameters];
-    clouds2.opacity = 180;
-    [clouds2 setBlendFunc:(ccBlendFunc){GL_DST_COLOR, GL_ZERO}];
-    //[clouds2 visit];
-    
-    //black line is hidden by offsetting the clouds to -90
-    [_env_clouds addInfiniteScrollYWithZ:1 Ratio:ccp(0,0.06) Pos:ccp(0, 0) Objects:clouds, nil];
+    // The picture's last few rows are transparent, which multiplies to a dark line along each tile edge, so every tile drops them.
+    [self scrollTiles:@"Noise.png" in:_env_clouds z:1 ratio:ccp(0,0.06) pos:ccp(0, 0) inset:0 setup:^(CCSprite *tile) {
+        CGSize size = tile.contentSize;
+        [tile setTextureRect:CGRectMake(0, 0, size.width, size.height - 4)];
+        tile.opacity = 180;
+        [tile setBlendFunc:(ccBlendFunc){GL_DST_COLOR, GL_ZERO}];
+    }];
     [self addChild:_env_clouds z:-4];
 }
 
