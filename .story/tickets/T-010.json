@@ -2,7 +2,7 @@
   "blockedBy": [],
   "completedDate": null,
   "createdDate": "2026-12-14",
-  "description": "No tests today. Add a Swift Testing target (bridging header for the Obj-C classes) covering save/load and migration, XP and level maths (LevelXPHelper, XPManager), credit earning and spending, and item stock. Needed before the bug sweep so fixes come with regression tests.",
+  "description": "No tests today. Add a Swift Testing target (bridging header for the Obj-C classes) covering save/load and migration, XP and level maths (LevelXPHelper, XPManager), credit earning (the store and item stock are gone, T-023, but old saves still carry them). Needed before the bug sweep so fixes come with regression tests.",
   "id": "T-010",
   "order": 70,
   "phase": "arch",

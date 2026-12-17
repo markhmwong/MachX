@@ -2,13 +2,13 @@
   "blockedBy": [
     "T-004"
   ],
-  "completedDate": null,
+  "completedDate": "2026-12-17",
   "createdDate": "2026-12-14",
-  "description": "StoreMenuLayer.m is about 1000 lines: page building, item info popups, buy confirmation, inventory slots and the dead disclaimer popup. Split the shop and the inventory, and remove the dead code: disclaimer: and its button (never added to a menu), the empty coinIcon method, the itemTags/priceTags duplication. Depends on T-003 for where prices live.",
+  "description": "StoreMenuLayer.m is about 1000 lines: page building, item info popups, buy confirmation, inventory slots and the dead disclaimer popup. Split the shop and the inventory, and remove the dead code: disclaimer: and its button (never added to a menu), the empty coinIcon method, the itemTags/priceTags duplication. Depends on T-003 for where prices live. 2026-12-17: moot. T-023 removed StoreMenuLayer entirely, so there is nothing left to split.",
   "id": "T-009",
   "order": 60,
   "phase": "arch",
-  "status": "open",
+  "status": "complete",
   "title": "Simplify StoreMenuLayer into item shop and inventory",
   "type": "task"
 }
