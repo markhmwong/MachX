@@ -69,7 +69,7 @@
 @property (readwrite) int playCount;
 @property (readwrite) BOOL firstTimePlayed;
 
-//Items
+//Items and slots: nothing uses them since the store was removed (T-023), but they are still read and written so an old save keeps them
 @property (readwrite) int spaceBridge1Stock;
 @property (readwrite) int spaceBridge2Stock;
 @property (readwrite) int spaceBridge3Stock;

@@ -184,7 +184,7 @@
     [encoder encodeInt:playCount forKey:@"PlayCount"];
     [encoder encodeBool:firstTimePlayed forKey:@"FirstTimePlayed"];
     
-    //Items
+    //Items and slots, unused since the store was removed (T-023), written back as they were read
     [encoder encodeInt:spaceBridge1Stock forKey:@"SpaceBridge1Stock"];
     [encoder encodeInt:spaceBridge2Stock forKey:@"SpaceBridge2Stock"];
     [encoder encodeInt:spaceBridge3Stock forKey:@"SpaceBridge3Stock"];
@@ -339,7 +339,7 @@
     playCount = [decoder decodeIntegerForKey:@"PlayCount"];
     firstTimePlayed = [decoder decodeBoolForKey:@"FirstTimePlayed"];
     
-    //Items
+    //Items and slots, unused since the store was removed (T-023), read so a save keeps them
     spaceBridge1Stock = [decoder decodeIntegerForKey:@"SpaceBridge1Stock"];
     spaceBridge2Stock = [decoder decodeIntegerForKey:@"SpaceBridge2Stock"];
     spaceBridge3Stock = [decoder decodeIntegerForKey:@"SpaceBridge3Stock"];

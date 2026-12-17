@@ -12,16 +12,6 @@
 
 @implementation Game
 
-typedef enum itemNumbers {
-    kBlankItem,
-    kSpaceBridge1Num,
-    kSpaceBridge2Num,
-    kSpaceBridge3Num,
-    kCreditMagnetNum,
-    kDoubleCreditsNum,
-    kExtraLifeNum
-}itemNumbers;
-
 @synthesize player = _player;
 @synthesize world = _world;
 @synthesize terrain = _terrain;
@@ -92,17 +82,11 @@ typedef enum itemNumbers {
         _newEvent = FALSE;
         _newGameDelay = FALSE;
         _eventFinishedState = FALSE;
-        _enableMachWaveAfterDelay = TRUE;
         _newSpawnPosition = 0;
         _prevSpawnPosition = 0;
         _offscreenSpawnPosY = [self spawnDistance:400];
         _terrainMovement = 0;
         _eventType = 1;
-        
-        //ITEMS INITIAL STATES
-        magnetState = FALSE;
-        doubleCreditsState = FALSE;
-        extraLifeState = FALSE;
         
         _numOfBeams = 0;
         _checkIfShieldIsCritical = TRUE;
@@ -232,8 +216,6 @@ typedef enum itemNumbers {
         [_pauseBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
         [self addChild:_pauseBorder];
         
-        [self showPowerupButtons];
-        
         if ([GameManager sharedGameManager].firstTimePlayed == FALSE) {
             [self showTiltTutorial];
         }
@@ -278,253 +260,6 @@ typedef enum itemNumbers {
     [_tiltText runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeOut actionWithDuration:2.0f], nil]];
     
     [[GameManager sharedGameManager] setFirstTimePlayed:TRUE];
-    [[GameManager sharedGameManager] saveGameData];
-}
-
-- (void) showPowerupButtons {
-    _powerupButton1 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"ButtonBorder-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"ButtonBorder-hd.png"] target:self selector:@selector(powerup1:)];
-    _powerupButton1.position = ccp(100, 140);
-    _powerupButton1.scale = 0.8;
-
-    _powerupButton2 = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"ButtonBorder-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"ButtonBorder-hd.png"] target:self selector:@selector(powerup2:)];
-    _powerupButton2.position = ccp(220, 140);
-    _powerupButton2.scale = 0.8;
-
-    _powerupMenu = [CCMenu menuWithItems:_powerupButton1, _powerupButton2, nil];
-    _powerupMenu.position = ccp(0,0);
-    [self addChild:_powerupMenu z:10];
-    
-    [_powerupButton1 runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
-    [_powerupButton2 runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
-
-    //show powerups
-    switch ([GameManager sharedGameManager].slot1) {
-        case kBlankItem:
-            _powerupSlot1 = [CCSprite spriteWithFile:@"SelectItem-hd.png"];
-            break;
-        case kSpaceBridge1Num:
-            _powerupSlot1 = [CCSprite spriteWithFile:@"SpaceBridge1-hd.png"];
-            break;
-        case kSpaceBridge2Num:
-            _powerupSlot1 = [CCSprite spriteWithFile:@"SpaceBridge2-hd.png"];
-            break;
-        case kSpaceBridge3Num:
-            _powerupSlot1 = [CCSprite spriteWithFile:@"SpaceBridge3-hd.png"];
-            break;
-        case kCreditMagnetNum:
-            //magnet bool
-            _powerupSlot1 = [CCSprite spriteWithFile:@"CreditMagnet-hd.png"];
-            break;
-        case kDoubleCreditsNum:
-            //double credits bool
-            _powerupSlot1 = [CCSprite spriteWithFile:@"DoubleCredits-hd.png"];
-            break;
-        case kExtraLifeNum:
-            _powerupSlot1 = [CCSprite spriteWithFile:@"ExtraLife-hd.png"];
-            break;
-        default:
-            _powerupSlot1 = [CCSprite spriteWithFile:@""];
-            break;
-    }
-    _powerupSlot1.position = ccp(100, 140);
-    [self addChild:_powerupSlot1];
-    
-    switch ([GameManager sharedGameManager].slot2) {
-        case kBlankItem:
-            _powerupSlot2 = [CCSprite spriteWithFile:@"SelectItem-hd.png"];
-            break;
-        case kSpaceBridge1Num:
-            _powerupSlot2 = [CCSprite spriteWithFile:@"SpaceBridge1-hd.png"];
-            break;
-        case kSpaceBridge2Num:
-            _powerupSlot2 = [CCSprite spriteWithFile:@"SpaceBridge2-hd.png"];
-            break;
-        case kSpaceBridge3Num:
-            _powerupSlot2 = [CCSprite spriteWithFile:@"SpaceBridge3-hd.png"];
-            break;
-        case kCreditMagnetNum:
-            //magnet bool
-            _powerupSlot2 = [CCSprite spriteWithFile:@"CreditMagnet-hd.png"];
-            break;
-        case kDoubleCreditsNum:
-            //double credits bool
-            _powerupSlot2 = [CCSprite spriteWithFile:@"DoubleCredits-hd.png"];
-            break;
-        case kExtraLifeNum:
-            _powerupSlot2 = [CCSprite spriteWithFile:@"ExtraLife-hd.png"];
-            break;
-        default:
-            _powerupSlot2 = [CCSprite spriteWithFile:@""];
-            break;
-    }
-    _powerupSlot2.position = ccp(220, 140);
-    [self addChild:_powerupSlot2];
-    
-    [_powerupMenu runAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.3f], [CCDelayTime actionWithDuration:3.0f], [CCFadeOut actionWithDuration:0.4f], [CCCallFuncN actionWithTarget:self selector:@selector(disablePowerup)], nil]];
-    [_powerupSlot1 runAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.3f], [CCDelayTime actionWithDuration:3.0f], [CCFadeOut actionWithDuration:0.4f], nil]];
-    [_powerupSlot2 runAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.3f], [CCDelayTime actionWithDuration:3.0f], [CCFadeOut actionWithDuration:0.4f], nil]];
-
-}
-
-- (void) disablePowerup {
-    _powerupMenu.isTouchEnabled = FALSE;
-}
-
-- (void) spaceBridge1Powerup {
-    //TEST FUNCTION
-    //set type
-    _spaceBridgeType = 1;
-    //player boost sprite
-    
-    //boost player to 1000
-    [_player spaceBridge1];
-    //make invulnerable for duration of boost
-}
-
-- (void) checkSpaceBridgePowerupDistance {
-    switch (_spaceBridgeType) {
-        case 1:
-            if ([_player getPositionY] * 0.1 >= 1000 && [_player getPositionY] * 0.1 <= 1010) {
-                //stop the boost
-                [_player stopSpaceBridgePowerup];
-                _delayMachWave = TRUE;
-                _delayMachWaveTimer = 0;
-            }
-            break;
-        case 2:
-            if ([_player getPositionY] * 0.1 >= 5000 && [_player getPositionY] * 0.1 <= 5010) {
-                //stop the boost
-                [_player stopSpaceBridgePowerup];
-                _delayMachWave = TRUE;
-                _delayMachWaveTimer = 0;
-            }
-            break;
-        case 3:
-            if ([_player getPositionY] * 0.1 >= 10000 && [_player getPositionY] * 0.1 <= 10010) {
-                //stop the boost
-                [_player stopSpaceBridgePowerup];
-                _delayMachWave = TRUE;
-                _delayMachWaveTimer = 0;
-            }
-            break;
-        default:
-            break;
-    }
-}
-
-- (void) powerup1:(id) sender {
-    //get item from manager
-    //run item action
-    switch ([GameManager sharedGameManager].slot1) {
-        case kSpaceBridge1Num:
-            if ([GameManager sharedGameManager].spaceBridge1Stock > 0) {
-                _spaceBridgeType = 1;
-                [_player spaceBridge1];
-                [GameManager sharedGameManager].spaceBridge1Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-
-            break;
-        case kSpaceBridge2Num:
-            if ([GameManager sharedGameManager].spaceBridge2Stock > 0) {
-                _spaceBridgeType = 2;
-                [_player spaceBridge2];
-                [GameManager sharedGameManager].spaceBridge2Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-            break;
-        case kSpaceBridge3Num:
-            if ([GameManager sharedGameManager].spaceBridge3Stock > 0) {
-                _spaceBridgeType = 3;
-                [_player spaceBridge3];
-                [GameManager sharedGameManager].spaceBridge3Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-
-            break;
-        case kCreditMagnetNum:
-            //magnet bool
-            if ([GameManager sharedGameManager].magnetStock > 0) {
-                magnetState = TRUE;
-                [GameManager sharedGameManager].magnetStock--;
-                [_HUD enableMagnetIcon];
-            }
-            break;
-        case kDoubleCreditsNum:
-            if ([GameManager sharedGameManager].doubleCreditsStock > 0) {
-                doubleCreditsState = TRUE;
-                [GameManager sharedGameManager].doubleCreditsStock--;
-                [_HUD enableDoubleCreditsIcon];
-            }
-            //double credits bool
-            break;
-        case kExtraLifeNum:
-            if ([GameManager sharedGameManager].extraLifeStock > 0) {
-                extraLifeState = TRUE;
-                [GameManager sharedGameManager].extraLifeStock--;
-                [_HUD enableExtraLifeIcon];
-            }
-            break;
-        default:
-            break;
-    }
-    _powerupButton1.isEnabled = FALSE;
-    [[GameManager sharedGameManager] saveGameData];
-}
-
-- (void) powerup2:(id) sender {
-    switch ([GameManager sharedGameManager].slot2) {
-        case kSpaceBridge1Num:
-            if ([GameManager sharedGameManager].spaceBridge1Stock > 0) {
-                _spaceBridgeType = 1;
-                [_player spaceBridge1];
-                [GameManager sharedGameManager].spaceBridge1Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-            
-            break;
-        case kSpaceBridge2Num:
-            if ([GameManager sharedGameManager].spaceBridge2Stock > 0) {
-                _spaceBridgeType = 2;
-                [_player spaceBridge2];
-                [GameManager sharedGameManager].spaceBridge2Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-            break;
-        case kSpaceBridge3Num:
-            if ([GameManager sharedGameManager].spaceBridge3Stock > 0) {
-                _spaceBridgeType = 3;
-                [_player spaceBridge3];
-                [GameManager sharedGameManager].spaceBridge3Stock--;
-                [[SimpleAudioEngine sharedEngine] playEffect:@"SpaceBridge.m4a"];
-            }
-            break;
-        case kCreditMagnetNum:
-            //magnet bool
-            if ([GameManager sharedGameManager].magnetStock > 0) {
-                magnetState = TRUE;
-                [GameManager sharedGameManager].magnetStock--;
-                [_HUD enableMagnetIcon];
-            }
-            break;
-        case kDoubleCreditsNum:
-            if ([GameManager sharedGameManager].doubleCreditsStock > 0) {
-                doubleCreditsState = TRUE;
-                [GameManager sharedGameManager].doubleCreditsStock--;
-                [_HUD enableDoubleCreditsIcon];
-            }
-            break;
-        case kExtraLifeNum:
-            if ([GameManager sharedGameManager].extraLifeStock > 0) {
-                extraLifeState = TRUE;
-                [GameManager sharedGameManager].extraLifeStock--;
-                [_HUD enableExtraLifeIcon];
-            }
-            break;
-        default:
-            break;
-    }
-    _powerupButton2.isEnabled = FALSE;
     [[GameManager sharedGameManager] saveGameData];
 }
 
@@ -759,8 +494,6 @@ typedef enum itemNumbers {
     pauseBorder.opacity = 255;
     [[[CCDirector sharedDirector] scheduler] setTimeScale:1];
     [[CCDirector sharedDirector] replaceScene:[Game scene]];
-    _powerupButton1.isEnabled = TRUE;
-    _powerupButton2.isEnabled = TRUE;
 }
 
 - (void)accelerometerDidAccelerate:(CMAcceleration)acceleration {
@@ -805,32 +538,11 @@ typedef enum itemNumbers {
     [_player updateNode];
     [_player updatePhysics];
     
-    if (![_player getIsInvulnerable]) {
-        //normal run
-    }
-    else {
-        //runs during item boost
-        _enableMachWaveAfterDelay = FALSE;
-        [_machWave updatePosition:[_player getPlayerPosition]];
-
-    }
-    
     if (_powerupBoost) {
         [_machWave updatePosition:[_player getPlayerPosition]];
     }
     
-    if (_delayMachWave) {
-        //start timer
-        if (_delayMachWaveTimer > 2.0) {
-            _delayMachWave = FALSE;
-            _enableMachWaveAfterDelay = TRUE;
-        }
-        _delayMachWaveTimer += dt;
-    }
-    
-    if (_enableMachWaveAfterDelay) {
-        [_machWave updateVelocity:[_player getMachLevelVelocity:_machLevel]];
-    }
+    [_machWave updateVelocity:[_player getMachLevelVelocity:_machLevel]];
     
     [_xpDetector updatePosition:[_player getPlayerPosition]];
     [_sideWallLeft updatePosition:[_player getPlayerPosition]];
@@ -848,7 +560,6 @@ typedef enum itemNumbers {
     [_shootingStarsLayer fireShootingStars:dt];
 //    [_machWave printVelocityY];
 //    [_player printVelocityY];
-    [self checkSpaceBridgePowerupDistance];
     
     
 //    if (arc4random() % 750 + 1 == 5) {
@@ -983,12 +694,7 @@ typedef enum itemNumbers {
                 //ADD COIN TO PLAYER
                 if (std::find(toDestroy.begin(), toDestroy.end(), bodyB) == toDestroy.end()) {
                     toDestroy.push_back(bodyB);
-                    if (doubleCreditsState) {
-                        [_player addCredits:2];
-                    }
-                    else {
-                        [_player addCredits:1];
-                    }
+                    [_player addCredits:1];
                     [[SimpleAudioEngine sharedEngine] playEffect:@"pickupCoin.m4a"];
                 }
                 //update hud
@@ -1270,7 +976,7 @@ typedef enum itemNumbers {
                     [self runAction:[CCShake actionWithDuration:0.1f amplitude:ccp(.5,1) shakes:50]];
                 }
                 
-                if (distanceFromPlayerToWave > 200 || [_player getIsInvulnerable]) {
+                if (distanceFromPlayerToWave > 200) {
                     [_machWave updatePosition:[_player getPlayerPosition]];
                 }
             }
@@ -1353,29 +1059,6 @@ typedef enum itemNumbers {
             //Coin off screen removal
             if (objectData.tag == 15) {
                 objectData.position = ccp(b->GetPosition().x * [Box2DHelper pointsPerMeter], b->GetPosition().y * [Box2DHelper pointsPerMeter]);
-                
-//                Magnet
-                //BOOL magnet = FALSE;
-                float maxDistance = 1;
-                float maxForce = 1;
-                CGFloat distance;
-                CGFloat strength;
-                float force;
-                b2Vec2 b2BodyPosition = b2Vec2(b->GetPosition().x, b->GetPosition().y);
-                CGFloat angle;
-                if (magnetState) {
-                    distance = b2Distance(b2BodyPosition, [_player getBodyPosition]);
-                    if(distance > maxDistance) distance = maxDistance - 0.01;
-                    // Get the strength
-                    //strength = distance / maxDistance; // Uncomment and reverse these two. and ones further away will get more force instead of less
-                    strength = (maxDistance - distance) / maxDistance; // This makes it so that the closer something is - the stronger, instead of further
-                    force  = strength * maxForce;
-                    
-                    // Get the angle
-                    angle = atan2f([_player getBodyPosition].y - b2BodyPosition.y, [_player getBodyPosition].x - b2BodyPosition.x);
-                    // Apply an impulse to the body, using the angle
-                    b->ApplyLinearImpulse(b2Vec2(cosf(angle) * force * 2, sinf(angle) * force), b->GetPosition());
-                }
                 
                 //If speed powerup is offscreen remove that bitch!
                 if (objectData.position.y < _player.body->GetPosition().y * [Box2DHelper pointsPerMeter] - 150) {
@@ -2023,13 +1706,8 @@ typedef enum itemNumbers {
             //[self spawnCoin:dt];
         }
         else {
-            [_HUD showBonus:_machLevel doubleCredits:doubleCreditsState];
-            if (doubleCreditsState) {
-                [_player addCredits:_machLevel * 20 * 2];
-            }
-            else {
-                [_player addCredits:_machLevel * 20];
-            }
+            [_HUD showBonus:_machLevel];
+            [_player addCredits:_machLevel * 20];
             //NEW LEVEL
             //NSLog(@"new level");
             _machLevel = _machLevel + 1;
@@ -2073,23 +1751,12 @@ typedef enum itemNumbers {
         //GAME OVER        
         //Stats distance
         
-        if (extraLifeState) {
-            extraLifeState = FALSE;
-            magnetState = FALSE;
-            doubleCreditsState = FALSE;
-            [_HUD disableExtraLifeIcon];
-            [_HUD disableDoubleCreditsIcon];
-            [_HUD disableMagnetIcon];
-            [_player setShieldToMax];
-        }
-        else {
-            //this run's numbers only: the lifetime totals are added once, when the end screen is built
-            [GameManager sharedGameManager].distanceTraveled = [_playerStats getDistance];
-            [GameManager sharedGameManager].timePlayedThisGame = time;
-            [GameManager sharedGameManager].creditsCollectedThisGame = [_playerStats getCredits];
-            [[GameManager sharedGameManager] saveGameData];
-            [self endGame];
-        }
+        //this run's numbers only: the lifetime totals are added once, when the end screen is built
+        [GameManager sharedGameManager].distanceTraveled = [_playerStats getDistance];
+        [GameManager sharedGameManager].timePlayedThisGame = time;
+        [GameManager sharedGameManager].creditsCollectedThisGame = [_playerStats getCredits];
+        [[GameManager sharedGameManager] saveGameData];
+        [self endGame];
     }
     
     if ([_player checkIfShieldIsCritical] && _checkIfShieldIsCritical) {

@@ -42,10 +42,6 @@
     CCProgressTimer *_powerupRadialTimer;
     CGSize _winSize;
     
-    CCSprite *_doubleCreditIcon;
-    CCSprite *_magnetIcon;
-    CCSprite *_extraLifeIcon;
-    
     /*
     int _prevX;
     int _prevY;
@@ -68,12 +64,6 @@
 - (void) addReticle:(int)x y:(int)y;
 - (void) generateReticleCoords;
 - (void) AnimateReadyGoLabel;
-- (void) enableDoubleCreditsIcon;
-- (void) enableMagnetIcon;
-- (void) enableExtraLifeIcon;
-- (void) disableDoubleCreditsIcon;
-- (void) disableMagnetIcon;
-- (void) disableExtraLifeIcon;
-- (void) showBonus:(int) level doubleCredits:(bool) flag;
+- (void) showBonus:(int) level;
 - (void) showNewHiScore;
 @end

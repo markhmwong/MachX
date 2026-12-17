@@ -30,7 +30,6 @@
 @synthesize credits = _credits;
 @synthesize powerups = _powerups;
 @synthesize jetThrusters = _jetThruster;
-@synthesize isInvulnerable = _isInvulnerable;
 
 + (id) InitWithGame:(Game*)game {
 	return [[[self alloc] initWithPlayer:(Game*)game] autorelease];
@@ -207,7 +206,7 @@
 	// limit velocity
     b2Vec2 vel = _body->GetLinearVelocity();
     
-	if (_hitWall && !_isInvulnerable) {
+	if (_hitWall) {
         //slowdown rate
         if  (_minVelY > _collisionRate) {
             _minVelY = _minVelY * 0.95;
@@ -391,38 +390,28 @@
 }
 
 - (void) takeWallDamage:(int)machLevel {
-    //for spacebridge powerup
-    if (!_isInvulnerable) {
-        [_playerStats wallDamage];
-        [self shieldDamage];
-        //Reset cruise Speed
-        _cruiseSpeed = [_playerStats getVelocityBasedOnMachLevel:machLevel];
-        //Reset turning speed
-        _turnRateStat = 0.35;//turning speed based on player level
-        [self stopBoostAnimation];
-    }
+    [_playerStats wallDamage];
+    [self shieldDamage];
+    //Reset cruise Speed
+    _cruiseSpeed = [_playerStats getVelocityBasedOnMachLevel:machLevel];
+    //Reset turning speed
+    _turnRateStat = 0.35;//turning speed based on player level
+    [self stopBoostAnimation];
 }
 
 - (void) takeLaserDamage:(int)machLevel {
-    if (!_isInvulnerable) {
-        [_playerStats laserDamage];
-        [self shieldDamage];
-    }
-
+    [_playerStats laserDamage];
+    [self shieldDamage];
 }
 
 - (void) takeMachNovaDamage:(int)machLevel {
-    if (!_isInvulnerable) {
-        [_playerStats machNovaDamage];
-        [self shieldDamage];
-    }
+    [_playerStats machNovaDamage];
+    [self shieldDamage];
 }
 
 - (void) takeExplosionDamage:(int)machLevel {
-    if (!_isInvulnerable) {
-        [_playerStats explosionDamage];
-        [self shieldDamage];
-    }
+    [_playerStats explosionDamage];
+    [self shieldDamage];
 }
 
 - (void) rechargeShield {
@@ -565,30 +554,6 @@
 
 - (float) getMachLevelVelocity:(int)machLevel {
     return [_playerStats getVelocityBasedOnMachLevel:machLevel];
-}
-
-- (void) spaceBridge1 {
-    _cruiseSpeed = _cruiseSpeed + 30;
-    _isInvulnerable = TRUE;
-}
-
-- (void) spaceBridge2 {
-    _cruiseSpeed = _cruiseSpeed + 60;
-    _isInvulnerable = TRUE;
-}
-
-- (void) spaceBridge3 {
-    _cruiseSpeed = _cruiseSpeed + 120;
-    _isInvulnerable = TRUE;
-}
-
-- (void) stopSpaceBridgePowerup {
-    _isInvulnerable = FALSE;
-    _cruiseSpeed = 6.0;
-}
-
-- (BOOL) getIsInvulnerable {
-    return _isInvulnerable;
 }
 
 - (void) death {

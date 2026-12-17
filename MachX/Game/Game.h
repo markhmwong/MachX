@@ -188,7 +188,6 @@
     float _missileTimer;
     double _reticleTime;
     double _reticleTimer;
-    double _delayMachWaveTimer;
     
     //Event
     BOOL _newEvent;
@@ -205,8 +204,6 @@
     
     //ENEMIES
     MachWave *_machWave;
-    BOOL _delayMachWave;
-    BOOL _enableMachWaveAfterDelay;
     LaserBeam *_laserBeam;
     LaserBeam *_laserBeam1;
     LaserBeam *_laserBeam2;
@@ -244,9 +241,6 @@
     CCSprite *_pauseBorder;
     CCMenuItemSprite *_BGMButton;
     CCMenuItemSprite *_SFXButton;
-    CCMenuItemSprite *_powerupButton1;
-    CCMenuItemSprite *_powerupButton2;
-    CCMenu *_powerupMenu;
     CCSprite *_tiltLeft;
     CCSprite *_tiltRight;
     CCLabelTTF *_tiltText;
@@ -256,14 +250,6 @@
     XPManager *_xpManager;
     EnemyHelper *_enemyHelper;
     PlayerStats *_playerStats;
-    
-    //Powerup
-    BOOL magnetState;
-    BOOL doubleCreditsState;
-    BOOL extraLifeState;
-    CCSprite *_powerupSlot1;
-    CCSprite *_powerupSlot2;
-    int _spaceBridgeType;
     
     //Bonus
     int _bonusCredits;
