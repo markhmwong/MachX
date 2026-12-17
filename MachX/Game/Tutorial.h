@@ -16,7 +16,6 @@
 #import "SDCloudUserDefaults.h"
 #import "GameManager.h"
 #import "CCScrollLayer.h"
-#import "StoreMenuLayer.h"
 #import "CCLayerOpaque.h"
 #import <GameKit/GameKit.h>
 #import "Terrain.h"

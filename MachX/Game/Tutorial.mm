@@ -28,21 +28,6 @@
 @synthesize sideWallRight = _sideWallRight;
 @synthesize sideWallLeft = _sideWallLeft;
 
-typedef enum menuState {
-    kStoreState,
-    kSettingState,
-    kStatsState
-} menuState;
-
-typedef enum itemNumbers {
-    kSpaceBridge1Num,
-    kSpaceBridge2Num,
-    kSpaceBridge3Num,
-    kCreditMagnetNum,
-    kDoubleCreditsNum,
-    kExtraLifeNum
-}itemNumbers;
-
 +(CCScene *) scene
 {
 	// 'scene' is an autorelease object.
@@ -136,17 +121,9 @@ typedef enum itemNumbers {
 //        Don't worry this is the fastest ship in the fleet, we can escape anything.
 //
 //    
-//        Now lets look at the interface. The top 3 icons show which of the powerups are in use
-//        
-//        This gives double te coins.
-//        This enables the magnet in ur ship to attract coins easier
-//        This gives a second chance
-//        
-//        The green bar shows how much shield is left
+//        Now lets look at the interface. The green bar shows how much shield is left
 //        
 //        This is the distance u have travelled
-//        
-//        And finally the button to enable items u purchased
 //
     
     CCMenuItemSprite *nextButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Resume-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Resume-hd.png"] target:self selector:@selector(next)];

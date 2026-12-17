@@ -14,19 +14,9 @@
 
 typedef enum menuButtons {
     kBackButton,
-    kStoreButton,
     kTwitterButton,
-    kRetryButton,
-    kStoreBorder,
-    kTwitterBorder,
-    kRetryBorder
+    kRetryButton
 } menuButtons;
-
-typedef enum menuState {
-    kNormalState,
-    kStoreState,
-    kScoreState
-} menuState;
 
 @synthesize viewController;
 @synthesize parallax = _parallax;
@@ -68,10 +58,6 @@ typedef enum menuState {
         _scrollerMenu.pagesIndicatorPosition = ccp(160, MXSafeBottom() + 88);
         [self addChild:_scrollerMenu];
         
-        _storeLayer = [[CCLayer alloc] init];
-        _storeLayer.position = ccp(-320,0);
-        [self addChild:_storeLayer z:1];
-        
         //parallaxbg
         self.parallax = [Background background];
         [self addChild:_parallax z:-1];
@@ -82,11 +68,6 @@ typedef enum menuState {
         [_background runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:20 red:40 green:60 blue:135], [CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:15 red:30 green:40 blue:80], nil]]];
         
         [self showButtons];
-        
-        _storeMenuLayer = [StoreMenuLayer node];
-        _storeMenuLayer.position = ccp(0, 0);
-        [_storeMenuLayer hideScrollerMenuLayer];
-        [self addChild:_storeMenuLayer];
         
         //iCloud
         //[self updateiCloud];
@@ -160,7 +141,7 @@ typedef enum menuState {
     //Time
     [[GameManager sharedGameManager] setTotalTimePlayed:[GameManager sharedGameManager].totalTimePlayed + [GameManager sharedGameManager].timePlayedThisGame];
     
-    //Credits: the balance to spend and the lifetime count both take this run once
+    //Credits: the saved balance and the lifetime count both take this run once
     [[GameManager sharedGameManager] setTotalCredits:[GameManager sharedGameManager].totalCredits + [GameManager sharedGameManager].creditsCollectedThisGame];
     [[GameManager sharedGameManager] setTotalCreditsCollected:[GameManager sharedGameManager].totalCreditsCollected + [GameManager sharedGameManager].creditsCollectedThisGame];
     
@@ -208,127 +189,47 @@ typedef enum menuState {
     
     //Back Button
     CCMenuItemSprite *backButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Back-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Back-hd.png"] target:self selector:@selector(Back)];
-    backButton.position = ccp(40, buttonY);
+    backButton.position = ccp(60, buttonY);
     backButton.tag = kBackButton;
 
     CCSprite *backBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    backBorder.position = ccp(40, buttonY);
+    backBorder.position = ccp(60, buttonY);
     backBorder.scale = 0.55f;
     [backBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
     [backBorder runAction:[CCFadeIn actionWithDuration:0.20f]];
     [self addChild:backBorder];
     
-    CCMenuItemSprite *storeButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"ShoppingCart-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"ShoppingCart-hd.png"] target:self selector:@selector(ShoppingCart)];
-    storeButton.position = ccp(120, buttonY);
-    storeButton.tag = kStoreButton;
-    CCSprite *storeBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    storeBorder.position = ccp(120, buttonY);
-    storeBorder.tag = kStoreBorder;
-    storeBorder.scale = 0.55f;
-    [storeBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
-    [storeButton runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.3 red:200 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
-    [self addChild:storeBorder];
-    
     CCMenuItemImage *tweetButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"twitterIcon-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"twitterIcon-hd.png"] target:self selector:@selector(tweetSL)];
-    tweetButton.position = ccp(200, buttonY);
+    tweetButton.position = ccp(160, buttonY);
     tweetButton.tag = kTwitterButton;
     
     CCSprite *tweetBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    tweetBorder.position = ccp(200, buttonY);
+    tweetBorder.position = ccp(160, buttonY);
     tweetBorder.scale = 0.55;
-    tweetBorder.tag = kTwitterBorder;
     [self addChild:tweetBorder];
     [tweetBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
     
     CCMenuItemSprite *retryButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Retry-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"Retry-hd.png"] target:self selector:@selector(Restart)];
     retryButton.tag = kRetryButton;
     retryButton.scale = 0.6;
-    retryButton.position = ccp(280, buttonY);
+    retryButton.position = ccp(260, buttonY);
     
     CCSprite *retryBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    retryBorder.position = ccp(280, buttonY);
-    retryBorder.tag = kRetryBorder;
+    retryBorder.position = ccp(260, buttonY);
     retryBorder.scale = 0.55f;
     [retryBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:8.0f angle:360]]];
     [self addChild:retryBorder];
     
-    _endGameMenu = [CCMenu menuWithItems:backButton, storeButton, tweetButton, retryButton, nil];
+    _endGameMenu = [CCMenu menuWithItems:backButton, tweetButton, retryButton, nil];
     _endGameMenu.position = ccp(0,0);
     [self addChild:_endGameMenu];
 }
 
 - (void) Back {
-    //call main screen scene again
-    
-    if (menuState == kStoreState) {
-        menuState = kNormalState;
-        _scrollerMenu.showPagesIndicator = TRUE;
-        //fade in buttons
-        [_scoresLayer runAction:[CCFadeIn actionWithDuration:0.4]];
-        [_statsLayer runAction:[CCFadeIn actionWithDuration:0.4]];
-        
-        [_storeMenuLayer fadeOutStoreLayer];
-        [_storeMenuLayer turnOffMenu];
-        [_storeMenuLayer cancel];
-        
-        for (int i = 4; i <= 6; i++) {
-            CCSprite *menuBorder = (CCSprite *)[self getChildByTag:i];
-            [menuBorder runAction:[CCFadeIn actionWithDuration:0.4f]];
-        }
-        
-        CCMenuItemSprite *storeButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kStoreButton];
-        storeButton.isEnabled = TRUE;
-        [storeButton runAction:[CCFadeIn actionWithDuration:0.4]];
-        
-        CCMenuItemSprite *twitterButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kTwitterButton];
-        twitterButton.isEnabled = TRUE;
-        [twitterButton runAction:[CCFadeIn actionWithDuration:0.4]];
-        
-        CCMenuItemSprite *retryButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kRetryButton];
-        retryButton.isEnabled = TRUE;
-        [retryButton runAction:[CCFadeIn actionWithDuration:0.4]];
-    }
-    else if (!_leaving) {
-        //return back to main menu, once: taps during the fade must not build another scene
+    //return back to main menu, once: taps during the fade must not build another scene
+    if (!_leaving) {
         _leaving = TRUE;
         [[CCDirector sharedDirector] replaceScene:[CCTransitionFade transitionWithDuration:2.0f scene:[MainScreen scene] withColor:ccc3(0, 0, 0)]];
-    }
-}
-
-- (void) ShoppingCart {
-    
-    menuState = kStoreState;
-    _scrollerMenu.showPagesIndicator = FALSE;
-    
-    //fade out scores
-    // bring in store
-    
-    //Shows the menu
-    [_storeMenuLayer fadeInStoreLayer];
-    [_storeMenuLayer turnOnMenu];
-    [_storeMenuLayer showScrollerMenuLayer];
-    
-    //Fade out scores
-    [_scoresLayer runAction:[CCFadeOut actionWithDuration:0.3f]];
-    [_statsLayer runAction:[CCFadeOut actionWithDuration:0.3f]];
-    
-    //Fade out buttons but the backButton
-    //disable buttons
-    CCMenuItemSprite *storeButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kStoreButton];
-    storeButton.isEnabled = FALSE;
-    [storeButton runAction:[CCFadeOut actionWithDuration:0.4]];
-    
-    CCMenuItemSprite *twitterButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kTwitterButton];
-    twitterButton.isEnabled = FALSE;
-    [twitterButton runAction:[CCFadeOut actionWithDuration:0.4]];
-    
-    CCMenuItemSprite *retryButton = (CCMenuItemSprite *)[_endGameMenu getChildByTag:kRetryButton];
-    retryButton.isEnabled = FALSE;
-    [retryButton runAction:[CCFadeOut actionWithDuration:0.4]];
-    
-    for (int i = 4; i <= 6; i++) {
-        CCSprite *menuBorder = (CCSprite *)[self getChildByTag:i];
-        [menuBorder runAction:[CCFadeOut actionWithDuration:0.4f]];
     }
 }
 
@@ -391,7 +292,6 @@ typedef enum menuState {
 
 - (void) dealloc {
     [viewController release]; // alloc/init in init
-    [_storeLayer release]; // alloc/init in init, then added as a child
     [_parallax release]; // retained by its property
     [super dealloc];
 }

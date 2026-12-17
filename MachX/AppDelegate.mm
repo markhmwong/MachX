@@ -57,8 +57,8 @@
 
 #if DEBUG
 // Reaches any screen without tapping, for UI audits and soak tests:
-//   -uiAuditScreen menu|settings|stats|menuStore|menuDisclaimer|game|pause|pauseTwice|missilePause|endGame|endStore|endStoreTwice
-//   -uiAuditCredits N, -uiAuditHiScore N, -uiAuditSlots "1 6"   seed the save (slots use the store's item numbers)
+//   -uiAuditScreen menu|settings|stats|game|pause|pauseTwice|missilePause|endGame
+//   -uiAuditHiScore N   seeds the save's hi-score
 //   -uiAuditLoop YES   steers at random and restarts every finished run
 //   -uiAuditLoopPause YES   with -uiAuditLoop: pauses each game at 8 s, then taps Resume (and pauses again at 14 s) or Restart, alternating
 //   -uiAuditLoopMenu YES   with -uiAuditLoop: every other finished run goes back to the main menu and starts again from there
@@ -251,17 +251,8 @@
 	GameManager *save = [GameManager sharedGameManager];
 	// Touches arrive in the view's bounds and cocos2d converts them with winSize, so the two must agree at the first scene.
 	NSLog(@"UIAUDIT first scene: winSize %@, GL view bounds %@, safe top %.1f bottom %.1f", NSStringFromCGSize([CCDirector sharedDirector].winSize), NSStringFromCGRect([CCDirector sharedDirector].view.bounds), MXSafeTop(), MXSafeBottom());
-	if ([args objectForKey:@"uiAuditCredits"])
-		save.totalCredits = (int)[args integerForKey:@"uiAuditCredits"];
 	if ([args objectForKey:@"uiAuditHiScore"])
 		save.hiScore = (int)[args integerForKey:@"uiAuditHiScore"];
-	NSArray *slots = [[args stringForKey:@"uiAuditSlots"] componentsSeparatedByString:@" "];
-	if (slots.count == 2) {
-		save.slot1 = [slots[0] intValue];
-		save.slot2 = [slots[1] intValue];
-		save.spaceBridge1Stock = save.spaceBridge2Stock = save.spaceBridge3Stock = 3;
-		save.magnetStock = save.doubleCreditsStock = save.extraLifeStock = 3;
-	}
 	NSString *screen = [args stringForKey:@"uiAuditScreen"];
 	if ([screen hasPrefix:@"end"]) {
 		// An end screen with no run behind it would count the previous run's saved numbers again.
@@ -326,21 +317,6 @@
 			[self send:@selector(stats:) toLayer:[MainScreen class] after:5.5];
 		return [MainScreen scene];
 	}
-	if ([screen isEqualToString:@"menuStore"]) {
-		[self send:@selector(store:) toLayer:[MainScreen class] after:4];
-		return [MainScreen scene];
-	}
-	if ([screen isEqualToString:@"menuDisclaimer"]) {
-		// The disclaimer button is commented out of the store, so the copy can only be seen from here.
-		[self send:@selector(store:) toLayer:[MainScreen class] after:3];
-		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-			id layer = [self layerOfClass:[MainScreen class]];
-			id store = [layer valueForKey:@"_storeMenuLayer"];
-			NSLog(@"UIAUDIT disclaimer on %@ in %@", store, layer);
-			[store performSelector:@selector(disclaimer:) withObject:nil];
-		});
-		return [MainScreen scene];
-	}
 	if ([screen isEqualToString:@"game"])
 		return [self gameScene];
 	if ([screen isEqualToString:@"pause"]) {
@@ -383,16 +359,6 @@
 	}
 	if ([screen isEqualToString:@"endGame"])
 		return [EndGame scene];
-	if ([screen isEqualToString:@"endStore"]) {
-		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:3];
-		return [EndGame scene];
-	}
-	if ([screen isEqualToString:@"endStoreTwice"]) {
-		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:3];
-		[self send:@selector(Back) toLayer:[EndGame class] after:5];
-		[self send:@selector(ShoppingCart) toLayer:[EndGame class] after:7];
-		return [EndGame scene];
-	}
 	return [CompanyLayer scene];
 }
 

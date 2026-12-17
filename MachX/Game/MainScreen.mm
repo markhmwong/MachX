@@ -17,31 +17,19 @@
 // HelloWorldLayer implementation
 @implementation MainScreen
 
+// The buttons run first and the borders after them: settings() and back() fade each range by tag.
 typedef enum menuButtons {
     kSettingsButton = 0,
-    kStoreButton = 1,
-    kFacebookButton = 2,
-    kBackButton = 3,
-    kStoreBorder = 4,
-    kFacebookBorder = 5,
-    kSettingsBorder = 6,
-    kStatsNameLabel = 7
+    kFacebookButton = 1,
+    kBackButton = 2,
+    kBackBorder = 3,
+    kFacebookBorder = 4,
+    kSettingsBorder = 5,
+    kStatsNameLabel = 6
 } menuButtons;
 
-typedef enum menuState {
-    kStoreState,
-    kSettingState,
-    kStatsState
-} menuState;
-
-typedef enum itemNumbers {
-    kSpaceBridge1Num,
-    kSpaceBridge2Num,
-    kSpaceBridge3Num,
-    kCreditMagnetNum,
-    kDoubleCreditsNum,
-    kExtraLifeNum
-}itemNumbers;
+// The back border's fade is tagged so back() can cancel one that is still waiting to start.
+static const int kBackBorderFadeTag = 99;
 
 @synthesize parallax = _parallax;
 
@@ -68,7 +56,6 @@ typedef enum itemNumbers {
         [[GameKitHelper sharedGameKitHelper] authenticateLocalPlayer];
         [[GameManager sharedGameManager] loadGameData];
 
-        [self addImagesToCache];
         _winSize = [CCDirector sharedDirector].winSize;
 
         self.isTouchEnabled = TRUE;
@@ -92,10 +79,6 @@ typedef enum itemNumbers {
         _statsLayer.position = ccp(_settingsLayer.position.x, 0);
         [self addChild:_statsLayer z:1];
         
-        _storeLayer = [[CCLayer alloc] init];
-        _storeLayer.position = ccp(-320,0);
-        [self addChild:_storeLayer z:1];
-        
         _shootingStarsLayer = [[ShootingStars alloc] init];
         [self addChild:_shootingStarsLayer z:-3];
         
@@ -103,7 +86,6 @@ typedef enum itemNumbers {
         //[self introScene];
         [self parallaxBG];
         [self schedule:@selector(update:)];
-        [self storeLayer];
         [self settingsLayer];
         [self playCount];
         [self menu];
@@ -114,16 +96,6 @@ typedef enum itemNumbers {
         [[SimpleAudioEngine sharedEngine] playBackgroundMusic:@"mainMenuAmbience.m4a" loop:TRUE];
 	}
 	return self;
-}
-
-- (void) addImagesToCache {
-    [[CCTextureCache sharedTextureCache] addImage:@"BlankItem-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"ExtraLife-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"DoubleCredits-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"SpaceBridge1-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"SpaceBridge2-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"SpaceBridge3-hd.png"];
-    [[CCTextureCache sharedTextureCache] addImage:@"CreditMagnet-hd.png"];
 }
 
 - (void) playCount {
@@ -432,28 +404,14 @@ typedef enum itemNumbers {
     // The buttons sit above the Play Count line, which sits above the home indicator.
     CGFloat buttonY = MXSafeBottom() + 78;
     
-    //STORE BUTTON
-    CCMenuItemSprite *storeButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Store-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Store-hd.png"] target:self selector:@selector(store:)];
-    storeButton.position = ccp(70, buttonY);
-    storeButton.color = ccc3(255, 0, 0);
-    storeButton.tag = kStoreButton;
-    CCSprite *storeBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    storeBorder.position = ccp(70, buttonY);
-    storeBorder.rotation = 40;
-    storeBorder.tag = kStoreBorder;
-    storeBorder.scale = 0.75;
-    [self addChild:storeBorder];
-    [storeBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
-    [storeButton runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCTintTo actionWithDuration:0.3 red:200 green:0 blue:0], [CCTintTo actionWithDuration:0.5 red:255 green:255 blue:255], nil]]];
-
     //FACEBOOK BUTTON
     CCMenuItemSprite *facebookButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Facebook-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Facebook-hd.png"] target:self selector:@selector(facebookButton)];
-    facebookButton.position = ccp(160, buttonY);
+    facebookButton.position = ccp(100, buttonY);
     facebookButton.tag = kFacebookButton;
     facebookButton.scale = 0.8;
     
     CCSprite *facebookBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    facebookBorder.position = ccp(160, buttonY);
+    facebookBorder.position = ccp(100, buttonY);
     facebookBorder.scale = 0.6;
     facebookBorder.tag = kFacebookBorder;
     [self addChild:facebookBorder];
@@ -461,11 +419,11 @@ typedef enum itemNumbers {
     
     //SETTINGS BUTTON
     CCMenuItemSprite *settingsButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Settings-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Settings-hd.png"] target:self selector:@selector(settings:)];
-    settingsButton.position = ccp(250, buttonY);
+    settingsButton.position = ccp(220, buttonY);
     settingsButton.tag = kSettingsButton;
     
     CCSprite *settingsBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    settingsBorder.position = ccp(250, buttonY);
+    settingsBorder.position = ccp(220, buttonY);
     settingsBorder.scale = 0.75;
     settingsBorder.tag = kSettingsBorder;
     settingsBorder.rotation = 130;
@@ -479,48 +437,20 @@ typedef enum itemNumbers {
     backButton.tag = kBackButton;
     backButton.isEnabled = FALSE;
     
-    _mainMenu = [CCMenu menuWithItems:settingsButton, storeButton, backButton, facebookButton, nil];
+    // The back button's own border, shown only while the back button is
+    CCSprite *backBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
+    backBorder.position = ccp(70, buttonY);
+    backBorder.rotation = 40;
+    backBorder.tag = kBackBorder;
+    backBorder.scale = 0.75;
+    backBorder.opacity = 0;
+    [self addChild:backBorder];
+    [backBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
+    
+    _mainMenu = [CCMenu menuWithItems:settingsButton, backButton, facebookButton, nil];
     _mainMenu.position = ccp(0, 0);
     [self addChild:_mainMenu z:4];
     
-}
-
-- (void) store:(id) sender {
-    //STATE
-    _state = kStoreState;
-    _canStartGame = FALSE;
-
-    
-    //Shows the menu
-    [_storeMenuLayer fadeInStoreLayer];
-    [_storeMenuLayer turnOnMenu];
-    [_storeMenuLayer showScrollerMenuLayer];
-    
-    [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a" pitch:.8 pan:.1 gain:1];
-    //Fade Out? YES!
-    [_titleLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]]];
-    [_storeLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]]];
-    
-    //Fade out store, facebook, settings buttons.
-    CCMenuItemSprite *storeButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kStoreButton];
-    storeButton.isEnabled = FALSE;
-    [storeButton runAction:[CCFadeOut actionWithDuration:0.4f]];
-    
-    CCMenuItemSprite *facebookButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kFacebookButton];
-    facebookButton.isEnabled = FALSE;
-    [facebookButton runAction:[CCFadeOut actionWithDuration:0.4]];
-    
-    CCMenuItemSprite *settingsButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kSettingsButton];
-    settingsButton.isEnabled = FALSE;
-    [settingsButton runAction:[CCFadeOut actionWithDuration:0.4f]];
-
-    CCSprite *FacebookBorders = (CCSprite *)[self getChildByTag:kFacebookBorder];
-    [FacebookBorders runAction:[CCFadeOut actionWithDuration:0.4f]];
-    
-    CCSprite *SettingsBorders = (CCSprite *)[self getChildByTag:kSettingsBorder];
-    [SettingsBorders runAction:[CCFadeOut actionWithDuration:0.4f]];
-    
-    [self fadeInBackButton];
 }
 
 - (void) syncToiCloud:(id) sender {
@@ -573,8 +503,6 @@ typedef enum itemNumbers {
 }
      
 - (void) settings:(id) sender {    
-    //STATE
-    _state = kSettingState;
     _canStartGame = FALSE;
 
     [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a"];
@@ -584,14 +512,14 @@ typedef enum itemNumbers {
     [_settingsLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]]];
     [_statsLayer runAction:[CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]]];
     
-    //Fade out main menu buttons, facbeook button and settings button
-    for (int i = 0; i <= 2; i++) {
+    //Fade out facebook button and settings button
+    for (int i = kSettingsButton; i <= kFacebookButton; i++) {
         CCMenuItemSprite *menuButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:i];
         [menuButton runAction:[CCFadeOut actionWithDuration:0.4f]];
         menuButton.isEnabled = FALSE;
     }
     
-    for (int i = 5; i <= 6; i++) {
+    for (int i = kFacebookBorder; i <= kSettingsBorder; i++) {
         CCSprite *menuBorder = (CCSprite *)[self getChildByTag:i];
         [menuBorder runAction:[CCFadeOut actionWithDuration:0.4f]];
     }
@@ -608,45 +536,38 @@ typedef enum itemNumbers {
     }];
     [backButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], actionMoveDone, nil]];
     backButton.isEnabled = TRUE;
+    
+    CCSprite *backBorder = (CCSprite *)[self getChildByTag:kBackBorder];
+    CCSequence *borderFade = [CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil];
+    borderFade.tag = kBackBorderFadeTag;
+    [backBorder runAction:borderFade];
 }
 
 - (void) back:(id) sender {
     
-    //Fade out back button
+    //Fade out back button and its border. A fade-in still waiting to start is cancelled so it can't bring them back.
     CCMenuItemSprite *backButton = (CCMenuItemSprite*) sender;
+    [backButton stopAllActions];
     [backButton runAction:[CCFadeOut actionWithDuration:0.4f]];
+    CCSprite *backBorder = (CCSprite *)[self getChildByTag:kBackBorder];
+    [backBorder stopActionByTag:kBackBorderFadeTag];
+    [backBorder runAction:[CCFadeOut actionWithDuration:0.4f]];
     //Disable back button
     backButton.isEnabled = FALSE;
     _canStartGame = TRUE;
 
-    if (_state == kSettingState) {
-        //move title and setting layers to the right
-        [_titleLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]], nil]];
-        [_settingsLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]], nil]];
-        [_statsLayer removeChildByTag:kStatsNameLabel cleanup:YES];
-    }
-    else if (_state == kStoreState) {
-        //move title back to main screen. store to the left
-        [_titleLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]], nil]];
-        [_storeLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(-320,0)]], nil]];
-        [_storeLayer runAction:[CCFadeOut actionWithDuration:0.1f]];
-        
-        [_storeMenuLayer turnOffMenu];
-        [_storeMenuLayer fadeOutStoreLayer];
-        [_storeMenuLayer cancel];
-    }
+    //move title and setting layers to the right
+    [_titleLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]], nil]];
+    [_settingsLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]], nil]];
+    [_statsLayer removeChildByTag:kStatsNameLabel cleanup:YES];
     
     //Fade In borders
-    for (int i = 5; i <= 6; i++) {
+    for (int i = kFacebookBorder; i <= kSettingsBorder; i++) {
         CCSprite *border = (CCSprite *)[self getChildByTag:i];
         [border runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
     }
     
     //Bring back main menu
-    CCMenuItemSprite *storeButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kStoreButton];
-    storeButton.isEnabled = TRUE;
-    [storeButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
-    
     CCMenuItemSprite *facebookButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kFacebookButton];
     facebookButton.isEnabled = TRUE;
     [facebookButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
@@ -655,13 +576,6 @@ typedef enum itemNumbers {
     settingsButton.isEnabled = TRUE;
     [settingsButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
     
-}
-
-- (void) storeLayer {
-    _storeMenuLayer = [StoreMenuLayer node];
-    _storeMenuLayer.position = ccp(0, 0);
-    [_storeMenuLayer hideScrollerMenuLayer];
-    [_storeLayer addChild:_storeMenuLayer];
 }
 
 //GAMECENTER STUFF!!!
@@ -696,7 +610,6 @@ typedef enum itemNumbers {
     [_titleLayer release];
     [_settingsLayer release];
     [_statsLayer release];
-    [_storeLayer release];
     [_shootingStarsLayer release];
     [_parallax release];
     [super dealloc];

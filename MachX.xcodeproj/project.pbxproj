@@ -195,11 +195,7 @@
 		4DB4E08616D65DEB000C756D /* Facebook-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E08516D65DEB000C756D /* Facebook-hd.png */; };
 		4DB4E08816D6B6B5000C756D /* Noise-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E08716D6B6B5000C756D /* Noise-hd.png */; };
 		4DB4E09816D7B6B6000C756D /* Stats-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E09716D7B6B6000C756D /* Stats-hd.png */; };
-		4DB4E4F116D87FF5000C756D /* CCItemsScroller.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4ED16D87FF5000C756D /* CCItemsScroller.m */; };
-		4DB4E4F216D87FF5000C756D /* CCSelectableItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E4EE16D87FF5000C756D /* CCSelectableItem.m */; };
 		4DB4E52916D9E4C9000C756D /* CCScrollLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */; };
-		4DB4E52C16D9E7E5000C756D /* StoreMenuLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */; };
-		4DB4E53316DA0B02000C756D /* CCMenuAdvanced.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */; };
 		4DB4E53916DA30C6000C756D /* CCLayerOpaque.m in Sources */ = {isa = PBXBuildFile; fileRef = 4DB4E53816DA30C6000C756D /* CCLayerOpaque.m */; };
 		4DB4E53B16DA3277000C756D /* Back-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E53A16DA3277000C756D /* Back-hd.png */; };
 		4DB4E53D16DA33E9000C756D /* Store-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4E53C16DA33E9000C756D /* Store-hd.png */; };
@@ -702,17 +698,8 @@
 		4DB4E08516D65DEB000C756D /* Facebook-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Facebook-hd.png"; sourceTree = "<group>"; };
 		4DB4E08716D6B6B5000C756D /* Noise-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Noise-hd.png"; sourceTree = "<group>"; };
 		4DB4E09716D7B6B6000C756D /* Stats-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Stats-hd.png"; sourceTree = "<group>"; };
-		4DB4E4ED16D87FF5000C756D /* CCItemsScroller.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCItemsScroller.m; sourceTree = "<group>"; };
-		4DB4E4EE16D87FF5000C756D /* CCSelectableItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCSelectableItem.m; sourceTree = "<group>"; };
-		4DB4E4EF16D87FF5000C756D /* CCItemsScroller.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCItemsScroller.h; sourceTree = "<group>"; };
-		4DB4E4F016D87FF5000C756D /* CCSelectableItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCSelectableItem.h; sourceTree = "<group>"; };
 		4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCScrollLayer.m; sourceTree = "<group>"; };
 		4DB4E52816D9E4C9000C756D /* CCScrollLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCScrollLayer.h; sourceTree = "<group>"; };
-		7E57A1000000000000000001 /* Economy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Economy.h; sourceTree = "<group>"; };
-		4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreMenuLayer.h; sourceTree = "<group>"; };
-		4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreMenuLayer.m; sourceTree = "<group>"; };
-		4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCMenuAdvanced.m; sourceTree = "<group>"; };
-		4DB4E53216DA0B02000C756D /* CCMenuAdvanced.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCMenuAdvanced.h; sourceTree = "<group>"; };
 		4DB4E53716DA30C6000C756D /* CCLayerOpaque.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CCLayerOpaque.h; sourceTree = "<group>"; };
 		4DB4E53816DA30C6000C756D /* CCLayerOpaque.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CCLayerOpaque.m; sourceTree = "<group>"; };
 		4DB4E53A16DA3277000C756D /* Back-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Back-hd.png"; sourceTree = "<group>"; };
@@ -1322,16 +1309,10 @@
 		4DB4E4EC16D87FC9000C756D /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				4DB4E53216DA0B02000C756D /* CCMenuAdvanced.h */,
-				4DB4E53116DA0B01000C756D /* CCMenuAdvanced.m */,
 				4DB4E53716DA30C6000C756D /* CCLayerOpaque.h */,
 				4DB4E53816DA30C6000C756D /* CCLayerOpaque.m */,
 				4DB4E52716D9E4C8000C756D /* CCScrollLayer.m */,
 				4DB4E52816D9E4C9000C756D /* CCScrollLayer.h */,
-				4DB4E4ED16D87FF5000C756D /* CCItemsScroller.m */,
-				4DB4E4EE16D87FF5000C756D /* CCSelectableItem.m */,
-				4DB4E4EF16D87FF5000C756D /* CCItemsScroller.h */,
-				4DB4E4F016D87FF5000C756D /* CCSelectableItem.h */,
 				4D9B2DAB16ACFF1700460BA5 /* CCHoldableMenuItemSprite.m */,
 				4D9B2DAC16ACFF1900460BA5 /* CCHoldableMenuItemSprite.h */,
 				4DE2584A167B27C400C7F723 /* CCParallaxScrollNode.mm */,
@@ -1875,9 +1856,6 @@
 				4DE2584C167B27C400C7F723 /* CompanyLayer.mm */,
 				4DE25866167B27C400C7F723 /* MainScreen.h */,
 				4DE25852167B27C400C7F723 /* MainScreen.mm */,
-				7E57A1000000000000000001 /* Economy.h */,
-				4DB4E52A16D9E7E1000C756D /* StoreMenuLayer.h */,
-				4DB4E52B16D9E7E2000C756D /* StoreMenuLayer.m */,
 				4DE25861167B27C400C7F723 /* Game.h */,
 				4DE2584E167B27C400C7F723 /* Game.mm */,
 				4DEAF98917DB270C00BB7C2A /* Tutorial.h */,
@@ -2414,16 +2392,12 @@
 				4D0C471221ABCDC900153E76 /* CCSprite.m in Sources */,
 				4DF6BC7916D4B8F200D3AE4E /* SDCloudUserDefaults.m in Sources */,
 				4DF6BC7C16D520AA00D3AE4E /* GameManager.m in Sources */,
-				4DB4E4F116D87FF5000C756D /* CCItemsScroller.m in Sources */,
-				4DB4E4F216D87FF5000C756D /* CCSelectableItem.m in Sources */,
 				4D0C46FA21ABCDC900153E76 /* CCMotionStreak.m in Sources */,
 				4D0C472721ABCDC900153E76 /* CCActionGrid.m in Sources */,
 				4D0C46F321ABCDC900153E76 /* CCFontDefinition.m in Sources */,
 				4D0C471721ABCDC900153E76 /* CCLayer.m in Sources */,
 				4DB4E52916D9E4C9000C756D /* CCScrollLayer.m in Sources */,
-				4DB4E52C16D9E7E5000C756D /* StoreMenuLayer.m in Sources */,
 				4D0C46E121ABCDC900153E76 /* CCEventDispatcher.m in Sources */,
-				4DB4E53316DA0B02000C756D /* CCMenuAdvanced.m in Sources */,
 				4DB4E53916DA30C6000C756D /* CCLayerOpaque.m in Sources */,
 				4D0C471A21ABCDC900153E76 /* ccShaders.m in Sources */,
 				4D0C472B21ABCDC900153E76 /* CCTMXXMLParser.m in Sources */,

@@ -15,8 +15,6 @@
 #import "Background.h"
 #import "SDCloudUserDefaults.h"
 #import "GameManager.h"
-#import "CCScrollLayer.h"
-#import "StoreMenuLayer.h"
 #import "CCLayerOpaque.h"
 #import <GameKit/GameKit.h>
 #import "Tutorial.h"
@@ -37,17 +35,13 @@
 
     CCLayer *_titleLayer;
     CCLayer *_settingsLayer;
-    CCLayer *_storeLayer;
     CCLayer *_statsLayer;
-    StoreMenuLayer *_storeMenuLayer;
     ShootingStars *_shootingStarsLayer;
     
     CCLayerColor *_background;
     CCLayerColor *_background2;
-    CCScrollLayer *_storeScrollLayer;
     CCMenu *_mainMenu;
     CCMenu *_settingsMenu;
-    int _state;
     BOOL _canStartGame;
     BOOL _leaving;
     

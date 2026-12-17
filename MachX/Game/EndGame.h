@@ -14,7 +14,7 @@
 #import "SDCloudUserDefaults.h"
 #import "GameManager.h"
 #import "Background.h"
-#import "StoreMenuLayer.h"
+#import "CCScrollLayer.h"
 #import "CCLayerOpaque.h"
 #import "GameKitHelper.h"
 #import "MainScreen.h"
@@ -34,14 +34,11 @@
     
     Background *_parallax;
     CCLayerColor *_background;
-    StoreMenuLayer *_storeMenuLayer;
 
-    CCLayer *_storeLayer;
     CCLayer *_scoresLayer;
     CCLayer *_statsLayer;
     CCScrollLayer *_scrollerMenu;
     
-    int menuState;
     BOOL _leaving;
 
     //Twitter
