@@ -28,8 +28,8 @@ typedef enum menuButtons {
     kStatsNameLabel = 6
 } menuButtons;
 
-// The back border's fade is tagged so back() can cancel one that is still waiting to start.
-static const int kBackBorderFadeTag = 99;
+// A border's fade is tagged (its rotation runs for ever, so stopAllActions is out) so the next fade can cancel one still running or waiting.
+static const int kBorderFadeTag = 99;
 
 @synthesize parallax = _parallax;
 
@@ -504,6 +504,11 @@ static const int kBackBorderFadeTag = 99;
      
 - (void) settings:(id) sender {    
     _canStartGame = FALSE;
+    
+    // A quick Back then Settings (or the reverse) must not leave the layers or buttons half way
+    [_titleLayer stopAllActions];
+    [_settingsLayer stopAllActions];
+    [_statsLayer stopAllActions];
 
     [[SimpleAudioEngine sharedEngine] playEffect:@"MenuStart.m4a"];
     [_settingsLayer runAction:[CCFadeIn actionWithDuration:0.4f]];
@@ -515,13 +520,17 @@ static const int kBackBorderFadeTag = 99;
     //Fade out facebook button and settings button
     for (int i = kSettingsButton; i <= kFacebookButton; i++) {
         CCMenuItemSprite *menuButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:i];
+        [menuButton stopAllActions];
         [menuButton runAction:[CCFadeOut actionWithDuration:0.4f]];
         menuButton.isEnabled = FALSE;
     }
     
     for (int i = kFacebookBorder; i <= kSettingsBorder; i++) {
         CCSprite *menuBorder = (CCSprite *)[self getChildByTag:i];
-        [menuBorder runAction:[CCFadeOut actionWithDuration:0.4f]];
+        [menuBorder stopActionByTag:kBorderFadeTag];
+        CCFadeOut *fadeOut = [CCFadeOut actionWithDuration:0.4f];
+        fadeOut.tag = kBorderFadeTag;
+        [menuBorder runAction:fadeOut];
     }
     
     [self fadeInBackButton];
@@ -538,8 +547,9 @@ static const int kBackBorderFadeTag = 99;
     backButton.isEnabled = TRUE;
     
     CCSprite *backBorder = (CCSprite *)[self getChildByTag:kBackBorder];
+    [backBorder stopActionByTag:kBorderFadeTag];
     CCSequence *borderFade = [CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil];
-    borderFade.tag = kBackBorderFadeTag;
+    borderFade.tag = kBorderFadeTag;
     [backBorder runAction:borderFade];
 }
 
@@ -550,13 +560,17 @@ static const int kBackBorderFadeTag = 99;
     [backButton stopAllActions];
     [backButton runAction:[CCFadeOut actionWithDuration:0.4f]];
     CCSprite *backBorder = (CCSprite *)[self getChildByTag:kBackBorder];
-    [backBorder stopActionByTag:kBackBorderFadeTag];
-    [backBorder runAction:[CCFadeOut actionWithDuration:0.4f]];
+    [backBorder stopActionByTag:kBorderFadeTag];
+    CCFadeOut *backBorderFade = [CCFadeOut actionWithDuration:0.4f];
+    backBorderFade.tag = kBorderFadeTag;
+    [backBorder runAction:backBorderFade];
     //Disable back button
     backButton.isEnabled = FALSE;
     _canStartGame = TRUE;
 
     //move title and setting layers to the right
+    [_titleLayer stopAllActions];
+    [_settingsLayer stopAllActions];
     [_titleLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(0,0)]], nil]];
     [_settingsLayer runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.2f], [CCEaseSineIn actionWithAction:[CCMoveTo actionWithDuration:0.4f position:ccp(320,0)]], nil]];
     [_statsLayer removeChildByTag:kStatsNameLabel cleanup:YES];
@@ -564,16 +578,21 @@ static const int kBackBorderFadeTag = 99;
     //Fade In borders
     for (int i = kFacebookBorder; i <= kSettingsBorder; i++) {
         CCSprite *border = (CCSprite *)[self getChildByTag:i];
-        [border runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
+        [border stopActionByTag:kBorderFadeTag];
+        CCSequence *borderFadeIn = [CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil];
+        borderFadeIn.tag = kBorderFadeTag;
+        [border runAction:borderFadeIn];
     }
     
     //Bring back main menu
     CCMenuItemSprite *facebookButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kFacebookButton];
     facebookButton.isEnabled = TRUE;
+    [facebookButton stopAllActions];
     [facebookButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
     
     CCMenuItemSprite *settingsButton = (CCMenuItemSprite *)[_mainMenu getChildByTag:kSettingsButton];
     settingsButton.isEnabled = TRUE;
+    [settingsButton stopAllActions];
     [settingsButton runAction:[CCSequence actions:[CCDelayTime actionWithDuration:0.4f], [CCFadeIn actionWithDuration:0.4f], nil]];
     
 }
