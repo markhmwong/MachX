@@ -4,7 +4,7 @@
 
 # App Store screenshots live outside this repo, in
 # ~/Development/AppStoreScreenshots/MachX/final/<locale>/*.png. Override with SCREENSHOTS_PATH.
-SCREENSHOTS_PATH = ENV.fetch("SCREENSHOTS_PATH") { File.expand_path("../../AppStoreScreenshots/MachX/final", __dir__) }
+SCREENSHOTS_PATH = ENV.fetch("SCREENSHOTS_PATH") { File.expand_path("../../../AppStoreScreenshots/MachX/final", __dir__) }
 
 # Glob patterns for finals kept in final/ but never uploaded. Empty: every final is uploaded.
 SCREENSHOTS_EXCLUDED = []
