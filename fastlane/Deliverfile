@@ -1,5 +1,6 @@
+# Apple has no Arcade subcategory for games. Set both the category and its subcategories: with a
+# category set, deliver clears any subcategory left out.
 primary_category("GAMES")
-primary_first_sub_category("GAMES_ARCADE")
-# Set both the category and its subcategory: with a category set, deliver clears any subcategory left out.
-secondary_category("GAMES")
-secondary_first_sub_category("GAMES_ACTION")
+primary_first_sub_category("GAMES_ACTION")
+primary_second_sub_category("GAMES_CASUAL")
+secondary_category("ENTERTAINMENT")
