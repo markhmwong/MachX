@@ -9,6 +9,7 @@
 
 // Import the interfaces
 #import "MainScreen.h"
+#include <sys/utsname.h>
 
 #define font "Walkway Bold"
 
@@ -265,12 +266,18 @@ static const int kBorderFadeTag = 99;
 }
 
 - (void) settingsLayer {
+    // The icons and the three support rows stack up from the safe bottom, clear of Back (its border tops out
+    // about 120 above the safe bottom) and the play count. 40-point rows with 300-wide hit areas.
+    CGFloat iconLowY = MXSafeBottom() + 296;
+    CGFloat iconTopY = iconLowY + 120;
+    CGFloat rowY = MXSafeBottom() + 146;
+
     //Music
     _BGMButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"BGMOn-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"BGMOn-hd.png"] target:self selector:@selector(BGM)];
-    _BGMButton.position = ccp(100, 350);
+    _BGMButton.position = ccp(100, iconTopY);
     
     CCSprite *BGMBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    BGMBorder.position = ccp(100, 350);
+    BGMBorder.position = ccp(100, iconTopY);
     BGMBorder.scale = 0.75;
     BGMBorder.rotation = 110;
     [_settingsLayer addChild:BGMBorder];
@@ -278,10 +285,10 @@ static const int kBorderFadeTag = 99;
     
     //Sound
     _SFXButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"SFXOn-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"SFXOn-hd.png"] target:self selector:@selector(SFX)];
-    _SFXButton.position = ccp(220, 350);
+    _SFXButton.position = ccp(220, iconTopY);
     
     CCSprite *SFXBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    SFXBorder.position = ccp(220, 350);
+    SFXBorder.position = ccp(220, iconTopY);
     SFXBorder.scale = 0.75;
     SFXBorder.rotation = 210;
     [_settingsLayer addChild:SFXBorder];
@@ -289,10 +296,10 @@ static const int kBorderFadeTag = 99;
         
     //Stats
     CCMenuItemSprite *statsButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Stats-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Stats-hd.png"] target:self selector:@selector(stats:)];
-    statsButton.position = ccp(100, 230);
+    statsButton.position = ccp(100, iconLowY);
 
     CCSprite *statsBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    statsBorder.position = ccp(100, 230);
+    statsBorder.position = ccp(100, iconLowY);
     statsBorder.scale = 0.75;
     statsBorder.rotation = 86;
     [_settingsLayer addChild:statsBorder];
@@ -300,10 +307,10 @@ static const int kBorderFadeTag = 99;
     
     //Game Center
     CCMenuItemSprite *gameCenterButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"GamecenterIcon-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"GamecenterIcon-hd.png"] target:self selector:@selector(showLeaderBoard:)];
-    gameCenterButton.position = ccp(220, 230);
+    gameCenterButton.position = ccp(220, iconLowY);
     
     CCSprite *gameCenterBorder = [CCSprite spriteWithFile:@"ButtonBorder-hd.png"];
-    gameCenterBorder.position = ccp(220, 230);
+    gameCenterBorder.position = ccp(220, iconLowY);
     gameCenterBorder.scale = 0.75;
     [_settingsLayer addChild:gameCenterBorder];
     [gameCenterBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
@@ -320,9 +327,58 @@ static const int kBorderFadeTag = 99;
 //    [_settingsLayer addChild:iCloudBorder];
 //    [iCloudBorder runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:5 angle:360]]];
     
-    _settingsMenu = [CCMenu menuWithItems:_BGMButton, _SFXButton, statsButton, gameCenterButton, nil];
+    //Support
+    CCMenuItem *contactRow = [self supportRow:@"Contact Me" y:rowY + 80 selector:@selector(contactMe:)];
+    CCMenuItem *followRow = [self supportRow:@"Follow @_whizbangapps on X" y:rowY + 40 selector:@selector(followOnX:)];
+    CCMenuItem *rateRow = [self supportRow:@"Rate Mach X" y:rowY selector:@selector(rateApp:)];
+
+    _settingsMenu = [CCMenu menuWithItems:_BGMButton, _SFXButton, statsButton, gameCenterButton, contactRow, followRow, rateRow, nil];
     _settingsMenu.position = ccp(0, 0);
     [_settingsLayer addChild:_settingsMenu z:4];
+}
+
+- (CCMenuItem *) supportRow:(NSString *)title y:(CGFloat)y selector:(SEL)selector {
+    CCLabelTTF *label = [CCLabelTTF labelWithString:title fontName:@font fontSize:16 dimensions:CGSizeMake(300, 40) hAlignment:kCCTextAlignmentCenter vAlignment:kCCVerticalTextAlignmentCenter];
+    label.color = ccWHITE;
+    CCMenuItemLabel *row = [CCMenuItemLabel itemWithLabel:label target:self selector:selector];
+    row.position = ccp(160, y);
+    return row;
+}
+
+- (void) openSupportURL:(NSURL *)url {
+#if DEBUG
+    NSLog(@"SUPPORT open %@", url.absoluteString);
+#endif
+    if (!url) return;
+    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:^(BOOL success) {
+#if DEBUG
+        NSLog(@"SUPPORT opened %d %@", success, url.absoluteString);
+#endif
+    }];
+}
+
+- (void) contactMe:(id)sender {
+    struct utsname systemInfo;
+    uname(&systemInfo);
+    NSString *model = [NSString stringWithUTF8String:systemInfo.machine];
+    NSString *simulatorModel = [[[NSProcessInfo processInfo] environment] objectForKey:@"SIMULATOR_MODEL_IDENTIFIER"];
+    if (simulatorModel.length) model = simulatorModel;
+    NSDictionary *info = [[NSBundle mainBundle] infoDictionary];
+    NSString *body = [NSString stringWithFormat:@"Device: %@ (iOS %@)\nApp version: %@ (%@)\n\nFeedback:\n\n", model, [[UIDevice currentDevice] systemVersion], info[@"CFBundleShortVersionString"], info[@"CFBundleVersion"]];
+    NSURLComponents *components = [[NSURLComponents alloc] init];
+    components.scheme = @"mailto";
+    components.path = @"hello@whizbangapps.dev";
+    components.queryItems = @[[NSURLQueryItem queryItemWithName:@"subject" value:@"Feedback"], [NSURLQueryItem queryItemWithName:@"body" value:body]];
+    [self openSupportURL:components.URL];
+    [components release];
+}
+
+- (void) followOnX:(id)sender {
+    [self openSupportURL:[NSURL URLWithString:@"https://x.com/_whizbangapps"]];
+}
+
+- (void) rateApp:(id)sender {
+    [self openSupportURL:[NSURL URLWithString:@"https://apps.apple.com/app/id607368217?action=write-review"]];
 }
 
 - (void) stats:(id)sender {
