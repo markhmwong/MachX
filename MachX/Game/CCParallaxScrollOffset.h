@@ -13,7 +13,7 @@
 	CGPoint buffer;
 }
 @property (nonatomic,assign) CGPoint scrollOffset, position, ratio;
-@property (nonatomic,strong) CCNode *child;
+@property (nonatomic,assign) CCNode *child; // the scroll node's child; the node retains it
 @property (nonatomic,assign) CGPoint origPosition, currPosition, relVelocity;
 @property (nonatomic,assign) CGPoint buffer;
 +(id) scrollWithNode:(CCNode *)node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s;

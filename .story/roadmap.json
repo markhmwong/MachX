@@ -1,0 +1,37 @@
+{
+  "blockers": [],
+  "date": "2026-12-14",
+  "phases": [
+    {
+      "description": "Initial project setup.",
+      "id": "p0",
+      "label": "PHASE 0",
+      "name": "Setup"
+    },
+    {
+      "description": "Remove every in-app purchase and make Mach X free.",
+      "id": "free",
+      "label": "PHASE 1",
+      "name": "Free conversion"
+    },
+    {
+      "description": "Find and fix bugs across every screen and device before release.",
+      "id": "bugs",
+      "label": "PHASE 2",
+      "name": "Bug sweep"
+    },
+    {
+      "description": "Listing, pipeline and submission for the free re-release.",
+      "id": "release",
+      "label": "PHASE 3",
+      "name": "Re-release"
+    },
+    {
+      "description": "Deferred 2026-12-14: Mach X ships as is first (cocos2d 2.2 + OpenGL ES, Obj-C). The architecture rework and engine decision come after the free re-release.",
+      "id": "arch",
+      "label": "PHASE 4",
+      "name": "Redesign (after release)"
+    }
+  ],
+  "title": "Mach X"
+}

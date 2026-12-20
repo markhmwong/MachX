@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-015",
+  "impact": "Touch To Start, Retry and Back each build a new scene per tap during the fade. Ignore taps once a transition has started.",
+  "location": [
+    "MachX/Game/MainScreen.mm:269",
+    "MachX/Game/EndGame.mm:330"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "MainScreen, EndGame (Retry and Back to menu) and CompanyLayer set a _leaving flag when a transition starts and ignore further taps, and the main menu buttons stop taking touches during the fade.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Tapping twice starts two games"
+}

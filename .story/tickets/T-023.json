@@ -1,0 +1,13 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-17",
+  "createdDate": "2026-12-17",
+  "description": "Mark decided to remove the item store. Nothing can be bought or equipped: StoreMenuLayer, its buttons on the main menu and end screen, the store states in both scenes, Economy.h and the scroller classes only it used are gone, along with the coin icon and balance label. Items cannot be obtained, so their in-game half is gone too: the two item slot buttons at the start of a run, Space Bridge, coin magnet, double credits, extra life and the three HUD icons, plus their art and SpaceBridge.m4a. Coins stay as a collectible and a score (Bonus, Credits, Credits Collected), and the save keeps reading and writing the TotalCredits, stock and slot keys so an old save loses nothing.",
+  "displayId": "T-023",
+  "id": "T-023",
+  "order": 35,
+  "phase": "free",
+  "status": "complete",
+  "title": "Remove the item store",
+  "type": "task"
+}

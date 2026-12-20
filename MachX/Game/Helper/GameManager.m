@@ -120,7 +120,6 @@
     //encode all variables you want to track
     [encoder encodeInt:xpCollected forKey:@"XPCollected"];
     CCLOG(@"Saving XPCollected: %d", xpCollected);
-    totalXPCollected += xpCollected;
     [encoder encodeInt:totalXPCollected forKey:@"TotalXPCollected"];
     CCLOG(@"Saving totalXPCollected: %d", totalXPCollected);
     
@@ -137,19 +136,16 @@
     
     [encoder encodeInt:coinsCollected forKey:@"CoinsCollectedThisGame"];
     CCLOG(@"Saving CoinsCollectedThisGame: %i", coinsCollected);
-    totalCoins += coinsCollected;
     [encoder encodeInt:totalCoins forKey:@"TotalCoinsCollected"];
     CCLOG(@"Saving TotalCoinsCollected: %i", totalCoins);
     
     [encoder encodeInt:monstersKilled forKey:@"MonstersKilledThisGame"];
     CCLOG(@"Saving MonstersKilledThisGame: %i", monstersKilled);
-    totalMonstersKilled += monstersKilled;
     [encoder encodeInt:totalMonstersKilled forKey:@"TotalMonstersKilled"];
     CCLOG(@"Saving TotalMonstersKilled: %i", totalMonstersKilled);
     
     [encoder encodeInt:distanceTraveled forKey:@"DistanceTraveledThisGame"];
     CCLOG(@"Saving DistanceTraveledThisGame: %f", distanceTraveled);
-    totalDistanceTraveled += distanceTraveled;
     [encoder encodeInt:totalDistanceTraveled forKey:@"TotalDistanceTraveled"];
     CCLOG(@"Saving TotalDistanceTraveled: %f", totalDistanceTraveled);
     
@@ -165,7 +161,7 @@
     CCLOG(@"Saving PlayerMaxFlightSpeed: %f", flightMaxSpeed);
     
     //Time
-    [encoder encodeInt:totalTimePlayed forKey:@"TotalTimePlayer"];
+    [encoder encodeInt:totalTimePlayed forKey:@"TotalTimePlayed"];
     [encoder encodeInt:timePlayedThisGame forKey:@"TimePlayedThisGame"];
     [encoder encodeInt:timeInReverse forKey:@"TimeInReverse"];
     [encoder encodeObject:iCloudTimestamp forKey:@"IcloudTimestamp"];
@@ -188,7 +184,7 @@
     [encoder encodeInt:playCount forKey:@"PlayCount"];
     [encoder encodeBool:firstTimePlayed forKey:@"FirstTimePlayed"];
     
-    //Items
+    //Items and slots, unused since the store was removed (T-023), written back as they were read
     [encoder encodeInt:spaceBridge1Stock forKey:@"SpaceBridge1Stock"];
     [encoder encodeInt:spaceBridge2Stock forKey:@"SpaceBridge2Stock"];
     [encoder encodeInt:spaceBridge3Stock forKey:@"SpaceBridge3Stock"];
@@ -202,6 +198,7 @@
     
     //finish, write the encoder
     [encoder finishEncoding];
+    [encoder release];
     [gameData writeToFile:gameStatePath atomically:YES];
 }
 
@@ -218,6 +215,7 @@
     
     [encoder encodeBool:TRUE forKey:@"FirstTimePlayed"];
     [encoder finishEncoding];
+    [encoder release];
     [gameData writeToFile:gameStatePath atomically:YES];
 }
 
@@ -316,10 +314,11 @@
     CCLOG(@"Retrieved PlayerFlightMaxFlightSpeed: %f", flightMaxSpeed);
     
     //Time
-    totalTimePlayed = [decoder decodeIntegerForKey:@"TotalTimePlayed"];
+    //saves made before the key was fixed used TotalTimePlayer
+    totalTimePlayed = [decoder decodeIntegerForKey:[decoder containsValueForKey:@"TotalTimePlayed"] ? @"TotalTimePlayed" : @"TotalTimePlayer"];
     timePlayedThisGame = [decoder decodeIntegerForKey:@"TimePlayedThisGame"];
     timeInReverse = [decoder decodeIntegerForKey:@"TimeInReverse"];
-    iCloudTimestamp = [decoder decodeObjectForKey:@"IcloudTimestamp"];
+    self.iCloudTimestamp = [decoder decodeObjectForKey:@"IcloudTimestamp"]; // retained: the decoder is released below
     
     //CREDITS
     totalCredits = [decoder decodeIntegerForKey:@"TotalCredits"];
@@ -340,7 +339,7 @@
     playCount = [decoder decodeIntegerForKey:@"PlayCount"];
     firstTimePlayed = [decoder decodeBoolForKey:@"FirstTimePlayed"];
     
-    //Items
+    //Items and slots, unused since the store was removed (T-023), read so a save keeps them
     spaceBridge1Stock = [decoder decodeIntegerForKey:@"SpaceBridge1Stock"];
     spaceBridge2Stock = [decoder decodeIntegerForKey:@"SpaceBridge2Stock"];
     spaceBridge3Stock = [decoder decodeIntegerForKey:@"SpaceBridge3Stock"];
@@ -354,6 +353,8 @@
 
     //testInteger = [decoder decodeIntForKey:@"TestInteger"];
     //CCLOG(@"Retrieved TestInteger %i", testInteger);
+    [decoder finishDecoding];
+    [decoder release];
 }
 
 -(void)initializePlayerStats {

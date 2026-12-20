@@ -7,8 +7,15 @@
 //
 
 #import "cocos2d.h"
+#import <objc/runtime.h>
+#import <objc/message.h>
 
 #import "AppDelegate.h"
+#if DEBUG
+#import "MainScreen.h"
+#import "Game.h"
+#import "EndGame.h"
+#endif
 
 @implementation AppController
 
@@ -48,7 +55,344 @@
 
 @end
 
+#if DEBUG
+// Reaches any screen without tapping, for UI audits and soak tests:
+//   -uiAuditScreen menu|settings|stats|game|pause|pauseTwice|missilePause|endGame
+//   -uiAuditHiScore N   seeds the save's hi-score
+//   -uiAuditLoop YES   steers at random and restarts every finished run
+//   -uiAuditLoopPause YES   with -uiAuditLoop: pauses each game at 8 s, then taps Resume (and pauses again at 14 s) or Restart, alternating
+//   -uiAuditLoopMenu YES   with -uiAuditLoop: every other finished run goes back to the main menu and starts again from there
+//   -uiAuditTaps "4:70:50 6:250:300:60:300"   taps (seconds:x:y) and swipes (seconds:x:y:x2:y2) in cocos points, origin bottom left, through the touch dispatcher
+//   -uiAuditEndRun "distance credits obstacles powerups"   a finished run for the end screen routes
+//   -uiAuditDismiss N   dismisses whatever the director presents (an alert, a sheet) after N seconds and logs the director state
+//   -uiAuditSignIn YES   hands the Game Center handler a sheet at 3 s and dismisses it at 7 s
+//   -uiAuditTotals YES   logs the lifetime totals at launch and every 2 s
+//   -uiAuditCountScenes YES   logs every replaceScene:
+//   -uiAuditExit N   quits after N seconds (relaunch checks)
+//   -uiAuditEvent N   holds the game on event N (3 laser, 5 missile, laser and darkened walls with red flashing, 6 missile and darkened walls, 7 laser and darkened walls)
+//   -uiAuditMach N   starts the game at Mach N (more laser beams above 6)
+//   -uiAuditGod YES   keeps the shield full, for screenshots
+// A touch with a fixed location, enough for the cocos2d dispatcher.
+@interface UIAuditTouch : UITouch
+@property (nonatomic) CGPoint point;
+@end
+
+@implementation UIAuditTouch
+- (CGPoint)locationInView:(UIView *)view { return self.point; }
+- (CGPoint)previousLocationInView:(UIView *)view { return self.point; }
+- (UIView *)view { return nil; }
+- (NSUInteger)tapCount { return 1; }
+@end
+
+// Counts scene changes so tap-spam checks have a number to read.
+@interface CCDirector (UIAudit)
+@end
+
+@implementation CCDirector (UIAudit)
+- (void)uiAuditReplaceScene:(CCScene *)scene
+{
+	static int count = 0;
+	NSLog(@"UIAUDIT replaceScene %d %@", ++count, NSStringFromClass([scene class]));
+	[self uiAuditReplaceScene:scene]; // swizzled: runs the original
+}
+@end
+
+@interface UIAuditRouter : NSObject
++ (CCScene *)startScene;
+@end
+
+@implementation UIAuditRouter
+
++ (id)layerOfClass:(Class)cls
+{
+	for (CCNode *child in [CCDirector sharedDirector].runningScene.children)
+		if ([child isKindOfClass:cls])
+			return child;
+	return nil;
+}
+
++ (void)send:(SEL)selector toLayer:(Class)cls after:(NSTimeInterval)delay
+{
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		[[self layerOfClass:cls] performSelector:selector withObject:nil];
+	});
+}
+
++ (void)touchPhase:(int)phase of:(UIAuditTouch *)touch at:(CGPoint)glPoint
+{
+	touch.point = CGPointMake(glPoint.x, [CCDirector sharedDirector].winSize.height - glPoint.y);
+	NSSet *touches = [NSSet setWithObject:touch];
+	CCTouchDispatcher *dispatcher = [CCDirector sharedDirector].touchDispatcher;
+	if (phase == 0)
+		[dispatcher touchesBegan:touches withEvent:nil];
+	else if (phase == 1)
+		[dispatcher touchesMoved:touches withEvent:nil];
+	else
+		[dispatcher touchesEnded:touches withEvent:nil];
+}
+
+// A tap, or a swipe when an end point is given.
++ (void)tapAt:(CGPoint)from to:(CGPoint)to
+{
+	CGSize size = [CCDirector sharedDirector].winSize;
+	NSLog(@"UIAUDIT tap %.0f,%.0f to %.0f,%.0f in %.0fx%.0f", from.x, from.y, to.x, to.y, size.width, size.height);
+	UIAuditTouch *touch = [[[UIAuditTouch alloc] init] autorelease];
+	[self touchPhase:0 of:touch at:from];
+	if (!CGPointEqualToPoint(from, to)) {
+		for (int i = 1; i <= 4; i++)
+			[self touchPhase:1 of:touch at:CGPointMake(from.x + (to.x - from.x) * i / 4, from.y + (to.y - from.y) * i / 4)];
+	}
+	[self touchPhase:2 of:touch at:to];
+}
+
++ (void)scheduleTaps:(NSString *)taps
+{
+	for (NSString *tap in [taps componentsSeparatedByString:@" "]) {
+		NSArray *parts = [tap componentsSeparatedByString:@":"];
+		if (parts.count != 3 && parts.count != 5)
+			continue;
+		CGPoint from = CGPointMake([parts[1] floatValue], [parts[2] floatValue]);
+		CGPoint to = parts.count == 5 ? CGPointMake([parts[3] floatValue], [parts[4] floatValue]) : from;
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([parts[0] doubleValue] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			[self tapAt:from to:to];
+		});
+	}
+}
+
++ (void)logTotals
+{
+	GameManager *save = [GameManager sharedGameManager];
+	NSLog(@"UIAUDIT totals distance %d credits %d obstacles %d powerups %d time %d balance %d plays %d music off %d sfx off %d", (int)save.totalDistance, (int)save.totalCreditsCollected, (int)save.totalObstaclesPassed, (int)save.totalPowerupsCollected, (int)save.totalTimePlayed, (int)save.totalCredits, (int)save.playCount, save.isMusicOff, save.isSoundEffectsOff);
+}
+
++ (void)logDirector
+{
+	NSLog(@"UIAUDIT director paused %d sheet %d", [CCDirector sharedDirector].isPaused, [CCDirector sharedDirector].presentedViewController != nil);
+}
+
++ (void)loopTick
+{
+	static int runs = 0;
+	static CGFloat tilt = 0;
+	static BOOL goMenu = NO;
+	static int age = 0, games = 0;
+	static BOOL runPending = YES; // a run has finished and not been logged yet (not keyed on the EndGame's address, which is reused once it is freed)
+	Game *game = [self layerOfClass:[Game class]];
+	EndGame *end = [self layerOfClass:[EndGame class]];
+	BOOL viaMenu = [[NSUserDefaults standardUserDefaults] boolForKey:@"uiAuditLoopMenu"];
+	MainScreen *menu = viaMenu ? [self layerOfClass:[MainScreen class]] : nil;
+	if (game) {
+		runPending = YES;
+		if ([[NSUserDefaults standardUserDefaults] boolForKey:@"uiAuditLoopPause"]) {
+			static char seenKey;
+			if (!objc_getAssociatedObject(game, &seenKey)) { // a new game (not told apart by address, which is reused once a game is freed)
+				objc_setAssociatedObject(game, &seenKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+				age = 0;
+				games++;
+			}
+			age++;
+			BOOL resumes = games % 2 == 0;
+			if (age == 480 || (resumes && age == 840))
+				[game pause:nil];
+			else if (age == 600)
+				[self tapAt:resumes ? CGPointMake(93, 240) : CGPointMake(228, 240) to:resumes ? CGPointMake(93, 240) : CGPointMake(228, 240)];
+			else if (resumes && age == 900)
+				[self tapAt:CGPointMake(228, 240) to:CGPointMake(228, 240)];
+		}
+		if (arc4random() % 8 == 0)
+			tilt = ((int)(arc4random() % 101) - 50) / 100.0;
+		CMAcceleration a = { tilt, 0, 0 };
+		[game accelerometerDidAccelerate:a];
+	} else if (end) {
+		// Logged once per end screen, but Retry is pressed every tick of the fade to prove extra taps are ignored.
+		if (runPending) {
+			runPending = NO;
+			GameManager *save = [GameManager sharedGameManager];
+			NSLog(@"UIAUDIT run %d distance %d credits %d obstacles %d powerups %d time %d", ++runs, (int)save.distanceTraveled, (int)save.creditsCollectedThisGame, (int)save.obstaclesPassed, (int)save.powerupsCollected, (int)save.timePlayedThisGame);
+			[self logTotals];
+			goMenu = viaMenu && runs % 2 == 0;
+		}
+		[end performSelector:goMenu ? @selector(Back) : @selector(Restart)];
+	} else if (menu) {
+		[menu ccTouchesEnded:nil withEvent:nil]; // starts a game (a tap anywhere does)
+	}
+}
+
+// The game scene, held on an event and kept alive when asked, so screenshots can catch a laser or the walls going dark.
++ (CCScene *)gameScene
+{
+	NSUserDefaults *args = [NSUserDefaults standardUserDefaults];
+	CCScene *scene = [Game scene];
+	Game *game = nil;
+	for (CCNode *child in scene.children)
+		if ([child isKindOfClass:[Game class]])
+			game = (Game *)child;
+	if ([args objectForKey:@"uiAuditMach"])
+		[game setValue:@([args integerForKey:@"uiAuditMach"]) forKey:@"_machLevel"];
+	if ([args objectForKey:@"uiAuditEvent"] || [args boolForKey:@"uiAuditGod"]) {
+		NSInteger event = [args integerForKey:@"uiAuditEvent"];
+		BOOL god = [args boolForKey:@"uiAuditGod"];
+		[NSTimer scheduledTimerWithTimeInterval:0.25 repeats:YES block:^(NSTimer *timer) {
+			Game *running = [self layerOfClass:[Game class]];
+			if (running == nil)
+				return;
+			if (event)
+				[running setValue:@(event) forKey:@"_eventType"];
+			if (god)
+				[running.player setShieldToMax];
+		}];
+	}
+	return scene;
+}
+
++ (CCScene *)startScene
+{
+	NSUserDefaults *args = [NSUserDefaults standardUserDefaults];
+	GameManager *save = [GameManager sharedGameManager];
+	// Touches arrive in the view's bounds and cocos2d converts them with winSize, so the two must agree at the first scene.
+	NSLog(@"UIAUDIT first scene: winSize %@, GL view bounds %@, safe top %.1f bottom %.1f", NSStringFromCGSize([CCDirector sharedDirector].winSize), NSStringFromCGRect([CCDirector sharedDirector].view.bounds), MXSafeTop(), MXSafeBottom());
+	if ([args objectForKey:@"uiAuditHiScore"])
+		save.hiScore = (int)[args integerForKey:@"uiAuditHiScore"];
+	NSString *screen = [args stringForKey:@"uiAuditScreen"];
+	if ([screen hasPrefix:@"end"]) {
+		// An end screen with no run behind it would count the previous run's saved numbers again.
+		NSArray *run = [[args stringForKey:@"uiAuditEndRun"] componentsSeparatedByString:@" "];
+		PlayerStats *stats = [PlayerStats sharedXPManager];
+		[stats setDistance:run.count == 4 ? [run[0] intValue] : 0];
+		save.creditsCollectedThisGame = run.count == 4 ? [run[1] intValue] : 0;
+		[stats setCredits:save.creditsCollectedThisGame];
+		[stats setObstacles:run.count == 4 ? [run[2] intValue] : 0];
+		[stats setPowerups:run.count == 4 ? [run[3] intValue] : 0];
+		save.timePlayedThisGame = 0;
+	}
+	[save saveGameData];
+
+	if ([args boolForKey:@"uiAuditCountScenes"]) {
+		Method original = class_getInstanceMethod([CCDirector class], @selector(replaceScene:));
+		Method counting = class_getInstanceMethod([CCDirector class], @selector(uiAuditReplaceScene:));
+		method_exchangeImplementations(original, counting);
+	}
+	if ([args boolForKey:@"uiAuditSignIn"]) {
+		// Plays the part of GameKit: hands the sign-in handler a sheet, then dismisses it without a callback (a cancel).
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			void (^handler)(UIViewController *, NSError *) = (void (^)(UIViewController *, NSError *))[GKLocalPlayer localPlayer].authenticateHandler;
+			UIViewController *sheet = [[[UIViewController alloc] init] autorelease];
+			sheet.view.backgroundColor = [UIColor redColor];
+			NSLog(@"UIAUDIT sign-in sheet handed over");
+			handler(sheet, nil);
+		});
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(7 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			NSLog(@"UIAUDIT sign-in sheet dismissed");
+			[[CCDirector sharedDirector] dismissViewControllerAnimated:YES completion:nil];
+		});
+		[NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(logDirector) userInfo:nil repeats:YES];
+	}
+	if ([args objectForKey:@"uiAuditDismiss"]) {
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([args doubleForKey:@"uiAuditDismiss"] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+			NSLog(@"UIAUDIT dismiss: presented %d, paused %d", [CCDirector sharedDirector].presentedViewController != nil, [CCDirector sharedDirector].isPaused);
+			[[CCDirector sharedDirector] dismissViewControllerAnimated:YES completion:^{
+				NSLog(@"UIAUDIT dismissed: presented %d, paused %d, animating %d", [CCDirector sharedDirector].presentedViewController != nil, [CCDirector sharedDirector].isPaused, [CCDirector sharedDirector].isAnimating);
+			}];
+		});
+		[NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(logDirector) userInfo:nil repeats:YES];
+	}
+	if ([args boolForKey:@"uiAuditTotals"]) {
+		NSLog(@"UIAUDIT launch");
+		[self logTotals];
+		[NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(logTotals) userInfo:nil repeats:YES];
+	}
+	if ([args stringForKey:@"uiAuditTaps"])
+		[self scheduleTaps:[args stringForKey:@"uiAuditTaps"]];
+	if ([args objectForKey:@"uiAuditExit"])
+		dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([args doubleForKey:@"uiAuditExit"] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ exit(0); });
+
+	if ([args boolForKey:@"uiAuditLoop"])
+		[NSTimer scheduledTimerWithTimeInterval:1.0 / 60 target:self selector:@selector(loopTick) userInfo:nil repeats:YES];
+
+	if ([screen isEqualToString:@"menu"])
+		return [MainScreen scene];
+	if ([screen isEqualToString:@"settings"] || [screen isEqualToString:@"stats"]) {
+		[self send:@selector(settings:) toLayer:[MainScreen class] after:4];
+		if ([screen isEqualToString:@"stats"])
+			[self send:@selector(stats:) toLayer:[MainScreen class] after:5.5];
+		return [MainScreen scene];
+	}
+	if ([screen isEqualToString:@"game"])
+		return [self gameScene];
+	if ([screen isEqualToString:@"pause"]) {
+		[self send:@selector(pause:) toLayer:[Game class] after:5];
+		return [self gameScene];
+	}
+	if ([screen isEqualToString:@"pauseTwice"]) {
+		// pause: again after pausing must add no second set of buttons (menu children stay at 6).
+		for (NSNumber *delay in @[@5, @5.5]) {
+			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([delay doubleValue] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+				Game *game = [self layerOfClass:[Game class]];
+				[game pause:nil];
+				NSLog(@"UIAUDIT pause menu children %d, game children %d", (int)[[game valueForKey:@"_ingameMenu"] children].count, (int)game.children.count);
+			});
+		}
+		return [Game scene];
+	}
+	if ([screen isEqualToString:@"missilePause"]) {
+		// Fires a missile (0.7 s delay at Mach 1), pauses before it lands, and resumes later: the count must stay 0 while paused.
+		void (^step)(double, void (^)(Game *)) = ^(double at, void (^block)(Game *)) {
+			dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(at * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+				block([self layerOfClass:[Game class]]);
+			});
+		};
+		void (^count)(Game *) = ^(Game *game) {
+			NSLog(@"UIAUDIT missiles %d paused %d actions %d", (int)[[game valueForKey:@"_missileArray"] count], (int)[[game valueForKey:@"_isPaused"] boolValue], (int)[game numberOfRunningActions]);
+		};
+		// spawnMissile: isn't in Game.h, so call it with a ccTime argument by hand
+		void (^spawn)(Game *) = ^(Game *game) {
+			((void (*)(id, SEL, ccTime))objc_msgSend)(game, @selector(spawnMissile:), 5.0);
+		};
+		BOOL pauses = ![args boolForKey:@"uiAuditNoPause"]; // the control run: same shots without pausing
+		step(2.5, ^(Game *game) { spawn(game); spawn(game); if (pauses) [game pause:nil]; count(game); });
+		step(3.5, count);
+		step(5, count);
+		step(5.5, ^(Game *game) { if (pauses) [game resume:nil]; count(game); });
+		for (double at = 2.6; at < 7.5; at += 0.1)
+			step(at, count);
+		return [Game scene];
+	}
+	if ([screen isEqualToString:@"endGame"])
+		return [EndGame scene];
+	return [CompanyLayer scene];
+}
+
+@end
+#endif
+
 static const CGFloat kDesignWidth = 320.0f;
+
+// The safe area in design points (the 320 wide space cocos2d lays out in), updated by every layout pass of the root view controller.
+static CGFloat sSafeTop = 0;
+static CGFloat sSafeBottom = 0;
+
+CGFloat MXSafeTop(void)
+{
+	return sSafeTop;
+}
+
+CGFloat MXSafeBottom(void)
+{
+	return sSafeBottom;
+}
+
+// A y that is `offset` points below the top of the safe area.
+CGFloat MXTopY(CGFloat offset)
+{
+	return [CCDirector sharedDirector].winSize.height - sSafeTop - offset;
+}
+
+// A y that is `fraction` of the way up the safe area.
+CGFloat MXSafeY(CGFloat fraction)
+{
+	CGFloat height = [CCDirector sharedDirector].winSize.height - sSafeTop - sSafeBottom;
+	return sSafeBottom + height * fraction;
+}
 
 @implementation MachXRootViewController
 {
@@ -73,24 +417,34 @@ static const CGFloat kDesignWidth = 320.0f;
 	[director_ didMoveToParentViewController:self];
 }
 
-// Runs before the GL view lays itself out, so cocos2d only ever sees the design size.
+// Runs before the GL view lays itself out, so cocos2d only ever sees the design size, and before the
+// first scene is built, so the safe area insets are known by then.
+// The GL view fills the whole screen. The scene keeps its furniture inside the insets.
 - (void)viewDidLayoutSubviews
 {
 	[super viewDidLayoutSubviews];
 
-	CGRect safe = UIEdgeInsetsInsetRect(self.view.bounds, self.view.safeAreaInsets);
-	if (CGRectIsEmpty(safe))
+	CGRect bounds = self.view.bounds;
+	if (CGRectIsEmpty(bounds))
 		return;
 
-	CGFloat scale = safe.size.width / kDesignWidth;
-	CGRect designBounds = CGRectMake(0, 0, kDesignWidth, floor(safe.size.height / scale));
+	CGFloat scale = bounds.size.width / kDesignWidth;
+	CGRect designBounds = CGRectMake(0, 0, kDesignWidth, ceil(bounds.size.height / scale));
+
+	// Bottom aligned, so the rounding up of the design height (under a point) is lost off the top.
+	UIEdgeInsets insets = self.view.safeAreaInsets;
+	sSafeBottom = insets.bottom / scale;
+	sSafeTop = insets.top / scale;
+#if DEBUG
+	NSLog(@"UIAUDIT layout bounds %.0fx%.0f insets top %.1f bottom %.1f design %.0fx%.0f safe top %.1f bottom %.1f", bounds.size.width, bounds.size.height, insets.top, insets.bottom, designBounds.size.width, designBounds.size.height, sSafeTop, sSafeBottom);
+#endif
 
 	UIView *glView = director_.view;
 	if (!CGRectEqualToRect(glView.bounds, designBounds)) {
 		glView.transform = CGAffineTransformIdentity;
 		glView.bounds = designBounds;
 	}
-	glView.center = CGPointMake(CGRectGetMidX(safe), CGRectGetMidY(safe));
+	glView.center = CGPointMake(CGRectGetMidX(bounds), CGRectGetMaxY(bounds) - designBounds.size.height * scale / 2);
 	glView.transform = CGAffineTransformMakeScale(scale, scale);
 }
 
@@ -195,7 +549,11 @@ static const CGFloat kDesignWidth = 320.0f;
 	if(director.runningScene == nil) {
 		// Add the first scene to the stack. The director will draw it immediately into the framebuffer. (Animation is started automatically when the view is displayed.)
 		// and add the scene to the stack. The director will run it when it automatically when the view is displayed.
-		[director runWithScene: [CompanyLayer scene]];
+#if DEBUG
+		[director runWithScene:[UIAuditRouter startScene]];
+#else
+		[director runWithScene:[CompanyLayer scene]];
+#endif
 	}
 }
 

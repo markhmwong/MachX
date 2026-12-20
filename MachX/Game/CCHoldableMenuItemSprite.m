@@ -39,7 +39,7 @@
 
 +(id) itemWithNormalSprite:(CCNode<CCRGBAProtocol>*)normalSprite selectedSprite:(CCNode<CCRGBAProtocol>*)selectedSprite disabledSprite:(CCNode<CCRGBAProtocol>*)disabledSprite holdBlock:(void(^)(id sender))holdBlock releaseBlock:(void(^)(id sender))releaseBlock
 {
-	return [[self alloc] initWithNormalSprite:normalSprite selectedSprite:selectedSprite disabledSprite:disabledSprite holdBlock:holdBlock releaseBlock:releaseBlock];
+	return [[[self alloc] initWithNormalSprite:normalSprite selectedSprite:selectedSprite disabledSprite:disabledSprite holdBlock:holdBlock releaseBlock:releaseBlock] autorelease];
 }
 
 -(id) initWithNormalSprite:(CCNode<CCRGBAProtocol>*)normalSprite selectedSprite:(CCNode<CCRGBAProtocol>*)selectedSprite disabledSprite:(CCNode<CCRGBAProtocol>*)disabledSprite holdBlock:(void(^)(id sender))holdBlock releaseBlock:(void(^)(id sender))releaseBlock

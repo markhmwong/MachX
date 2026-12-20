@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-006",
+  "impact": "Title spans about 29 to 315 of 320 pt. Centre it, keep Touch To Start readable at its dimmest, and lift Play Count clear of the edge and the buttons.",
+  "location": [
+    "MachX/Game/MainScreen.mm:130",
+    "MachX/Game/MainScreen.mm:144"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-014"
+  ],
+  "resolution": "The MACH X title is centred on 160, Touch To Start pulses between 110 and 255 opacity, and Play Count and the buttons are lifted clear of the bottom edge and each other.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Main menu title off centre, Touch To Start fades out completely, Play Count on the bottom edge"
+}

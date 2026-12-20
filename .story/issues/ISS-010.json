@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-010",
+  "impact": "The motion handler keeps applying impulses to the body while the game is paused. Ignore tilt while paused and after death.",
+  "location": [
+    "MachX/Game/Game.mm:740"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-017"
+  ],
+  "resolution": "Tilt is ignored while paused (_isPaused) and after death (_isDead set in endGame), so the ship is no longer thrown sideways on resume.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Tilting while paused throws the ship sideways on resume"
+}

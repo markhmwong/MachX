@@ -16,7 +16,7 @@
 @synthesize sprite = _sprite;
 
 + (id) InitWithGame:(Game*)game {
-	return [[self alloc] initWithXPDetector:(Game*)game];
+	return [[[self alloc] initWithXPDetector:(Game*)game] autorelease];
 }
 
 - (id) initWithXPDetector:(Game*)game {
@@ -62,6 +62,12 @@
     pos.x = 160 * [Box2DHelper metersPerPoint];
     pos.y = (position.y - 30) * [Box2DHelper metersPerPoint];
     _body->SetTransform(pos, 0);
+}
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_sprite release];
+    [super dealloc];
 }
 
 @end

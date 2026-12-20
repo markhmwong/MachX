@@ -42,7 +42,7 @@
 @property (nonatomic, strong) CCSprite *spriteBody;
 @property (nonatomic, strong) CCSprite *spriteEmitterBottom;
 @property (nonatomic, strong) CCSprite *spriteEmitterTop;
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (nonatomic, assign) BOOL activeBeam;
 @property (nonatomic, assign) BOOL endLaserBeamEvent;
 @property (nonatomic, assign) BOOL removeBody;

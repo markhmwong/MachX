@@ -1,0 +1,20 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-014",
+  "impact": "saveGameData adds the last run to the totals every time it saves, and it saves on every menu visit and settings toggle. Credits and power-ups are also added at death and again on the end screen. Count each run once. The end screen shows lifetime time and distance beside this run's numbers.",
+  "location": [
+    "MachX/Game/Helper/GameManager.m (saveGameData)",
+    "MachX/Game/Game.mm:2057",
+    "MachX/Game/EndGame.mm:141"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "saveGameData is idempotent (no += left), death records only the run's numbers, and the end screen build adds each run once to every lifetime total and the credit balance; the end screen now shows this run's time and distance and the main menu stats show lifetime totals.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Lifetime stats are inflated"
+}

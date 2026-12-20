@@ -44,7 +44,7 @@
 
 + (id) actionWithDuration:(ccTime)t amplitude:(CGPoint)pamplitude dampening:(bool)pdampening shakes:(int)pshakeNum
 {
-	return [[self alloc] initWithDuration:t amplitude:pamplitude dampening:pdampening shakes:pshakeNum];
+	return [[[self alloc] initWithDuration:t amplitude:pamplitude dampening:pdampening shakes:pshakeNum] autorelease];
 }
 
 - (id) initWithDuration:(ccTime)t amplitude:(CGPoint)pamplitude dampening:(bool)pdampening shakes:(int)shakeNum

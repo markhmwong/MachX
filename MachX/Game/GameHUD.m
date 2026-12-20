@@ -27,25 +27,6 @@
 //        _machSpeed.color = ccc3(255,255,255);
 //        [self addChild:_machSpeed];
         
-        _extraLifeIcon = [CCSprite spriteWithFile:@"ExtraLife-hd.png"];
-        _extraLifeIcon.opacity = 50;
-        _extraLifeIcon.scale = 0.5;
-        _extraLifeIcon.position = ccp(_winSize.width * 0.41, _winSize.height * 0.95);
-        [self addChild:_extraLifeIcon];
-        
-        _doubleCreditIcon = [CCSprite spriteWithFile:@"DoubleCredits-hd.png"];
-        _doubleCreditIcon.opacity = 50;
-        _doubleCreditIcon.scale = 0.5;
-        _doubleCreditIcon.position = ccp(_winSize.width * 0.50, _winSize.height * 0.95);
-
-        [self addChild:_doubleCreditIcon];
-        
-        _magnetIcon = [CCSprite spriteWithFile:@"CreditMagnet-hd.png"];
-        _magnetIcon.opacity = 50;
-        _magnetIcon.scale = 0.5;
-        _magnetIcon.position = ccp(_winSize.width * 0.59, _winSize.height * 0.95);
-        [self addChild:_magnetIcon];
-        
         _newHiScore = [CCLabelTTF labelWithString:@"New HiScore!" fontName:@font fontSize:15 dimensions:CGSizeMake(50,50) hAlignment:kCCTextAlignmentCenter];
         _newHiScore.opacity = 0;
         _newHiScore.position = ccp(_winSize.width / 2, _winSize.height / 2);
@@ -73,13 +54,8 @@
     [self addChild:_bonusLabel];
 }
 
-- (void) showBonus:(int) level doubleCredits:(bool) flag {
-    if (flag) {
-        [_bonusLabel setString:[NSString stringWithFormat:@"Bonus\n%d", level * 20 * 2]];
-    }
-    else {
-        [_bonusLabel setString:[NSString stringWithFormat:@"Bonus\n%d", level * 20]];
-    }
+- (void) showBonus:(int) level {
+    [_bonusLabel setString:[NSString stringWithFormat:@"Bonus\n%d", level * 20]];
     [_bonusLabel runAction:[CCSequence actions:[CCFadeIn actionWithDuration:0.3],[CCDelayTime actionWithDuration:2.0], [CCFadeOut actionWithDuration:1.0], nil]];
 }
 
@@ -150,13 +126,13 @@
 - (void) energyBar {
     _energyBarBorder = [CCSprite spriteWithFile:@"EnergyBar-hd.png"];
     _energyBarBorder.opacity = 50;
-    _energyBarBorder.position = ccp(160, _winSize.height * 0.895);
+    _energyBarBorder.position = ccp(160, MXTopY(59.8));
     [self addChild:_energyBarBorder];
     
     _energyBar = [CCProgressTimer progressWithSprite:[CCSprite spriteWithFile:@"EnergyBar-hd.png"]];
     _energyBar.type = kCCProgressTimerTypeBar;
     _energyBar.percentage = 100;
-    _energyBar.position = ccp(160, _winSize.height * 0.9);
+    _energyBar.position = ccp(160, MXTopY(57));
     _energyBar.midpoint = ccp(0,300);
     _energyBar.barChangeRate = ccp(1, 0);
     [self addChild:_energyBar];
@@ -209,13 +185,13 @@
     _powerupRadialTimer.color = ccc3(40, 40, 40);
     _powerupRadialTimer.type = kCCProgressTimerTypeRadial;
     _powerupRadialTimer.percentage = 0;
-    _powerupRadialTimer.position = ccp(160, 50);
+    _powerupRadialTimer.position = ccp(160, 50 + MXSafeBottom());
     [self addChild:_powerupRadialTimer z:2];
 }
 
 - (void) powerupSprite:(NSString *) spriteName {
     _powerupSprite = [CCSprite spriteWithFile:[spriteName stringByAppendingString:@".png"]];
-    _powerupSprite.position = ccp(160, 50);
+    _powerupSprite.position = ccp(160, 50 + MXSafeBottom());
     _powerupSprite.opacity = 0;
     [self addChild:_powerupSprite];
     [_powerupSprite runAction:[CCFadeIn actionWithDuration:0.4f]];
@@ -279,30 +255,6 @@
 - (void) showNewHiScore {
     _newHiScore.opacity = 255;
     [_newHiScore runAction:[CCSequence actions:[CCMoveTo actionWithDuration:2 position:ccp(_winSize.width / 2, (_winSize.height / 2) + 50)], [CCFadeOut actionWithDuration:0.5], [CCMoveTo actionWithDuration:0 position:ccp(_winSize.width / 2, _winSize.height / 2)], nil]];
-}
-
-- (void) enableDoubleCreditsIcon {
-    _doubleCreditIcon.opacity = 255;
-}
-
-- (void) enableMagnetIcon {
-    _magnetIcon.opacity = 255;
-}
-
-- (void) enableExtraLifeIcon {
-    _extraLifeIcon.opacity = 255;
-}
-
-- (void) disableDoubleCreditsIcon {
-    _doubleCreditIcon.opacity = 50;
-}
-
-- (void) disableMagnetIcon {
-    _magnetIcon.opacity = 50;
-}
-
-- (void) disableExtraLifeIcon {
-    _extraLifeIcon.opacity = 50;
 }
 
 @end

@@ -16,6 +16,7 @@
     CCSprite *_flare;
     CCSprite *_particlesTop;
     CCSprite *_particlesBot;
+    BOOL _leaving;
 }
 +(CCScene *) scene;
 

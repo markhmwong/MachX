@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-008",
+  "impact": "The director resumes as soon as the scene is active, so a call or Control Centre can cost the run. Open the pause menu when the app resigns active during a run.",
+  "location": [
+    "MachX/AppDelegate.mm (SceneDelegate)",
+    "MachX/Game/Game.mm:553"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-017"
+  ],
+  "resolution": "Game observes UIApplicationWillResignActiveNotification from onEnter to onExit and opens the pause menu for a live run, with _isPaused and _isDead guards so pause: cannot run twice, and the menu is still up and working after returning from another app.",
+  "resolvedDate": "2026-12-16",
+  "severity": "high",
+  "status": "resolved",
+  "title": "Returning from the background drops the player straight back into a moving run"
+}

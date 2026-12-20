@@ -1,0 +1,13 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-14",
+  "createdDate": "2026-12-14",
+  "description": "Done on feature/remove-iap (0cd4ab4). Removed IAPHelper, MachXIAPHelper, SKProduct+LocalizedPrice, the Purchase Credits store page and Coins1-6 art, Reachability (only gated the IAP page and pinged google.com) and the StoreKit link. The item shop paid with earned credits stays. Simulator build passes and the app launches. Left: open the store on a device and confirm it now has two pages (slots, items) and no empty page.",
+  "displayId": "T-001",
+  "id": "T-001",
+  "order": 10,
+  "phase": "free",
+  "status": "complete",
+  "title": "Remove in-app purchases from the app",
+  "type": "task"
+}

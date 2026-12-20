@@ -96,7 +96,7 @@ public:
 -(void) dealloc
 {
     delete fixtures;
-    ///[super dealloc];
+    [super dealloc];
 }
 
 @end
@@ -251,6 +251,7 @@ public:
      
         // add the body element to the hash
         [shapeObjects_ setObject:bodyDef forKey:bodyName];
+        [bodyDef release]; // the dictionary owns it (a reload replaces, and so frees, the earlier definition)
     }
 }
 

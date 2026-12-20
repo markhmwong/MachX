@@ -1,0 +1,13 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-14",
+  "createdDate": "2026-12-14",
+  "description": "Done 2026-12-14 via the ASC API (app 607368217, SKU MX1, ASC name MachX). The app price was already Free (price point 0, base territory USA), so no change was needed. The six consumables Credit2000, 5000, 20000, 50000, 100000 and 200000 were APPROVED and on sale in 175 territories; all are now DEVELOPER_REMOVED_FROM_SALE with 0 territories and new territories off. There was no Credit1000 record. To undo: post inAppPurchaseAvailabilities with the territories again. Note for release: ASC already has version 1.1 in PREPARE_FOR_SUBMISSION (1.0 is READY_FOR_SALE), so rename it to 2.0.0 rather than creating a new version (T-020/T-022). Also consider renaming MachX to Mach X in the listing.",
+  "displayId": "T-002",
+  "id": "T-002",
+  "order": 20,
+  "phase": "free",
+  "status": "complete",
+  "title": "Remove credit IAPs in App Store Connect and set the price to Free",
+  "type": "chore"
+}

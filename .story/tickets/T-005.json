@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Replace the hand-made MachX.xcodeproj with project.yml (xcodegen generate), add the ci_scripts submodule, fastlane/metadata, and a dev branch flow like the other apps. Reference: any active app, e.g. projects/Hueby. Set MARKETING_VERSION by hand (re-release as 2.0.0), never stamp build numbers. Fix the TARGETED_DEVICE_FAMILY mismatch (project 1,2, target 1).",
+  "id": "T-005",
+  "order": 20,
+  "phase": "arch",
+  "status": "open",
+  "title": "Move to the portfolio pipeline: XcodeGen, ci_scripts, metadata-only Fastlane",
+  "type": "chore"
+}
