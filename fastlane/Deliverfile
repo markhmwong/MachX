@@ -1,0 +1,5 @@
+primary_category("GAMES")
+primary_first_sub_category("GAMES_ARCADE")
+# Set both the category and its subcategory: with a category set, deliver clears any subcategory left out.
+secondary_category("GAMES")
+secondary_first_sub_category("GAMES_ACTION")
