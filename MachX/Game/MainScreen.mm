@@ -340,6 +340,10 @@ static const int kBorderFadeTag = 99;
 - (CCMenuItem *) supportRow:(NSString *)title y:(CGFloat)y selector:(SEL)selector {
     CCLabelTTF *label = [CCLabelTTF labelWithString:title fontName:@font fontSize:16 dimensions:CGSizeMake(300, 40) hAlignment:kCCTextAlignmentCenter vAlignment:kCCVerticalTextAlignmentCenter];
     label.color = ccWHITE;
+    // The menu's walls scroll behind the rows, so a dark edge keeps the white text readable.
+    [label setFontFillColor:ccWHITE updateImage:false];
+    [label enableStrokeWithColor:ccc3(8, 20, 48) size:2 updateImage:false];
+    [label enableShadowWithOffset:CGSizeMake(0, -1) opacity:0.8 blur:2 updateImage:true];
     CCMenuItemLabel *row = [CCMenuItemLabel itemWithLabel:label target:self selector:selector];
     row.position = ccp(160, y);
     return row;
@@ -354,7 +358,20 @@ static const int kBorderFadeTag = 99;
 #if DEBUG
         NSLog(@"SUPPORT opened %d %@", success, url.absoluteString);
 #endif
+        // With no mail app set up, mailto: fails silently, so show the address instead.
+        if (!success && [url.scheme isEqualToString:@"mailto"])
+            [self showContactAddress];
     }];
+}
+
+- (void) showContactAddress {
+    NSString *address = @"hello@whizbangapps.dev";
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Contact Me" message:[NSString stringWithFormat:@"No mail app is set up. Email %@ and include your device and app version.", address] preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Copy Address" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [UIPasteboard generalPasteboard].string = address;
+    }]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:nil]];
+    [[CCDirector sharedDirector] presentViewController:alert animated:YES completion:nil];
 }
 
 - (void) contactMe:(id)sender {
