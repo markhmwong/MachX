@@ -188,11 +188,6 @@
 //      wallLight.position = ccp(70, 300);
 //      [self addChild:wallLight];
         
-        CCMenuItemSprite *Powerup_Button = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"PowerupTimer-hd.png"]selectedSprite:[CCSprite spriteWithFile:@"PowerupTimer-hd.png"] target:self selector:@selector(powerup:)];
-        Powerup_Button.tag = 4;
-        Powerup_Button.opacity = 100;
-        Powerup_Button.position = ccp(0,-190);
-        //[Powerup_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:50], nil]];
         
         //INITIALISE LASER BEAMS
         [self initialiseLaserBeamsOffscreen];
@@ -205,7 +200,7 @@
         Pause_Button.tag = 1;
         //[Pause_Button runAction:[CCSequence actions:[CCDelayTime actionWithDuration:3], [CCFadeTo actionWithDuration:2.0f opacity:1], nil]];
         
-        _ingameMenu = [CCMenu menuWithItems:Pause_Button, Powerup_Button, nil];
+        _ingameMenu = [CCMenu menuWithItems:Pause_Button, nil];
         _ingameMenu.position = ccp(0,0);
         [self addChild:_ingameMenu];
         
