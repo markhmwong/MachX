@@ -2,12 +2,12 @@
   "blockedBy": [],
   "completedDate": null,
   "createdDate": "2026-12-14",
-  "description": "The release ships from the existing hand-made MachX.xcodeproj (XcodeGen, T-005, waits for the redesign). Create the Xcode Cloud workflow on it (add the ci_scripts submodule if the workflow needs it), build 2.0.0, install from TestFlight on a real device and play a full session including Game Center and iCloud restore of an old save.",
+  "description": "The release ships from the existing hand-made MachX.xcodeproj (XcodeGen, T-005, waits for the redesign). Create the Xcode Cloud workflow on it (add the ci_scripts submodule if the workflow needs it), build 2.0.0, install from TestFlight on a real device and play a full session including Game Center and iCloud restore of an old save. 2026-12-22: repo side ready on feature/t-021-xcode-cloud: shared MachX scheme (there was none, Xcode Cloud needs one), ci_scripts submodule pinned at 60b3fdc, DEVELOPMENT_TEAM GEKZN86RYS on the target (empty before, so archiving failed). Local Release archive succeeds. ASC had no Xcode Cloud product for Mach X; only Xcode can create one (Integrate > Create Workflow), then authorise ci_scripts as an additional repository.",
   "displayId": "T-021",
   "id": "T-021",
   "order": 30,
   "phase": "release",
-  "status": "open",
+  "status": "inprogress",
   "title": "Xcode Cloud workflow, TestFlight and device test",
   "type": "chore"
 }
