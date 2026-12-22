@@ -16,32 +16,32 @@
 
 //EASY
 + (id) InitWallEasy:(Game*)game Position:(CGPoint)position machLevel:(int)level sprite:(NSString *)spriteName {
-    return [[self alloc] initWithGameEasyWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName];
+    return [[[self alloc] initWithGameEasyWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName] autorelease];
 }
 
 //EASY MOVING
 + (id) InitWallEasyWithDirection:(Game*)game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString *)spriteName {
-    return [[self alloc] initWithGameEasyWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName];
+    return [[[self alloc] initWithGameEasyWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName] autorelease];
 }
 
 //MEDIUM
 + (id) InitWallMedium:(Game*)game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName {
-    return [[self alloc] initWithGameMediumWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName];
+    return [[[self alloc] initWithGameMediumWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName] autorelease];
 }
 
 //MEDIUM MOVING
 + (id) InitWallMediumWithDirection:(Game*)game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName {
-    return [[self alloc] initWithGameMediumWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*) spriteName];
+    return [[[self alloc] initWithGameMediumWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*) spriteName] autorelease];
 }
 
 //HARD
 + (id) InitWallHard:(Game*)game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName {
-    return [[self alloc] initWithGameHardWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName];
+    return [[[self alloc] initWithGameHardWall:game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName] autorelease];
 }
 
 //HARD MOVING
 + (id) InitWallHardWithDirection:(Game*)game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName {
-    return [[self alloc] initWithGameHardWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName];
+    return [[[self alloc] initWithGameHardWallWithDirection:game Position:(CGPoint)position machLevel:(int)level moveWall:(BOOL)moveWall direction:(int)direction sprite:(NSString*)spriteName] autorelease];
 }
 
 - (id) initWithGameEasyWall:(Game*)game Position:(CGPoint)position machLevel:(int)level sprite:(NSString*)spriteName {
@@ -282,5 +282,10 @@
     _wallBody->ApplyLinearImpulse(b2Vec2(_direction, 0), _wallBody->GetPosition());
 }
 
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_wallSprite release];
+    [super dealloc];
+}
 
 @end

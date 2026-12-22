@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-019",
+  "impact": "CCShake (collision and explosion hits) moves the whole Game layer by up to about 3 pt, and the CCLayerColor backings (_background, _background2) were exactly winSize, so a thin black strip showed at the screen edge while the layer was shaking.",
+  "location": [
+    "MachX/Game/Game.mm (init: _background, _background2)",
+    "MachX/Game/Background.mm (scrollTiles)"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-014"
+  ],
+  "resolution": "Both backings are 10 pt larger than the screen on every side and offset by -10,-10, so the shake never reaches their edge. The background tile sets get 6 pt of spare height above the screen (was 2), more than the 3 pt maximum shake. The left and right border strips and the thin borders sit on the screen edge, so a shake of up to 1.5 pt sideways shows the oversized backing colour behind them rather than black.",
+  "resolvedDate": "2026-12-16",
+  "severity": "low",
+  "status": "resolved",
+  "title": "Screen shake shows a black strip at the screen edge"
+}

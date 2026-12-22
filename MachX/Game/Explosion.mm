@@ -16,7 +16,7 @@
 @synthesize spriteBody = _spriteBody;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint) position {
-	return [[self alloc] initWithExplosion:(Game*)game Position:(CGPoint)position] ;
+	return [[[self alloc] initWithExplosion:(Game*)game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithExplosion:(Game*)game Position:(CGPoint) position {
@@ -83,4 +83,12 @@
     [_spriteBody runAction:[CCRepeatForever actionWithAction:[CCRotateBy actionWithDuration:0.83 angle:360]]];
     [_spriteBody runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCScaleTo actionWithDuration:0.08f scale:0.85], [CCScaleTo actionWithDuration:0.08f scale:1.0], nil]]];
 }
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [_spriteShockWave release];
+    [super dealloc];
+}
+
 @end

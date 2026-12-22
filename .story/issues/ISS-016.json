@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-016",
+  "impact": "Manual reference counting: scenes and spawned objects are allocated with +1 and never released, and dealloc does not call super. Found by reading the code; measure growth over a long session before deciding how far to go.",
+  "location": [
+    "MachX/Game/Game.mm:3322",
+    "MachX/Game/CCParallaxScrollNode.mm:233"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-018"
+  ],
+  "resolution": "Factories and scene builders return autoreleased objects, the Game back-pointers are assign, and each owner (Game, the wrappers, Background, MainScreen, EndGame, CCScrollLayer, CCParallaxScrollNode, the shape cache) releases exactly what it holds; the store's menu item blocks no longer retain the layer; GameManager retains the decoded iCloud timestamp and releases its archivers. On the iPhone 17 simulator, looped runs for 7 minutes: footprint was 77 MB rising to 140 MB (9 Game, 9 Player, 17 Background, 2319 CCSprite alive); now 65 MB plateauing at 79 MB with 1 Game, 1 Player, 1 Background and 163 CCSprite alive. Clean on Address Sanitizer and with zombies.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Every run leaks its whole scene"
+}

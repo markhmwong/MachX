@@ -26,20 +26,11 @@
     double _dtEvent;
     double _nextEvent;
     CCTexture2D* _tex;
-    CCSprite *_pillar;
-    CCSprite *_pillar2;
-    CCSprite *_lights;
-    CCSprite *_lights2;
-    CCSprite *_lights_Right;
-    CCSprite *_lights2_Right;
-    CCSprite *_Border_Left_1;
-    CCSprite *_Border_Left_2;
-    CCSprite *_Border_Right_1;
-    CCSprite *_Border_Right_2;
-    CCSprite *_Border_Left_1_Glow;
-    CCSprite *_Border_Left_2_Glow;
-    CCSprite *_Border_Right_1_Glow;
-    CCSprite *_Border_Right_2_Glow;
+    // Every tile of each layer, so a tint or fade reaches all of them (retained arrays)
+    NSMutableArray *_borderTiles;
+    NSMutableArray *_borderGlowTiles;
+    NSMutableArray *_pillarTiles;
+    NSMutableArray *_lightTiles;
     
     CCSprite *_opticalLense;
     float opticalLenseY;
@@ -53,7 +44,7 @@
     BOOL darkenBG;
 }
 
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (nonatomic, assign) BOOL darkenBG;
 
 //+ (id) backgrounWithGame:(Game*)game;

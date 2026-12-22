@@ -28,28 +28,13 @@
 @synthesize sideWallRight = _sideWallRight;
 @synthesize sideWallLeft = _sideWallLeft;
 
-typedef enum menuState {
-    kStoreState,
-    kSettingState,
-    kStatsState
-} menuState;
-
-typedef enum itemNumbers {
-    kSpaceBridge1Num,
-    kSpaceBridge2Num,
-    kSpaceBridge3Num,
-    kCreditMagnetNum,
-    kDoubleCreditsNum,
-    kExtraLifeNum
-}itemNumbers;
-
 +(CCScene *) scene
 {
 	// 'scene' is an autorelease object.
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	Tutorial *layer = [[Tutorial alloc] init];
+	Tutorial *layer = [[[Tutorial alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];
@@ -77,8 +62,6 @@ typedef enum itemNumbers {
         [self addChild:_background z:-10];
         _background2 = [CCLayerColor layerWithColor:ccc4(80, 100, 200, 255)];
         [self addChild:_background2 z:-9];
-        
-        _flash = [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
         
         [_background runAction:[CCRepeatForever actionWithAction:[CCSequence actions:[CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:20 red:40 green:60 blue:135], [CCDelayTime actionWithDuration:15], [CCTintTo actionWithDuration:15 red:30 green:40 blue:80], nil]]];       
         
@@ -138,17 +121,9 @@ typedef enum itemNumbers {
 //        Don't worry this is the fastest ship in the fleet, we can escape anything.
 //
 //    
-//        Now lets look at the interface. The top 3 icons show which of the powerups are in use
-//        
-//        This gives double te coins.
-//        This enables the magnet in ur ship to attract coins easier
-//        This gives a second chance
-//        
-//        The green bar shows how much shield is left
+//        Now lets look at the interface. The green bar shows how much shield is left
 //        
 //        This is the distance u have travelled
-//        
-//        And finally the button to enable items u purchased
 //
     
     CCMenuItemSprite *nextButton = [CCMenuItemSprite itemWithNormalSprite:[CCSprite spriteWithFile:@"Resume-hd.png"] selectedSprite:[CCSprite spriteWithFile:@"Resume-hd.png"] target:self selector:@selector(next)];
@@ -169,6 +144,11 @@ typedef enum itemNumbers {
     self.parallax = [Background background];
     [self addChild:_parallax z:-1];
     [_parallax darkenWallsMainMenu];
+}
+
+// Built fresh for every use: an action is autoreleased, and one object can't run twice in a sequence.
+- (CCFiniteTimeAction *) flashAction {
+    return [CCSequence actions:[CCSpawn actions:[CCFadeIn actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:185 green:185 blue:215], nil], [CCSpawn actions:[CCFadeOut actionWithDuration:0.09], [CCTintTo actionWithDuration:0.09 red:0 green:0 blue:0], nil], nil];
 }
 
 - (void) update:(ccTime)dt {
@@ -262,10 +242,10 @@ typedef enum itemNumbers {
     
     if (arc4random() % 800 + 1 == 5) {
         if (arc4random() % 2 + 1) {
-            [_background2 runAction:[CCSequence actions:_flash, _flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], [self flashAction], nil]];
         }
         else {
-            [_background2 runAction:[CCSequence actions:_flash, nil]];
+            [_background2 runAction:[CCSequence actions:[self flashAction], nil]];
         }
     }
     

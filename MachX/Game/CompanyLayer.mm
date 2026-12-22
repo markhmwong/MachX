@@ -23,7 +23,7 @@
 	CCScene *scene = [CCScene node];
 	
 	// 'layer' is an autorelease object.
-	CompanyLayer *layer = [[CompanyLayer alloc] init];
+	CompanyLayer *layer = [[[CompanyLayer alloc] init] autorelease];
 	
 	// add layer as a child to scene
 	[scene addChild: layer];
@@ -106,6 +106,10 @@
 }
 
 - (void) nextScene {
+    if (_leaving) {
+        return;
+    }
+    _leaving = TRUE;
     CCScene *mainScreenLayerScene = [MainScreen scene];
     [[CCDirector sharedDirector] replaceScene:mainScreenLayerScene];
 }
@@ -116,8 +120,7 @@
 
 - (void)ccTouchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
     //make stars fly by faster before going to the game
-    CCScene *mainScreenLayerScene = [MainScreen scene];
-    [[CCDirector sharedDirector] replaceScene:mainScreenLayerScene];
+    [self nextScene];
     self.isTouchEnabled = FALSE;
 
 }

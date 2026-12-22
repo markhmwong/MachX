@@ -30,7 +30,7 @@
     XPManager *_xpManager;
 }
 
-@property (nonatomic, strong) Game *game;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
 @property (nonatomic, strong) CCSprite *wallSprite;
 @property (readwrite) b2Body *wallBody;
 @property (nonatomic, assign) BOOL xpTag;

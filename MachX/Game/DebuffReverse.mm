@@ -15,7 +15,7 @@
 @synthesize body = _body;
 
 + (id) InitDebuffReverse:(Game*)game Position:(CGPoint)position {
-    return [[self alloc] initWithGame:game Position:(CGPoint)position] ;
+    return [[[self alloc] initWithGame:game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithGame:(Game*)game Position:(CGPoint)position {
@@ -62,5 +62,10 @@
     
 }
 
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [super dealloc];
+}
 
 @end

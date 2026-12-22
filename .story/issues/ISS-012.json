@@ -1,0 +1,19 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-012",
+  "impact": "The shield power-up adds 6 a frame and full is tested with ==, so it can step over 1000 and recharging never stops. Clamp to the maximum.",
+  "location": [
+    "MachX/Game/Helper/PlayerStats.m (setShieldBoostValue)",
+    "MachX/Game/Player.mm (checkIfShieldIsFull)"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "setShieldBoostValue: clamps the shield to 0...max so full (tested with ==) is reachable and recharging stops; death at <= 0 and the direct-writing damage methods still work.",
+  "resolvedDate": "2026-12-16",
+  "severity": "high",
+  "status": "resolved",
+  "title": "Shield can charge past full without limit"
+}

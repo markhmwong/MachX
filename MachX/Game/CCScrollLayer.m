@@ -85,7 +85,7 @@ enum
 
 +(id) nodeWithLayers:(NSArray *)layers widthOffset: (int) widthOffset
 {
-	return [[self alloc] initWithLayers: layers widthOffset:widthOffset];
+	return [[[self alloc] initWithLayers: layers widthOffset:widthOffset] autorelease];
 }
 
 -(id) initWithLayers:(NSArray *)layers widthOffset: (int) widthOffset
@@ -134,9 +134,9 @@ enum
 {
 	self.delegate = nil;
 	
-	//[layers_ release];
+	[layers_ release];
 	
-	//[super dealloc];
+	[super dealloc];
 }
 
 - (void) updatePages

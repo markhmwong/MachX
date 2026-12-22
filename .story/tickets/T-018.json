@@ -1,0 +1,13 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-16",
+  "createdDate": "2026-12-14",
+  "description": "MRC code is likely to leak or over-release. Profile a long session (menu, several runs, store, Game Center) with Instruments Leaks and Zombies and fix crashers and big leaks before release. Repeat after the ARC conversion (T-006) in the redesign.",
+  "displayId": "T-018",
+  "id": "T-018",
+  "order": 60,
+  "phase": "bugs",
+  "status": "complete",
+  "title": "Run Leaks and Zombies over a full session",
+  "type": "task"
+}

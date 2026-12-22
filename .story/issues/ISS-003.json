@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-003",
+  "impact": "The call that builds the store layer is commented out, so only the Back button shows. Enable it and check buying and equipping from the main menu.",
+  "location": [
+    "MachX/Game/MainScreen.mm:107"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "MainScreen init builds the store layer again; the store opens, closes and reopens on the main menu with the credits label hidden while closed, Back restoring every button and border, and taps on the closed store passing through to Touch To Start.",
+  "resolvedDate": "2026-12-16",
+  "severity": "high",
+  "status": "resolved",
+  "title": "Main menu Store button opens an empty screen"
+}

@@ -16,8 +16,11 @@
 @end
 
 // Hosts the director's GL view. The game was laid out for a 320pt wide screen,
-// so the view keeps a 320pt wide design size and is scaled up to fit the
-// safe area of whatever device it runs on.
+// so the view keeps a 320pt wide design size and is scaled up to fill the
+// screen of whatever device it runs on. winSize is that design size, so it is
+// taller than 480 on every iPhone, and the safe area insets are exposed in
+// design points to keep the top and bottom furniture clear of the notch,
+// Dynamic Island and home indicator. Prefix.pch declares the functions.
 @interface MachXRootViewController : UIViewController
 - (instancetype)initWithDirector:(CCDirectorIOS *)director;
 @end

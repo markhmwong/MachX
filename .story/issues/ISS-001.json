@@ -1,0 +1,20 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-001",
+  "impact": "Steps: open the main menu and wait. Crashed on 3 of 3 runs (11 s, about 30 s, 38 s). The _flash action is autoreleased and never retained, then reused in update:, so it is a dangling pointer. Build the flash actions fresh each time they run.",
+  "location": [
+    "MachX/Game/MainScreen.mm:81",
+    "MachX/Game/MainScreen.mm:258",
+    "MachX/Game/Tutorial.mm:81"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-018"
+  ],
+  "resolution": "The flash action is now built fresh at each use in MainScreen and Tutorial (never stored, never reused in one sequence), and the unused _flash is gone from Game; the main menu idled for over 3 minutes on ASan with no crash.",
+  "resolvedDate": "2026-12-16",
+  "severity": "critical",
+  "status": "resolved",
+  "title": "Main menu crashes after about 30 seconds"
+}

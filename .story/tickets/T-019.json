@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": "2026-12-20",
+  "createdDate": "2026-12-14",
+  "description": "Required in every app: Contact Me (mailto with device model, iOS version, app version and build), Follow @_whizbangapps on X, Rate Mach X (write-review URL). Reference: Hueby SettingsView supportRow; here it has to live in the cocos2d Settings screen (or a UIKit sheet presented from it).",
+  "id": "T-019",
+  "order": 10,
+  "phase": "release",
+  "status": "complete",
+  "title": "Add the Settings Support section",
+  "type": "task"
+}

@@ -13,7 +13,7 @@
 @synthesize offsetY = _offsetY;
 
 + (id) terrainWithWorld:(b2World*)w {
-	return [[self alloc] initWithWorld:w];
+	return [[[self alloc] initWithWorld:w] autorelease];
 }
 
 - (id) initWithWorld:(b2World*)w {

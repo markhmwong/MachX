@@ -57,7 +57,6 @@
     BOOL _shieldEnabled;
     BOOL _boostEnabled;
     BOOL _thruster;
-    BOOL _isInvulnerable;
     
     //Powerups
     BOOL _speedPowerup;
@@ -87,14 +86,13 @@
 @property (nonatomic, strong) CCSprite *spriteBody;
 @property (nonatomic, strong) CCSprite *jetThrusters;
 @property (readwrite) b2Body * body;
-@property (nonatomic, strong) Game *game;
-@property (nonatomic, strong) Tutorial *tut;
+@property (nonatomic, assign) Game *game; // back-pointer to the owner: not retained
+@property (nonatomic, assign) Tutorial *tut; // back-pointer to the owner: not retained
 @property (nonatomic) BOOL hitWall;
 @property (nonatomic) BOOL hitExplosion;
 @property (nonatomic, assign) BOOL levelUp;
 @property (nonatomic, assign) BOOL boost;
 @property (nonatomic, assign) BOOL dead;
-@property (nonatomic, assign) BOOL isInvulnerable;
 @property (nonatomic, assign) BOOL damage;
 @property (readwrite, assign) float minVelY;
 @property (nonatomic, assign) BOOL speedPowerup;
@@ -126,10 +124,6 @@
 - (void) boostAnimation;
 - (void) shieldAnimation;
 - (void) resetCredits;
-- (void) spaceBridge1;
-- (void) spaceBridge2;
-- (void) spaceBridge3;
-- (void) stopSpaceBridgePowerup;
 
 - (void) takeWallDamage:(int)machLevel;
 - (void) takeLaserDamage:(int)machLevel;
@@ -167,7 +161,6 @@
 - (int) getMachCombo;
 - (int) getCredits;
 - (float) getMachLevelVelocity:(int)machLevel;
-- (BOOL) getIsInvulnerable;
 
 - (void) death;
 @end

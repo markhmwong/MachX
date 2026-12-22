@@ -1,0 +1,12 @@
+{
+  "blockedBy": [],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Name, subtitle, keywords, description and What's New for a free relaunch (no en or em dashes). New screenshots in AppStoreScreenshots/MachX. Age rating, App Privacy answers matching the privacy manifest, support and marketing URLs. Metadata goes in fastlane/metadata. 2026-12-21: name, subtitle, keywords, description, promo text and What's New in fastlane/metadata (en-AU and en-US); metadata-only fastlane added; six 6.9-inch screenshots in AppStoreScreenshots/MachX/final; support, privacy and marketing pages live at whizbangapps.github.io/MachX (repo WhizbangApps/MachX); MARKETING_VERSION set to 2.0.0. Left: upload metadata and screenshots, set App Privacy to Data Not Collected in App Store Connect, rename the ASC version 1.1 to 2.0.0, check the age rating questionnaire.",
+  "id": "T-020",
+  "order": 20,
+  "phase": "release",
+  "status": "inprogress",
+  "title": "Prepare the App Store listing for 2.0.0",
+  "type": "chore"
+}

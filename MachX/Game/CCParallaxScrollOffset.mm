@@ -16,11 +16,11 @@
 	return self;
 }
 +(id) scrollWithNode:(CCNode *)node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s {
-	return [[self alloc] initWithNode:node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s];
+	return [[[self alloc] initWithNode:node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s] autorelease];
 }
 
 +(id) scrollWithNode:(CCNode *)node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s RelVelocity:(CGPoint)v {
-	return [[self alloc] initWithNode:node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s RelVelocity:v];
+	return [[[self alloc] initWithNode:node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s RelVelocity:v] autorelease];
 }
 
 -(id) initWithNode:(CCNode *)node Ratio:(CGPoint)r Pos:(CGPoint)p ScrollOffset:(CGPoint)s RelVelocity:(CGPoint)v {

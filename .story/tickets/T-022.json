@@ -1,0 +1,20 @@
+{
+  "blockedBy": [
+    "T-002",
+    "T-011",
+    "T-013",
+    "T-019",
+    "T-020",
+    "T-021"
+  ],
+  "completedDate": null,
+  "createdDate": "2026-12-14",
+  "description": "Run /ios-release then /app-store-submission-check. Submit only with Mark's OK.",
+  "displayId": "T-022",
+  "id": "T-022",
+  "order": 40,
+  "phase": "release",
+  "status": "open",
+  "title": "Submit Mach X 2.0.0",
+  "type": "chore"
+}

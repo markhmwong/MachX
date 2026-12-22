@@ -16,7 +16,7 @@
 @synthesize spriteBody = _spriteBody;
 
 + (id) InitWithGame:(Game*)game Position:(CGPoint) position {
-	return [[self alloc] initWithMissile:(Game*)game Position:(CGPoint)position] ;
+	return [[[self alloc] initWithMissile:(Game*)game Position:(CGPoint)position] autorelease];
 }
 
 - (id) initWithMissile:(Game*)game Position:(CGPoint) position {
@@ -58,6 +58,12 @@
 	
     // CCNode position and rotation
     _spriteBody.position = p;
+}
+
+// The sprites were retained by their properties; the world owns the body, and the game is not retained.
+- (void) dealloc {
+    [_spriteBody release];
+    [super dealloc];
 }
 
 @end

@@ -124,6 +124,15 @@ static void CCLayerStartAccelerometer(CCLayer *layer)
 	return self;
 }
 
+-(void) dealloc
+{
+#ifdef __CC_PLATFORM_IOS
+	// sAccelLayer is not retained: a layer freed while it is the current one must not stay the motion handler's target
+	CCLayerStopAccelerometer(self);
+#endif
+	[super dealloc];
+}
+
 #pragma mark Layer - iOS - Touch and Accelerometer related
 
 #ifdef __CC_PLATFORM_IOS

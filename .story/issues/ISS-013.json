@@ -1,0 +1,18 @@
+{
+  "components": [],
+  "discoveredDate": "2026-12-16",
+  "id": "ISS-013",
+  "impact": "Saved as TotalTimePlayer, read as TotalTimePlayed.",
+  "location": [
+    "MachX/Game/Helper/GameManager.m (saveGameData, loadGameData)"
+  ],
+  "phase": "bugs",
+  "relatedTickets": [
+    "T-013"
+  ],
+  "resolution": "The total time is now saved as TotalTimePlayed and loaded from it, falling back to the old TotalTimePlayer key for existing saves, so it no longer resets each launch.",
+  "resolvedDate": "2026-12-16",
+  "severity": "medium",
+  "status": "resolved",
+  "title": "Total time survived resets every launch"
+}
